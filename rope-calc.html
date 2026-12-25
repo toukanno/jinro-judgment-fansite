@@ -9,17 +9,17 @@
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <meta property="og:title" content="縄計算ツール - 人狼ジャッジメント攻略">
   <meta property="og:description" content="生存人数と人狼数から吊り余裕を自動計算するツール。">
-  <link rel="canonical" href="https://toukanno.github.io/jinro-judgment-fansite/rope-calc.html">
-  <meta property="og:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
+  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/rope-calc.html">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="縄計算ツール - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="生存人数と人狼数から吊り余裕を自動計算するツール。">
-  <meta name="twitter:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
+  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <title>縄計算ツール - 人狼ジャッジメント攻略</title>
   <meta name="description" content="人狼ジャッジメントの縄計算（吊り回数）を自動計算。生存人数と人狼数を入力するだけで吊り余裕が分かります。">
-  <meta property="og:url" content="https://toukanno.github.io/jinro-judgment-fansite/rope-calc.html">
+  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/rope-calc.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -289,6 +289,7 @@
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
      crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -296,33 +297,14 @@
   <div class="header-inner">
     <a href="index.html" class="site-logo"><span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース</a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
-    <nav class="main-nav">
-      <ul>
+    <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
         <li><a href="roles.html">役職一覧</a></li>
-        <li><a href="characters.html">キャラクター</a></li>
         <li><a href="guide.html">初心者ガイド</a></li>
-        <li><a href="strategy.html">立ち回り</a></li>
-        <li><a href="composition.html">編成考察</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li><a href="templates.html">部屋テンプレ</a></li>
-        <li><a href="copipe.html">コピペ集</a></li>
-        <li><a href="v3roles.html">V3新役職</a></li>
-        <li><a href="queen-wise.html">女王部屋</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="timer.html">タイマー</a></li>
-        <li><a href="exclusion.html">同村制限</a></li>
-        <li><a href="rope-calc.html">縄計算</a></li>
-        <li><a href="synergy.html">役職相性</a></li>
-        <li><a href="quiz.html">クイズ</a></li>
-        <li><a href="notepad.html">メモ帳</a></li>
-        <li><a href="memo.html">ゲームメモ</a></li>
-        <li><a href="role-compatibility.html">相性表</a></li>
-        <li><a href="gallery.html">ギャラリー</a></li>
-        <li><a href="ai-advisor.html">AI相談</a></li>
-        <li><a href="settings.html">設定</a></li>
-      </ul>
-    </nav>
+        <li><a href="composition.html">編成</a></li>
+        <li><a href="index.html#tools">進行ツール</a></li>
+        <li><a href="index.html#directory">全コンテンツ</a></li>
+      </ul></nav>
   </div>
 </header>
 
@@ -351,10 +333,10 @@
       <label>&#x1F43A; 残り人狼数</label>
       <div class="input-wrap">
         <button class="calc-btn" onclick="adjust('wolves', -1)">-</button>
-        <input type="number" class="calc-num" id="wolves" value="2" min="1" max="6">
+        <input type="number" class="calc-num" id="wolves" value="2" min="0" max="6">
         <button class="calc-btn" onclick="adjust('wolves', 1)">+</button>
       </div>
-      <input type="range" class="calc-slider" id="wolves-slider" min="1" max="6" value="2">
+      <input type="range" class="calc-slider" id="wolves-slider" min="0" max="6" value="2">
     </div>
 
     <div class="calc-input-group">
@@ -397,16 +379,23 @@
       <input type="range" class="calc-slider" id="ghouls-slider" min="0" max="1" value="0">
     </div>
 
-    <div class="calc-result" id="calcResult"></div>
+    <div class="calc-input-group">
+      <label for="allies">投票で人狼側に協力する生存者の数</label>
+      <input type="number" id="allies" class="calc-num" min="0" max="20" value="0">
+    </div>
+    <fieldset>
+      <legend>試算条件</legend>
+      <label><input type="checkbox" id="guarded-night"> 次の夜は死者が出ない</label>
+      <label><input type="checkbox" id="execute-others"> 第三陣営をすべて処刑で処理する前提</label>
+    </fieldset>
+    <div class="calc-result" id="calcResult" role="status"></div>
 
     <div class="timeline" id="timeline"></div>
   </div>
 
   <div class="formula-box">
     <h3>&#x1F4D0; 計算式</h3>
-    <code>吊り回数 = floor((生存人数 - 1) / 2)</code>
-    <code>吊り余裕 = 吊り回数 - 人狼数 - 妖狐数 - 悪魔数 - チキン数 - グール数</code>
-    <p>吊り余裕が0以下の場合、1回も間違えられない状況です。マイナスの場合は、通常の吊りだけでは人狼を全員処刑できません。悪魔・チキンも人外として処理が必要で、グールは蘇生能力により追加の縄を消費します。</p>
+    <p>昼に1人処刑し、通常は夜に1人減る場合の目安です。呪殺・道連れ・特殊な勝利条件で実際の進行は変わります。</p>
   </div>
 
   <h2 class="section-title">&#x1F4CA; よくある状況の縄計算</h2>
@@ -443,9 +432,9 @@
 
 </main>
 
-<div class="affiliate-banner">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+<div class="affiliate-banner"><p class="ad-label">PR</p>
+  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
 </div>
 
 <footer class="site-footer">
@@ -463,7 +452,7 @@
       <a href="glossary.html">用語集</a>
       <a href="composition.html">編成シミュレーター</a>
       <a href="characters.html">キャラクター</a>
-      <a href="synergy.html">役職相性</a>
+      <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="exclusion.html">同村制限</a>
       <a href="faq.html">FAQ</a>
     </div>
@@ -471,8 +460,8 @@
       <h4>ツール</h4>
       <a href="timer.html">議論タイマー</a>
       <a href="rope-calc.html">縄計算</a>
-      <a href="notepad.html">メモ帳</a>
-      <a href="memo.html">ゲームメモ</a>
+      <a href="notepad.html">対戦中のメモ帳</a>
+      <a href="memo.html">対戦後の記録</a>
       <a href="copipe.html">コピペ集</a>
       <a href="templates.html">部屋テンプレ</a>
       <a href="quiz.html">クイズ</a>
@@ -503,7 +492,7 @@
 
   function adjust(id, delta) {
     const el = document.getElementById(id);
-    const val = parseInt(el.value) + delta;
+    const val = (el.value === '' ? Number(el.min) : el.valueAsNumber) + delta;
     const min = parseInt(el.min);
     const max = parseInt(el.max);
     el.value = Math.max(min, Math.min(max, val));
@@ -514,16 +503,20 @@
   window.adjust = adjust;
 
   function calculate() {
-    const alive = parseInt(aliveEl.value) || 3;
-    const wolves = parseInt(wolvesEl.value) || 1;
-    const foxes = parseInt(foxesEl.value) || 0;
-    const devils = parseInt(devilsEl.value) || 0;
-    const chickens = parseInt(chickensEl.value) || 0;
-    const ghouls = parseInt(ghoulsEl.value) || 0;
+    const fields = [aliveEl, wolvesEl, foxesEl, devilsEl, chickensEl, ghoulsEl, document.getElementById('allies')];
+    const failure = fields.some(field => field.value === '' || !field.checkValidity());
+    const [alive, wolves, foxes, devils, chickens, ghouls, allies] = fields.map(field => field.valueAsNumber);
+    if (failure || wolves + foxes + devils + chickens + ghouls + allies > alive) {
+      resultEl.textContent = failure ? '各欄に範囲内の整数を入力してください。' : '役職と協力者の合計は生存人数以下にしてください。';
+      timelineEl.replaceChildren();
+      return;
+    }
 
-    const totalHangs = Math.floor((alive - 1) / 2);
-    // 悪魔・チキンも人外としてカウント、グールは蘇生で1縄追加消費
-    const margin = totalHangs - wolves - foxes - devils - chickens - ghouls;
+    const guarded = document.getElementById('guarded-night').checked;
+    const planOthers = document.getElementById('execute-others').checked;
+    const totalHangs = Math.floor((alive - 1 + Number(guarded && alive > 3)) / 2);
+    const plannedExecutions = wolves + (planOthers ? foxes + devils + chickens + ghouls : 0);
+    const margin = totalHangs - plannedExecutions;
 
     let statusClass, statusMsg;
     if (margin >= 2) {
@@ -534,17 +527,16 @@
       statusMsg = '1回だけミスが許されます。慎重に投票先を選びましょう。';
     } else if (margin === 0) {
       statusClass = 'danger';
-      statusMsg = 'ミスは許されません！全て正確に人外を吊る必要があります。';
+      statusMsg = 'この条件では予定処刑数と処刑回数の目安が同じです。';
     } else {
       statusClass = 'danger';
-      statusMsg = '通常の吊りだけでは勝てません！呪殺・GJ・道連れなどの追加キルが必要です。';
+      statusMsg = 'この条件では予定処刑数が処刑回数の目安を上回ります。';
     }
 
-    const ppLine = wolves + 1;
-    const ppPossible = alive <= ppLine * 2;
+    const ppPossible = wolves > 0 && alive <= (wolves + allies) * 2;
 
     resultEl.innerHTML = `
-      <div class="result-main ${statusClass}">${margin >= 0 ? margin : margin} 回</div>
+      <div class="result-main ${statusClass}">${margin} 回</div>
       <div class="result-label">吊り余裕</div>
       <div class="result-detail">
         <div class="detail-item">
@@ -552,33 +544,33 @@
           <div class="label">総吊り回数</div>
         </div>
         <div class="detail-item">
-          <div class="num">${wolves + foxes + devils + chickens + ghouls}</div>
-          <div class="label">処理必要人外</div>
+          <div class="num">${plannedExecutions}</div>
+          <div class="label">予定処刑数</div>
         </div>
       </div>
       <div class="situation-msg ${statusClass}">${statusMsg}</div>
-      ${ppPossible ? '<div class="situation-msg danger" style="margin-top:.5rem;">&#x26A0; PP/RPP圏内の可能性があります。狂人の生存に注意！</div>' : ''}
+      ${ppPossible ? '<div class="situation-msg danger" style="margin-top:.5rem;">&#x26A0; 入力上はPP/RPP圏内です。役職の票数や勝利条件も確認してください。</div>' : ''}
     `;
 
     // Timeline
     let html = '';
     let ppl = alive;
-    let w = wolves;
-    for (let day = 1; ppl > 2 && w > 0; day++) {
-      const hangsLeft = Math.floor((ppl - 1) / 2);
-      const isLast = hangsLeft <= w;
+    for (let day = 1; ppl > 2 && wolves > 0; day++) {
+      const noNightDeath = day === 1 && guarded && ppl > 3;
+      const hangsLeft = Math.floor((ppl - 1 + Number(noNightDeath)) / 2);
       html += `
         <div class="timeline-day">
           <div class="day-num ${day === 1 ? 'active' : 'future'}">${day}日</div>
-          <div class="day-info">${ppl}人生存 → 昼処刑 → 夜襲撃</div>
-          <div class="day-count">縄${hangsLeft} ${isLast ? '(最終)' : ''}</div>
+          <div class="day-info">${ppl}人生存 → 昼処刑 → ${noNightDeath ? '夜の死者なし' : '夜に1人死亡'}</div>
+          <div class="day-count">縄${hangsLeft}</div>
         </div>
       `;
-      ppl -= 2; // 1 execution + 1 kill
+      ppl -= noNightDeath ? 1 : 2;
     }
     timelineEl.innerHTML = html;
   }
 
+  for (const id of ['allies', 'guarded-night', 'execute-others']) document.getElementById(id).addEventListener('input', calculate);
   aliveEl.addEventListener('input', calculate);
   wolvesEl.addEventListener('input', calculate);
   foxesEl.addEventListener('input', calculate);

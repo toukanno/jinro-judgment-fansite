@@ -11,13 +11,13 @@
   <meta name="description" content="AIに人狼ジャッジメントの戦略・役職・立ち回りを質問できるチャット機能。初心者から上級者まで、あなたの疑問にAIが答えます。">
   <meta property="og:title" content="AI戦略アドバイザー - 人狼ジャッジメント攻略">
   <meta property="og:description" content="AIに人狼ジャッジメントの戦略・役職・立ち回りを質問できるチャット機能。">
-  <link rel="canonical" href="https://toukanno.github.io/jinro-judgment-fansite/ai-advisor.html">
-  <meta property="og:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
+  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/ai-advisor.html">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI戦略アドバイザー - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="AIに人狼ジャッジメントの戦略・役職・立ち回りを質問できるチャット機能。">
-  <meta name="twitter:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
-  <meta property="og:url" content="https://toukanno.github.io/jinro-judgment-fansite/ai-advisor.html">
+  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/ai-advisor.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +202,7 @@
      crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XXXXXXXXXX");</script>
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -209,33 +210,14 @@
   <div class="header-inner">
     <a href="index.html" class="site-logo"><span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース</a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
-    <nav class="main-nav">
-      <ul>
+    <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
         <li><a href="roles.html">役職一覧</a></li>
-        <li><a href="characters.html">キャラクター</a></li>
         <li><a href="guide.html">初心者ガイド</a></li>
-        <li><a href="strategy.html">立ち回り</a></li>
-        <li><a href="composition.html">編成考察</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li><a href="templates.html">部屋テンプレ</a></li>
-        <li><a href="copipe.html">コピペ集</a></li>
-        <li><a href="v3roles.html">V3新役職</a></li>
-        <li><a href="queen-wise.html">女王部屋</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="timer.html">タイマー</a></li>
-        <li><a href="exclusion.html">同村制限</a></li>
-        <li><a href="rope-calc.html">縄計算</a></li>
-        <li><a href="synergy.html">役職相性</a></li>
-        <li><a href="quiz.html">クイズ</a></li>
-        <li><a href="notepad.html">メモ帳</a></li>
-        <li><a href="memo.html">ゲームメモ</a></li>
-        <li><a href="role-compatibility.html">相性表</a></li>
-        <li><a href="gallery.html">ギャラリー</a></li>
-        <li><a href="ai-advisor.html">AI相談</a></li>
-        <li><a href="settings.html">設定</a></li>
-      </ul>
-    </nav>
+        <li><a href="composition.html">編成</a></li>
+        <li><a href="index.html#tools">進行ツール</a></li>
+        <li><a href="index.html#directory">全コンテンツ</a></li>
+      </ul></nav>
   </div>
 </header>
 
@@ -249,14 +231,15 @@
       <summary>&#x1F511; APIキー設定</summary>
       <div class="api-key-inner">
         <p class="api-key-note">
-          Anthropic Claude APIキーを入力してください。キーはブラウザのローカルストレージに保存され、サーバーには送信されません。<br>
+          Anthropic Claude APIキーを入力してください。キーはこのページを開いている間だけ保持し、相談内容とともにAnthropicに送信します。共有端末では入力を避け、相談に個人情報を含めないでください。<br>
           APIキーは <a href="https://console.anthropic.com/" target="_blank" rel="noopener" style="color:#58a6ff;">console.anthropic.com</a> で取得できます。
         </p>
         <div class="api-key-row">
           <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
-          <button id="apiKeySaveBtn">保存</button>
+          <button id="apiKeySaveBtn">このページで使用</button>
+          <button type="button" id="apiKeyClearBtn">キーを削除</button>
         </div>
-        <div class="api-key-status" id="apiKeyStatus"></div>
+        <div class="api-key-status" id="apiKeyStatus" role="status"></div>
       </div>
     </details>
 
@@ -290,9 +273,9 @@
   </div>
 </main>
 
-<div class="affiliate-banner">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+<div class="affiliate-banner"><p class="ad-label">PR</p>
+  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
 </div>
 
 <footer class="site-footer">
@@ -310,7 +293,7 @@
       <a href="glossary.html">用語集</a>
       <a href="composition.html">編成シミュレーター</a>
       <a href="characters.html">キャラクター</a>
-      <a href="synergy.html">役職相性</a>
+      <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="exclusion.html">同村制限</a>
       <a href="faq.html">FAQ</a>
     </div>
@@ -318,8 +301,8 @@
       <h4>ツール</h4>
       <a href="timer.html">議論タイマー</a>
       <a href="rope-calc.html">縄計算</a>
-      <a href="notepad.html">メモ帳</a>
-      <a href="memo.html">ゲームメモ</a>
+      <a href="notepad.html">対戦中のメモ帳</a>
+      <a href="memo.html">対戦後の記録</a>
       <a href="copipe.html">コピペ集</a>
       <a href="templates.html">部屋テンプレ</a>
       <a href="quiz.html">クイズ</a>
@@ -383,30 +366,28 @@
       + rolesSummary;
   }
 
-  // Load saved API key
+  var activeApiKey = '';
   function loadApiKey() {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      apiKeyInput.value = saved;
-      apiKeyStatus.textContent = '✓ APIキーが設定されています';
-      apiKeyStatus.className = 'api-key-status';
-      apiKeySection.removeAttribute('open');
-    } else {
-      apiKeySection.setAttribute('open', '');
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      apiKeyStatus.textContent = '以前保存したキーを消去できません。ブラウザーのサイトデータをご確認ください。';
     }
+    apiKeySection.open = true;
   }
 
-  // Save API key
   apiKeySaveBtn.addEventListener('click', function() {
-    var key = apiKeyInput.value.trim();
-    if (!key) {
-      apiKeyStatus.textContent = 'APIキーを入力してください';
-      apiKeyStatus.className = 'api-key-status error';
-      return;
-    }
-    localStorage.setItem(STORAGE_KEY, key);
-    apiKeyStatus.textContent = '✓ APIキーを保存しました';
-    apiKeyStatus.className = 'api-key-status';
+    activeApiKey = apiKeyInput.value.trim();
+    apiKeyInput.value = '';
+    apiKeyStatus.textContent = activeApiKey ? 'このページでキーを使用できます。' : 'APIキーを入力してください。';
+  });
+
+  document.getElementById('apiKeyClearBtn').addEventListener('click', function() {
+    activeApiKey = '';
+    apiKeyInput.value = '';
+    apiKeyStatus.textContent = '';
+    loadApiKey();
+    if (!apiKeyStatus.textContent) apiKeyStatus.textContent = 'APIキーを削除しました。';
   });
 
   // Load chat history
@@ -473,7 +454,7 @@
 
   // Send message to Claude API
   async function sendMessage(userText) {
-    var apiKey = localStorage.getItem(STORAGE_KEY);
+    var apiKey = activeApiKey;
     if (!apiKey) {
       apiKeySection.setAttribute('open', '');
       appendMessage('error', 'APIキーを設定してください。上の「APIキー設定」を開いて入力してください。');

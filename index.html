@@ -10,10 +10,10 @@
   <title>人狼ジャッジメント 攻略・役職データベース</title>
   <meta name="description" content="人狼ジャッジメントの全役職データ、立ち回りガイド、編成シミュレーター、初心者向け解説をまとめたファンサイトです。">
   <meta property="og:title" content="人狼ジャッジメント 攻略・役職データベース">
-  <meta property="og:description" content="全役職の能力・立ち回り・編成考察を網羅したファンサイト。初心者から上級者まで。">
-  <link rel="canonical" href="https://toukanno.github.io/jinro-judgment-fansite/index.html">
-  <meta property="og:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
-  <meta property="og:url" content="https://toukanno.github.io/jinro-judgment-fansite/index.html">
+  <meta property="og:description" content="役職・立ち回り・編成を調べられる非公式攻略サイト。">
+  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/index.html">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/index.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary">
@@ -38,574 +38,199 @@
   <link rel="apple-touch-startup-image" href="icons/splash/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="apple-touch-startup-image" href="icons/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="apple-touch-startup-image" href="icons/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/sidebar.css">
-  <script src="js/theme.js"></script>
   <link rel="manifest" href="manifest.json">
   <style>
-    /* ===== Hero Animations ===== */
-    .hero { position: relative; overflow: hidden; }
-
-    /* Particle canvas (moon, stars, fog) */
-    #heroCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Title animation */
-    .hero h1 {
-      position: relative;
-      z-index: 1;
-      opacity: 0;
-      animation: heroTitleIn 1.2s cubic-bezier(.22,1,.36,1) .3s forwards;
-    }
-    @keyframes heroTitleIn {
-      0% { opacity: 0; transform: translateY(30px) scale(.95); filter: blur(8px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
-
-    .hero p {
-      position: relative;
-      z-index: 1;
-      opacity: 0;
-      animation: heroSubIn .8s ease .8s forwards;
-    }
-    @keyframes heroSubIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Floating role cards */
-    .hero-role-cards {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: center;
-      gap: .8rem;
-      margin-top: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .hero-role-card {
-      background: rgba(22,27,34,.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(88,166,255,.2);
-      border-radius: 10px;
-      padding: .5rem .8rem;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      font-size: .85rem;
-      font-weight: 600;
-      color: #e6edf3;
-      opacity: 0;
-      animation: cardFloat .6s cubic-bezier(.22,1,.36,1) forwards;
-      transition: transform .3s, border-color .3s, box-shadow .3s;
-    }
-    .hero-role-card:hover {
-      transform: translateY(-4px) !important;
-      border-color: rgba(88,166,255,.5);
-      box-shadow: 0 8px 24px rgba(88,166,255,.1);
-    }
-    .hero-role-card:nth-child(1) { animation-delay: 1.2s; border-color: rgba(126,231,135,.3); }
-    .hero-role-card:nth-child(2) { animation-delay: 1.4s; border-color: rgba(167,139,250,.3); }
-    .hero-role-card:nth-child(3) { animation-delay: 1.6s; border-color: rgba(248,81,73,.3); }
-    .hero-role-card:nth-child(4) { animation-delay: 1.8s; border-color: rgba(210,153,34,.3); }
-    .hero-role-card:nth-child(5) { animation-delay: 2.0s; border-color: rgba(219,127,247,.3); }
-    .hero-role-card .rc-icon { font-size: 1.3rem; }
-
-    /* Subtle glow pulse on title */
-    .hero h1 {
-      text-shadow: 0 0 40px rgba(167,139,250,.15), 0 0 80px rgba(88,166,255,.1);
-    }
-
-    /* Floating animation for role cards */
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .hero-role-card:nth-child(1) { animation: cardFloat .6s cubic-bezier(.22,1,.36,1) 1.2s forwards, gentleFloat 4s ease-in-out 2s infinite; }
-    .hero-role-card:nth-child(2) { animation: cardFloat .6s cubic-bezier(.22,1,.36,1) 1.4s forwards, gentleFloat 4.5s ease-in-out 2.2s infinite; }
-    .hero-role-card:nth-child(3) { animation: cardFloat .6s cubic-bezier(.22,1,.36,1) 1.6s forwards, gentleFloat 5s ease-in-out 2.4s infinite; }
-    .hero-role-card:nth-child(4) { animation: cardFloat .6s cubic-bezier(.22,1,.36,1) 1.8s forwards, gentleFloat 4.8s ease-in-out 2.6s infinite; }
-    .hero-role-card:nth-child(5) { animation: cardFloat .6s cubic-bezier(.22,1,.36,1) 2.0s forwards, gentleFloat 5.2s ease-in-out 2.8s infinite; }
-
-    @keyframes cardFloat {
-      0% { opacity: 0; transform: translateY(24px) scale(.9); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Moon glow */
-    .hero-moon {
-      position: absolute;
-      top: -20px;
-      right: 8%;
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 40%, #ffeebb 0%, #c9a84c 40%, transparent 70%);
-      box-shadow: 0 0 60px 20px rgba(255,238,187,.15), 0 0 120px 40px rgba(255,220,100,.06);
-      opacity: 0;
-      animation: moonRise 2s ease .5s forwards;
-      z-index: 0;
-    }
-    @keyframes moonRise {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: .7; transform: translateY(0); }
-    }
-
-    /* Game screenshot in hero */
-    .hero-screenshot {
-      position: relative;
-      z-index: 1;
-      margin: 1.5rem auto 0;
-      display: flex;
-      justify-content: center;
-      opacity: 0;
-      animation: heroSubIn .8s ease 1s forwards;
-    }
-    .phone-frame {
-      background: #1a1a2e;
-      border-radius: 24px;
-      padding: 8px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(88,166,255,.1), inset 0 0 0 2px rgba(255,255,255,.1);
-      max-width: 220px;
-      overflow: hidden;
-    }
-    .phone-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-    }
-
-    @media (max-width: 768px) {
-      .tip-box { font-size: .88rem; }
-      .tip-box a { display: inline; }
-      .hero-moon { width: 70px; height: 70px; right: 5%; top: -10px; }
-      .hero-role-card { font-size: .78rem; padding: .4rem .6rem; }
-      .phone-frame { max-width: 180px; }
-    }
-
-    @media (max-width: 600px) {
-      .tip-box { font-size: .85rem; padding: .8rem .9rem; }
-      .tip-box strong { font-size: .88rem; }
-      .hero-moon { width: 50px; height: 50px; }
-      .hero-role-cards { gap: .5rem; }
-      .hero-role-card { font-size: .75rem; }
-      .hero-role-card .rc-icon { font-size: 1rem; }
-      .phone-frame { max-width: 160px; }
-    }
+    :root { color-scheme: dark; --bg:#101014; --panel:#19191f; --ink:#f8f1e7; --muted:#c4bac1; --line:#39323b; --gold:#ffd28d; --rose:#efa6a8; font: 16px/1.65 system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:6rem; }
+    body { margin:0; background:var(--bg); color:var(--ink); }
+    a { color:inherit; text-underline-offset:.24em; }
+    a:hover { color:var(--gold); }
+    :focus-visible { outline:3px solid var(--gold); outline-offset:5px; }
+    h1,h2,h3,p { margin:0; }
+    [hidden] { display:none!important; }
+    .wrap { width:min(1160px, calc(100% - 2.5rem)); margin-inline:auto; }
+    .skip { position:absolute; z-index:8; top:-8rem; background:var(--bg); padding:1rem; }
+    .skip:focus { top:.5rem; }
+    .bar { position:sticky; top:0; z-index:5; background:#101014; border-bottom:1px solid var(--line); }
+    .bar .wrap,.bar nav { display:flex; align-items:center; gap:clamp(.65rem,3vw,2rem); }
+    .bar .wrap { min-height:72px; justify-content:space-between; flex-wrap:wrap; }
+    .bar a { text-decoration:none; }
+    .brand { font-weight:850; white-space:nowrap; }
+    .brand span { color:var(--gold); margin-right:.45em; }
+    .bar nav { color:var(--muted); font-size:.85rem; flex-wrap:wrap; }
+    .lead { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(125deg,#161419 32%,#39232c 100%); border-bottom:1px solid var(--line); }
+    .lead .wrap { min-height:480px; display:grid; align-items:center; position:relative; }
+    .hero-copy { position:relative; z-index:1; padding:4rem 0; }
+    .kicker { color:var(--gold); font-size:.8rem; font-weight:750; letter-spacing:.15em; }
+    h1 { margin:.75rem 0 1.1rem; font-size:clamp(2.15rem,6vw,5.4rem); letter-spacing:-.065em; line-height:1.12; }
+    h1 span { display:block; color:var(--gold); }
+    .intro { max-width:29rem; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.7rem; }
+    .button { border:1px solid var(--line); padding:.7rem 1rem; display:inline-flex; align-items:center; min-height:44px; text-decoration:none; border-radius:.5rem; background:var(--panel); font-weight:700; }
+    .primary,.primary:hover { color:#241621; background:var(--gold); border-color:transparent; }
+    .moon { position:absolute; width:clamp(170px,32vw,375px); aspect-ratio:1; right:6%; top:7%; border-radius:50%; background:radial-gradient(circle at 35% 26%,#ffe2b6,#e7a291 58%,#9f566b); box-shadow:0 0 100px #c66c744d; opacity:.88; }
+    .moon::after { content:''; position:absolute; inset:-9%; border:1px solid #ffd28d38; border-radius:50%; }
+    .ridge { position:absolute; inset:18% 0 0 43%; background:#1e1721; clip-path:polygon(0 100%,15% 69%,26% 75%,36% 62%,43% 65%,48% 56%,51% 56%,51% 45%,56% 45%,56% 30%,61% 18%,66% 30%,66% 48%,70% 48%,70% 40%,74% 32%,78% 40%,78% 63%,84% 58%,93% 64%,100% 55%,100% 100%); }
+    section.wrap { padding-block:clamp(2.5rem,6vw,5rem); border-bottom:1px solid var(--line); }
+    h2 { font-size:clamp(1.65rem,4vw,2.7rem); line-height:1.25; letter-spacing:-.045em; }
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem 1.5rem; margin-bottom:1.4rem; flex-wrap:wrap; }
+    .section-head a,.source { color:var(--gold); }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+    .tile { background:var(--panel); border:1px solid var(--line); border-radius:.8rem; padding:1.2rem; min-width:0; }
+    a.tile { text-decoration:none; display:block; transition:border-color .2s,background .2s; }
+    a.tile:hover { border-color:var(--gold); background:#232028; }
+    .tile h3 { margin:.45rem 0; font-size:1.2rem; }
+    .tile p, .note { color:var(--muted); font-size:.94rem; }
+    .tag { font-size:.78rem; color:#b7e0cc; }
+    [data-side="人狼"] .tag { color:var(--rose); }
+    [data-side="妖狐"] .tag { color:var(--gold); }
+    .glyph { font-size:2rem; display:block; color:var(--gold); line-height:1; margin-bottom:.75rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; margin-bottom:.45rem; }
+    .toolbar :is(input,select) { min-height:44px; max-width:100%; background:var(--panel); color:var(--ink); border-radius:.5rem; border:1px solid var(--line); padding:.55rem .8rem; font:inherit; }
+    .toolbar input { width:min(100%,21rem); }
+    .status { min-height:1.65rem; margin:.35rem 0 .65rem; }
+    .guide { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .guide .tile { border-top-color:#a37854; }
+    .guide strong { color:var(--gold); }
+    .source { display:inline-block; margin-top:1rem; }
+    summary { cursor:pointer; padding:.9rem 0; font-weight:700; }
+    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.7rem; padding-bottom:1rem; }
+    .links a { display:block; min-height:44px; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.5rem; text-decoration:none; }
+    footer { padding:2rem 0; color:var(--muted); }
+    footer .affiliate-banner { margin-inline:0!important; text-align:left!important; }
+    @media (max-width:850px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .moon { right:1%; } }
+    @media (max-width:560px) { .bar .wrap { min-height:0; padding-block:.6rem; gap:.3rem; } .bar nav { flex-basis:100%; } .bar nav a { padding:.3rem 0; } .lead .wrap { min-height:390px; } .moon { right:-4%; opacity:.3; } .ridge { left:24%; opacity:.65; } .guide { grid-template-columns:1fr; } .tile { padding:.9rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
   </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "人狼ジャッジメント 攻略データベース",
-    "alternateName": "人狼JGデータベース",
-    "url": "https://toukanno.github.io/jinro-judgment-fansite/",
-    "description": "人狼ジャッジメントの全役職データ、立ち回りガイド、編成シミュレーター、初心者向け解説をまとめたファンサイト",
-    "inLanguage": "ja",
-    "genre": "ゲーム攻略",
-    "about": {
-      "@type": "VideoGame",
-      "name": "人狼ジャッジメント",
-      "gamePlatform": ["iOS", "Android"],
-      "applicationCategory": "Game",
-      "genre": "Social Deduction"
-    }
-  }
-  </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
-     crossorigin="anonymous"></script>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="site-logo">
-      <span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース
-    </a>
-    <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="roles.html">役職一覧</a></li>
-        <li><a href="characters.html">キャラクター</a></li>
-        <li><a href="guide.html">初心者ガイド</a></li>
-        <li><a href="strategy.html">立ち回り</a></li>
-        <li><a href="composition.html">編成考察</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li><a href="templates.html">部屋テンプレ</a></li>
-        <li><a href="copipe.html">コピペ集</a></li>
-        <li><a href="v3roles.html">V3新役職</a></li>
-        <li><a href="queen-wise.html">女王部屋</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="timer.html">タイマー</a></li>
-        <li><a href="exclusion.html">同村制限</a></li>
-        <li><a href="rope-calc.html">縄計算</a></li>
-        <li><a href="synergy.html">役職相性</a></li>
-        <li><a href="quiz.html">クイズ</a></li>
-        <li><a href="notepad.html">メモ帳</a></li>
-        <li><a href="memo.html">ゲームメモ</a></li>
-        <li><a href="role-compatibility.html">相性表</a></li>
-        <li><a href="gallery.html">ギャラリー</a></li>
-        <li><a href="ai-advisor.html">AI相談</a></li>
-        <li><a href="settings.html">設定</a></li>
-      </ul>
-    </nav>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span>人狼JGデータベース</a>
+  <nav aria-label="メインメニュー"><a href="#roles">役職</a><a href="#guide">初心者</a><a href="#tools">ツール</a><a href="#directory">全コンテンツ</a></nav>
+</div></header>
+<main id="main">
+  <div class="lead">
+    <div class="moon" aria-hidden="true"></div><div class="ridge" aria-hidden="true"></div>
+    <div class="wrap"><div class="hero-copy">
+      <p class="kicker">非公式攻略データベース</p>
+      <h1>人狼ジャッジメント<span>攻略ガイド</span></h1>
+      <p class="intro">役職の能力を調べる。初戦の流れをつかむ。部屋の編成と投票を考える。</p>
+      <div class="actions"><a class="button primary" href="#roles">主要役職を探す <span aria-hidden="true">↓</span></a><a class="button" href="guide.html">初心者ガイドへ <span aria-hidden="true">↗</span></a></div>
+    </div></div>
   </div>
-</header>
-
-<section class="hero">
-  <canvas id="heroCanvas"></canvas>
-  <img src="images/mode-select.svg" alt="" class="hero-bg-image" aria-hidden="true">
-  <div class="hero-moon"></div>
-  <h1>人狼ジャッジメント 攻略データベース</h1>
-  <p>全役職の能力・立ち回り・編成考察を網羅したファンサイト。初心者から上級者まで役立つ情報をお届けします。</p>
-  <div class="hero-screenshot">
-    <div class="phone-frame">
-      <img src="images/mode-select.svg" alt="人狼ジャッジメント モード選択画面" width="280" height="497" loading="eager">
+  <section class="wrap" id="roles" aria-labelledby="roles-title">
+    <div class="section-head"><h2 id="roles-title">主要役職</h2><a href="roles.html">役職データベースを見る →</a></div>
+    <div class="toolbar" id="role-controls" hidden>
+      <label for="role-search">役職名</label><input id="role-search" type="search" placeholder="例：占い師">
+      <label for="role-side">陣営</label><select id="role-side"><option value="">すべて</option><option>市民</option><option>人狼</option><option>妖狐</option></select>
     </div>
-  </div>
-  <div class="hero-role-cards">
-    <div class="hero-role-card"><span class="rc-icon">&#x1F52E;</span>占い師</div>
-    <div class="hero-role-card"><span class="rc-icon">&#x1F3AF;</span>狩人</div>
-    <div class="hero-role-card"><span class="rc-icon">&#x1F47A;</span>人狼</div>
-    <div class="hero-role-card"><span class="rc-icon">&#x1F98A;</span>妖狐</div>
-    <div class="hero-role-card"><span class="rc-icon">&#x1F495;</span>恋人</div>
-  </div>
-</section>
-
-<script>
-// Hero particle effects: stars, fog wisps
-(function() {
-  const canvas = document.getElementById('heroCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, stars = [], fogs = [];
-  function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    w = canvas.width = rect.width;
-    h = canvas.height = rect.height;
-  }
-  function initStars() {
-    stars = [];
-    for (let i = 0; i < 60; i++) {
-      stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.5 + 0.5,
-        a: Math.random(),
-        speed: Math.random() * 0.005 + 0.002,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-  }
-  function initFogs() {
-    fogs = [];
-    for (let i = 0; i < 4; i++) {
-      fogs.push({
-        x: Math.random() * w,
-        y: h * 0.5 + Math.random() * h * 0.4,
-        w: 200 + Math.random() * 300,
-        h: 40 + Math.random() * 60,
-        a: 0.02 + Math.random() * 0.03,
-        speed: 0.15 + Math.random() * 0.3
-      });
-    }
-  }
-  function draw(t) {
-    ctx.clearRect(0, 0, w, h);
-    // Stars
-    stars.forEach(s => {
-      const twinkle = 0.4 + 0.6 * Math.sin(t * s.speed + s.phase);
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,240,${s.a * twinkle})`;
-      ctx.fill();
-    });
-    // Fog wisps
-    fogs.forEach(f => {
-      f.x += f.speed;
-      if (f.x > w + f.w) f.x = -f.w;
-      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.w / 2);
-      grad.addColorStop(0, `rgba(150,170,200,${f.a})`);
-      grad.addColorStop(1, 'rgba(150,170,200,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(f.x - f.w / 2, f.y - f.h / 2, f.w, f.h);
-    });
-    if (!document.hidden) requestAnimationFrame(draw);
-  }
-  resize();
-  initStars();
-  initFogs();
-  requestAnimationFrame(draw);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) requestAnimationFrame(draw);
-  });
-  window.addEventListener('resize', () => { resize(); initStars(); initFogs(); });
-})();
-</script>
-
-<!-- ヒーロー下広告バナー -->
-<div class="affiliate-banner" style="text-align:center;margin:1.5rem auto;padding:0.5rem 0;max-width:728px;">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&p_id=54&pc_id=54&pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&p_id=54&pc_id=54&pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&p_id=54&pc_id=54&pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&p_id=54&pc_id=54&pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-</div>
-
-<main>
-<div class="page-with-sidebar">
-  <div class="container main-content">
-
-  <div class="tip-box tip-box--purple">
-    <strong>&#x1F195; 大型バージョンアップV3 新役職24種追加！</strong><br>
-    2025年12月15日の大型アップデートで追加された新役職の能力・立ち回りを解説中！
-    <a href="v3roles.html">&#x27A1; V3新役職一覧を見る</a>
-  </div>
-
-  <h2 class="section-title">&#x1F4D6; コンテンツ一覧</h2>
-  <div class="card-grid card-grid--contents">
-    <a href="roles.html" class="card">
-      <div class="card-icon">&#x1F3AD;</div>
-      <h3>役職データベース</h3>
-      <p>全役職の能力詳細・陣営・勝利条件を検索・フィルタリングできるデータベース。</p>
-    </a>
-    <a href="guide.html" class="card">
-      <div class="card-icon">&#x1F331;</div>
-      <h3>初心者ガイド</h3>
-      <p>ゲームの基本ルール、進行の流れ、最初に覚えるべきことをわかりやすく解説。</p>
-    </a>
-    <a href="strategy.html" class="card">
-      <div class="card-icon">&#x1F9E0;</div>
-      <h3>立ち回りガイド</h3>
-      <p>陣営・役職別の基本戦術と応用テクニックをまとめた攻略ガイド。</p>
-    </a>
-    <a href="composition.html" class="card">
-      <div class="card-icon">&#x2699;</div>
-      <h3>編成シミュレーター</h3>
-      <p>人数・役職を自由に組み合わせてバランスを確認。おすすめ編成テンプレートも。</p>
-    </a>
-    <a href="glossary.html" class="card">
-      <div class="card-icon">&#x1F4DA;</div>
-      <h3>用語集</h3>
-      <p>人狼ジャッジメントで使われる専門用語・略語を五十音順で検索。</p>
-    </a>
-    <a href="queen-wise.html" class="card">
-      <div class="card-icon">&#x1F451;</div>
-      <h3>20人女王部屋攻略</h3>
-      <p>女王・賢者・妖術師が登場する20人大部屋構成の立ち回りを徹底解説。</p>
-    </a>
-    <a href="copipe.html" class="card">
-      <div class="card-icon">&#x1F4CB;</div>
-      <h3>コピペ集</h3>
-      <p>ゲーム中に使えるセリフ・定型文をワンクリックでコピー。議論を効率化！</p>
-    </a>
-    <a href="v3roles.html" class="card">
-      <div class="card-icon">&#x1F195;</div>
-      <h3>V3新役職一覧</h3>
-      <p>大型アップデートV3で追加された24種の新役職の能力・立ち回りを解説。</p>
-    </a>
-    <a href="templates.html" class="card">
-      <div class="card-icon">&#x1F3E0;</div>
-      <h3>部屋テンプレ集</h3>
-      <p>部屋ルール・BAN通知・部屋説明文・廃村宣言などのテンプレートをコピペで使える。</p>
-    </a>
-    <a href="timer.html" class="card">
-      <div class="card-icon">&#x23F3;</div>
-      <h3>議論タイマー</h3>
-      <p>人狼ジャッジメント風の砂時計タイマー。議論時間の管理に便利なファンメイドツール。</p>
-    </a>
-    <a href="exclusion.html" class="card">
-      <div class="card-icon">&#x1F6AB;</div>
-      <h3>同村しない役職</h3>
-      <p>同村できない役職の組み合わせとその理由を詳しく解説。編成作りの必須知識。</p>
-    </a>
-    <a href="rope-calc.html" class="card">
-      <div class="card-icon">&#x1F9EE;</div>
-      <h3>縄計算ツール</h3>
-      <p>生存人数と人狼数から吊り余裕を自動計算。ゲーム中の判断に役立つ必須ツール。</p>
-    </a>
-    <a href="synergy.html" class="card">
-      <div class="card-icon">&#x1F91D;</div>
-      <h3>役職相性表</h3>
-      <p>役職同士の好相性な組み合わせを解説。編成を組む際のシナジー情報。</p>
-    </a>
-    <a href="faq.html" class="card">
-      <div class="card-icon">&#x2753;</div>
-      <h3>よくある質問</h3>
-      <p>初心者の疑問から上級ルールまで。人狼ジャッジメントのFAQをまとめました。</p>
-    </a>
-    <a href="quiz.html" class="card">
-      <div class="card-icon">&#x1F9E9;</div>
-      <h3>理解度クイズ</h3>
-      <p>人狼ジャッジメントの知識をテスト！初級・中級・上級の3段階で腕試し。</p>
-    </a>
-    <a href="notepad.html" class="card">
-      <div class="card-icon">&#x1F4DD;</div>
-      <h3>人狼メモ帳</h3>
-      <p>ゲーム中のCO・投票・占い結果をプレイヤーごとに記録。議論の整理に。</p>
-    </a>
-  </div>
-
-  <!-- コンテンツ一覧下の広告 -->
-  <div class="affiliate-banner" style="text-align:center;margin:2rem auto;padding:0.5rem 0;max-width:600px;">
-    <a href="https://af.moshimo.com/af/c/click?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000001252.gif" width="234" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" width="1" height="1" style="border:none;" alt="" loading="lazy">
-  </div>
-
-  <h2 class="section-title">&#x2B50; 人気の役職</h2>
-  <div class="card-grid">
-    <a href="character.html?role=%E5%8D%A0%E3%81%84%E5%B8%AB" class="card">
-      <h3>&#x1F52E; 占い師</h3>
-      <span class="role-badge village">市民陣営</span>
-      <p>毎晩一人を占い、人狼かどうかを知ることができる。村の最重要役職。</p>
-    </a>
-    <a href="character.html?role=%E7%8B%A9%E4%BA%BA" class="card">
-      <h3>&#x1F3AF; 狩人</h3>
-      <span class="role-badge village">市民陣営</span>
-      <p>毎晩一人を護衛し、人狼の襲撃から守る。占い師の護衛が基本。</p>
-    </a>
-    <a href="character.html?role=%E4%BA%BA%E7%8B%BC" class="card">
-      <h3>&#x1F47A; 人狼</h3>
-      <span class="role-badge werewolf">人狼陣営</span>
-      <p>夜に一人を襲撃できる。仲間の人狼と協力して市民を欺く。</p>
-    </a>
-    <a href="character.html?role=%E5%A6%96%E7%8B%90" class="card">
-      <h3>&#x1F98A; 妖狐</h3>
-      <span class="role-badge fox">妖狐陣営</span>
-      <p>人狼に襲われても死なないが、占い師に占われると死ぬ。生存勝利を目指す第三勢力。</p>
-    </a>
-  </div>
-
-  <h2 class="section-title">&#x1F3AE; おすすめグッズ</h2>
-  <div class="card-grid">
-    <div class="card card--center">
-      <div class="card-icon">&#x1F3A7;</div>
-      <h3>ゲーミングヘッドセット</h3>
-      <p>ボイスチャットで人狼ジャッジメントをプレイするなら、マイク付きヘッドセットが必須。快適な通話で議論に集中できます。</p>
-      <a href="https://af.moshimo.com/af/c/click?a_id=5422316&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%259F%25E3%2583%25B3%25E3%2582%25B0%25E3%2583%2598%25E3%2583%2583%25E3%2583%2589%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="btn btn-primary" style="display:inline-block;margin-top:.8rem;padding:.6rem 1.5rem;text-decoration:none;color:#fff;">楽天で見る</a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+    <p class="note status" id="role-status" role="status" hidden></p>
+    <div class="grid" id="role-grid">
+      <a href="character.html?role=%E5%8D%A0%E3%81%84%E5%B8%AB" class="tile" data-role="占い師" data-side="市民"><span class="glyph" aria-hidden="true">◇</span><span class="tag">市民陣営</span><h3>占い師</h3><p>夜の占いで対象が人狼かどうかを調べる。初日の結果は部屋設定を確認。</p></a>
+      <a href="character.html?role=%E9%9C%8A%E8%83%BD%E8%80%85" class="tile" data-role="霊能者" data-side="市民"><span class="glyph" aria-hidden="true">◉</span><span class="tag">市民陣営</span><h3>霊能者</h3><p>処刑・突然死した人の判定を翌朝に確認できる。</p></a>
+      <a href="character.html?role=%E7%8B%A9%E4%BA%BA" class="tile" data-role="狩人" data-side="市民"><span class="glyph" aria-hidden="true">⬡</span><span class="tag">市民陣営</span><h3>狩人</h3><p>夜に護衛先を選び、人狼の襲撃から守る。連続ガードの可否は部屋設定による。</p></a>
+      <a href="character.html?role=%E5%B8%82%E6%B0%91" class="tile" data-role="市民" data-side="市民"><span class="glyph" aria-hidden="true">✦</span><span class="tag">市民陣営</span><h3>市民</h3><p>特殊能力を持たず、発言・投票・結果を手がかりに人狼を探す。</p></a>
+      <a href="character.html?role=%E4%BA%BA%E7%8B%BC" class="tile" data-role="人狼" data-side="人狼"><span class="glyph" aria-hidden="true">◈</span><span class="tag">人狼陣営</span><h3>人狼</h3><p>昼は市民に紛れ、夜は仲間と襲撃先を選ぶ。</p></a>
+      <a href="character.html?role=%E7%8B%82%E4%BA%BA" class="tile" data-role="狂人" data-side="人狼"><span class="glyph" aria-hidden="true">✧</span><span class="tag">人狼陣営</span><h3>狂人</h3><p>人狼陣営で、人狼が誰かは知らない。占いなどで人狼とは判定されない。</p></a>
+      <a href="character.html?role=%E5%A6%96%E7%8B%90" class="tile" data-role="妖狐" data-side="妖狐"><span class="glyph" aria-hidden="true">⌑</span><span class="tag">妖狐陣営</span><h3>妖狐</h3><p>通常の人狼の襲撃では死亡しない。占い師に占われると呪殺される。</p></a>
     </div>
-  </div>
-
-  <h2 class="section-title">&#x1F4BB; 管理者アプリ</h2>
-  <div class="card-grid">
-    <div class="card card--center">
-      <div class="card-icon">&#x1F916;</div>
-      <h3>人狼ジャッジメント 管理者用Webアプリ</h3>
-      <p>ゲームの進行をサポートする管理者向けWebアプリです。役職管理・投票集計などをスムーズに行えます。ぜひご活用ください！</p>
-      <a href="https://toukanno.github.io/react-modern-site/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-block;margin-top:.8rem;padding:.6rem 1.5rem;text-decoration:none;color:#fff;">アプリを開く &#x2197;</a>
+    <p class="note" id="empty-roles" hidden>該当する主要役職がありません。<a href="roles.html">役職一覧から探す</a></p>
+    <a class="source" href="https://help.sorairo.jp/werewolf-judgment/beginner.html">出典・公式初心者ヘルプ ↗</a>
+  </section>
+  <section class="wrap" id="guide" aria-labelledby="guide-title">
+    <div class="section-head"><h2 id="guide-title">初戦の流れ</h2><a href="guide.html">初心者ガイドを読む →</a></div>
+    <div class="grid guide">
+      <article class="tile"><strong>昼</strong><h3>話し合う</h3><p>誰がどの役職を名乗ったか、占い・霊能の結果は何かを整理し、発言の根拠を聞く。</p></article>
+      <article class="tile"><strong>夕方</strong><h3>投票する</h3><p>議論を踏まえて処刑したい相手を選ぶ。同票や投票の公開方法は屋敷設定を確認する。</p></article>
+      <article class="tile"><strong>夜</strong><h3>能力を使う</h3><p>役職に応じて占い・護衛・襲撃などを行い、翌朝の情報を次の議論につなげる。</p></article>
     </div>
-  </div>
-
-  <h2 class="section-title">&#x1F3AC; 参考動画</h2>
-  <div class="card" style="padding:0; overflow:hidden; margin-bottom:3rem;">
-    <div class="video-embed">
-      <iframe src="https://www.youtube.com/embed/QRm8eWFq8mw" title="人狼ジャッジメント参考動画" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <details>
+      <summary>9人部屋の基本編成と、入室前に見る設定</summary>
+      <p class="note">公式ヘルプの9人編成例は、市民3人、占い師・霊能者・狩人・狂人が各1人、人狼が2人。入室前に初日占い、連続ガード、投票まわりの設定を確認すると、同じ役職でも進行が変わる理由をつかみやすくなります。</p>
+      <a class="source" href="https://help.sorairo.jp/werewolf-judgment/02.html">出典・公式の屋敷設定 ↗</a>
+    </details>
+    <details>
+      <summary>市民・人狼・妖狐の勝利条件</summary>
+      <p class="note">基本ルールでは市民側は人狼の全滅、人狼側は市民として数えられる生存者を人狼の数以下にします。妖狐入りでは、市民側か人狼側が勝利条件を満たした時点で妖狐か子狐が生き残っていると、妖狐陣営が勝利します。</p>
+      <a class="source" href="https://help.sorairo.jp/werewolf-judgment/01_03.html">出典・公式の妖狐陣営ヘルプ ↗</a>
+    </details>
+  </section>
+  <section class="wrap" id="tools" aria-labelledby="tool-title">
+    <div class="section-head"><h2 id="tool-title">編成・進行ツール</h2></div>
+    <div class="grid">
+      <a class="tile" href="composition.html"><span class="glyph" aria-hidden="true">↗</span><h3>編成シミュレーター</h3><p>人数と役職を組み合わせて部屋を考える。</p></a>
+      <a class="tile" href="rope-calc.html"><span class="glyph" aria-hidden="true">↗</span><h3>縄計算</h3><p>生存人数から処刑回数の目安を調べる。</p></a>
+      <a class="tile" href="notepad.html"><span class="glyph" aria-hidden="true">↗</span><h3>人狼メモ帳</h3><p>CO・占い結果・投票先を整理する。</p></a>
+      <a class="tile" href="timer.html"><span class="glyph" aria-hidden="true">↗</span><h3>議論タイマー</h3><p>昼の議論や進行の時間を計る。</p></a>
     </div>
-  </div>
-
-  <!-- 動画下の広告 -->
-  <div class="affiliate-banner" style="text-align:center;margin:1.5rem auto;padding:0.5rem 0;max-width:600px;">
-    <a href="https://af.moshimo.com/af/c/click?a_id=5422316&p_id=54&pc_id=54&pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&p_id=54&pc_id=54&pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy">
-  </div>
-
-  <h2 class="section-title">&#x1F4A1; 今日のワンポイント</h2>
-  <div id="dailyTip"></div>
-
-  <script>
-  (function() {
-    const tips = [
-      { title: '初日のCOタイミング', text: '占い師は初日朝に即COするのが安定です。遅れると信用を落としたり、真占いが噛まれるリスクが高まります。ただし、潜伏占いという戦術もあるので、部屋のルールに合わせましょう。', type: '' },
-      { title: '騙りのリスク', text: '役職を騙る（嘘のCOをする）場合は、最後まで矛盾なく演じ切る覚悟が必要です。中途半端な騙りは村に迷惑がかかるので、慣れるまでは素直にプレイしましょう。', type: 'warning' },
-      { title: '投票先は早めに決める', text: '議論だけして投票をギリギリまで迷うと突然死のリスクがあります。議論中に常に「自分なら誰に投票するか」を考えておきましょう。', type: '' },
-      { title: '狩人は絶対にCOしない', text: '狩人は最も潜伏が重要な役職です。COすると人狼に護衛先がバレてしまい、護衛の意味がなくなります。吊り指定された時だけCOしましょう。', type: 'warning' },
-      { title: '縄計算を覚えよう', text: '残り吊り回数 = (生存人数-1) / 2（切り捨て）。縄計算ができると「あと何回ミスできるか」が分かり、議論の優先順位が明確になります。', type: '' },
-      { title: 'ライン考察のコツ', text: '投票先・発言の庇い合い・反応の関係性を見て人狼のラインを推理しましょう。人狼同士は身内切りしないことが多いので、投票パターンは重要な手がかりです。', type: '' },
-      { title: 'グレランの重要性', text: 'グレラン（グレーからランダム投票）は情報が少ない初日に有効です。各自が怪しいと思う人に投票し、票の集まり方から新たな情報を得られます。', type: '' },
-      { title: '漂白噛みに注意', text: '偽占い師が白を出した相手を人狼が噛む「漂白噛み」は上級テクニック。噛まれた人が必ず村側とは限りません。占い師の真偽判定と合わせて考えましょう。', type: 'warning' },
-      { title: 'メモを取る習慣を', text: '占い結果・霊能結果・投票先・死亡者の役職を毎日メモする習慣をつけましょう。情報整理ができる人は推理の精度が格段に上がります。', type: '' },
-      { title: '発言は量より質', text: '多弁でも中身がない発言は村目に見えません。「誰が怪しいか」「なぜそう思うか」を具体的に述べることで、村側からの信頼を得られます。', type: '' },
-      { title: '共有者の片方COテクニック', text: '共有者の1人だけがCOし、もう1人は潜伏する「片方CO」は強力な戦術。潜伏側が偽占いに黒を出されたら共有COで偽確定させられます。', type: '' },
-      { title: '猫又のCOタイミング', text: '猫又は吊り指定された時にCOするのが基本。人狼は猫又を噛めないため、COすると実質的な確定白になります。ただし黒猫との真偽が問題になることも。', type: '' },
-      { title: '身内切りの見抜き方', text: '人狼が仲間に投票する「身内切り」は高度なテクニック。見抜くコツは、投票のタイミングと投票理由の薄さ。あまりにも簡単に仲間を切る人は逆に怪しいです。', type: 'warning' },
-      { title: 'PP対策の基本', text: 'PP（パワープレイ）は人狼側が過半数を取った時に成立します。対策として、縄余裕が少ない時は確実な処刑先を選びましょう。狂人が人狼を把握していない場合はチャンスあり。', type: 'warning' },
-      { title: '罠師の罠設置先', text: '罠師の罠は人狼の噛み先を予測して設置します。占い師護衛は狩人に任せ、罠は「確白で噛まれそうな人」や「自分自身」に設置するのが効果的です。', type: '' },
-      { title: '霊能結果の活用法', text: '霊能結果は占い師の真偽を判定する最も確実な材料です。占い師が黒を出した人が処刑されて霊能で白なら、その占い師は偽確定。結果は毎日記録しましょう。', type: '' },
-      { title: '最終日の心構え', text: '最終日3人の時、人狼は必ず村人に投票します。冷静に今までの情報を振り返り、矛盾点がないか確認。感情に流されず、論理で判断するのが勝利への鍵です。', type: 'warning' },
-      { title: '狂人の占い騙りのコツ', text: '狂人が占いを騙る時は「白出し」を基本に。序盤に黒特攻すると霊能で偽バレするリスク大。まずは真占いの信用を下げることに集中しましょう。', type: '' },
-      { title: '進行役の心得', text: '進行役（共有者・霊能者）は感情的にならず公平に進めることが大切。指定先は「なぜその人か」を論理的に説明し、村全体の納得感を重視しましょう。', type: '' },
-      { title: '噛み筋から分かること', text: '人狼の噛み先には必ず意図があります。「確白ばかり噛まれる」→グレーに仲間がいる。「占い師護衛を避ける噛み」→噛み合わせ狙い。噛み筋考察は上級者への近道です。', type: '' },
-    ];
-    const today = new Date();
-    const idx = (today.getFullYear() * 366 + today.getMonth() * 31 + today.getDate()) % tips.length;
-    const tip = tips[idx];
-    document.getElementById('dailyTip').innerHTML =
-      '<div class="tip-box' + (tip.type ? ' ' + tip.type : '') + '"><strong>' + tip.title + '</strong><br>' + tip.text + '</div>';
-  })();
-  </script>
-
-  </div>
-  <aside class="sidebar">
-    <div class="ad-placeholder">
-      <!-- ここに広告コードを挿入（160×600 ワイドスカイスクレイパー） -->
-      広告スペース<br>160×600
-    </div>
-    <div class="sidebar-ad-slot" style="margin-top:1rem;">
-      <a href="https://af.moshimo.com/af/c/click?a_id=5422323&p_id=54&pc_id=54&pl_id=1231" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000001231.gif" width="120" height="500" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422323&p_id=54&pc_id=54&pl_id=1231" width="1" height="1" style="border:none;" alt="" loading="lazy">
-    </div>
-  </aside>
-</div>
-</main>
-
-<div class="affiliate-banner">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-</div>
-
-<footer class="site-footer">
-  <div class="footer-columns">
-    <div>
-      <h4>攻略コンテンツ</h4>
+  </section>
+  <section class="wrap" id="directory" aria-labelledby="directory-title">
+    <div class="section-head"><h2 id="directory-title">全コンテンツ</h2></div>
+    <div class="links">
       <a href="roles.html">役職一覧</a>
-      <a href="guide.html">初心者ガイド</a>
-      <a href="strategy.html">立ち回りガイド</a>
-      <a href="queen-wise.html">女王部屋攻略</a>
-      <a href="v3roles.html">V3新役職</a>
-    </div>
-    <div>
-      <h4>データ・資料</h4>
-      <a href="glossary.html">用語集</a>
-      <a href="composition.html">編成シミュレーター</a>
       <a href="characters.html">キャラクター</a>
-      <a href="synergy.html">役職相性</a>
-      <a href="exclusion.html">同村制限</a>
-      <a href="faq.html">FAQ</a>
-    </div>
-    <div>
-      <h4>ツール</h4>
-      <a href="timer.html">議論タイマー</a>
-      <a href="rope-calc.html">縄計算</a>
-      <a href="notepad.html">メモ帳</a>
-      <a href="memo.html">ゲームメモ</a>
-      <a href="copipe.html">コピペ集</a>
+      <a href="guide.html">初心者ガイド</a>
+      <a href="strategy.html">立ち回り</a>
+      <a href="composition.html">編成考察</a>
+      <a href="glossary.html">用語集</a>
       <a href="templates.html">部屋テンプレ</a>
+      <a href="copipe.html">コピペ集</a>
+      <a href="v3roles.html">V3新役職</a>
+      <a href="queen-wise.html">女王部屋</a>
+      <a href="faq.html">FAQ</a>
+      <a href="timer.html">タイマー</a>
+      <a href="exclusion.html">同村制限</a>
+      <a href="rope-calc.html">縄計算</a>
+      <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="quiz.html">クイズ</a>
-    </div>
-    <div>
-      <h4>サイト情報</h4>
-      <a href="index.html">ホーム</a>
+      <a href="notepad.html">対戦中のメモ帳</a>
+      <a href="memo.html">対戦後の記録</a>
+      <a href="role-compatibility.html">役職相性マトリクス</a>
+      <a href="gallery.html">ギャラリー</a>
+      <a href="ai-advisor.html">AI相談</a>
       <a href="settings.html">設定</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="contact.html">お問い合わせ</a>
+      <a href="room-id.html">部屋ID</a>
+      <a href="survivor-count.html">生存者カウント</a>
+      <a href="pc-app.html">PCアプリ</a>
+      <a href="intro-video.html">紹介動画</a>
+      <a href="https://toukanno.github.io/react-modern-site/">管理者用Webアプリ ↗</a>
+      <a href="https://www.youtube.com/watch?v=QRm8eWFq8mw">参考動画 ↗</a>
     </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>このサイトは非公式ファンサイトです。ゲームの仕様はアプリ内ヘルプもご確認ください。</p>
+  <p><a href="https://www.sorairo.jp/products/jrvs.html">公式サイト</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="contact.html">お問い合わせ</a></p>
+  <div class="affiliate-banner" style="text-align:center;margin:2rem auto;padding:0.5rem 0;max-width:600px;"><p class="ad-label">PR</p>
+    <a href="https://af.moshimo.com/af/c/click?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000001252.gif" width="234" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" width="1" height="1" style="border:none;" alt="" loading="lazy">
   </div>
-  <p>人狼ジャッジメント 攻略データベース - ファンサイト</p>
-  <p>本サイトは非公式のファンサイトです。「人狼ジャッジメント」はそらいろ株式会社の登録商標です。</p>
 </footer>
+<script>
+  const search = document.querySelector('#role-search');
+  const side = document.querySelector('#role-side');
+  const cards = [...document.querySelectorAll('[data-role]')];
+  const status = document.querySelector('#role-status');
+  const empty = document.querySelector('#empty-roles');
 
+  function updateRoles() {
+    const term = search.value.normalize('NFKC').trim();
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = !card.dataset.role.includes(term) || Boolean(side.value && card.dataset.side !== side.value);
+      visible += Number(!card.hidden);
+    }
+    status.textContent = visible + '件の主要役職';
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener('input', updateRoles);
+  side.addEventListener('change', updateRoles);
+  document.querySelector('#role-controls').hidden = false;
+  status.hidden = false;
+  updateRoles();
+</script>
 <script src="js/common.js"></script>
 </body>
 </html>

@@ -1,70 +1,40 @@
-const CACHE_NAME = 'jinro-judgment-fansite-v15';
-const ASSETS = [
-  './',
-  './index.html',
-  './roles.html',
-  './guide.html',
-  './strategy.html',
-  './composition.html',
-  './glossary.html',
-  './character.html',
-  './characters.html',
-  './copipe.html',
-  './queen-wise.html',
-  './v3roles.html',
-  './templates.html',
-  './faq.html',
-  './timer.html',
-  './exclusion.html',
-  './rope-calc.html',
-  './synergy.html',
-  './quiz.html',
-  './notepad.html',
-  './memo.html',
-  './settings.html',
-  './role-compatibility.html',
-  './404.html',
-  './privacy.html',
-  './contact.html',
-  './gallery.html',
-  './survivor-count.html',
-  './js/common.js',
-  './js/roles-data.js',
-  './js/theme.js',
-];
+const CACHE_PREFIX = 'jinro-judgment-fansite-';
+const CACHE_NAME = CACHE_PREFIX + 'v16';
+const OFFLINE = './offline.html';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.add(OFFLINE);
+    await Promise.allSettled(['./index.html', './guide.html', './roles.html', './js/common.js'].map(path => cache.add(path)));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') {
-    return;
-  }
-
-  // Network-first strategy: always try network, fallback to cache
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
-        }
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch {
+      const saved = await cache.match(request);
+      if (saved) return saved;
+      if (request.mode === 'navigate') return (await cache.match(OFFLINE)) || Response.error();
+      return Response.error();
+    }
+  })());
 });

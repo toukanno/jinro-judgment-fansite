@@ -11,13 +11,13 @@
   <meta name="description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
   <meta property="og:title" content="役職一覧 - 人狼ジャッジメント攻略">
   <meta property="og:description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
-  <link rel="canonical" href="https://toukanno.github.io/jinro-judgment-fansite/roles.html">
-  <meta property="og:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
+  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/roles.html">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="役職一覧 - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
-  <meta name="twitter:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
-  <meta property="og:url" content="https://toukanno.github.io/jinro-judgment-fansite/roles.html">
+  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/roles.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +86,7 @@
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
      crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -93,33 +94,14 @@
   <div class="header-inner">
     <a href="index.html" class="site-logo"><span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース</a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
-    <nav class="main-nav">
-      <ul>
+    <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
         <li><a href="roles.html">役職一覧</a></li>
-        <li><a href="characters.html">キャラクター</a></li>
         <li><a href="guide.html">初心者ガイド</a></li>
-        <li><a href="strategy.html">立ち回り</a></li>
-        <li><a href="composition.html">編成考察</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li><a href="templates.html">部屋テンプレ</a></li>
-        <li><a href="copipe.html">コピペ集</a></li>
-        <li><a href="v3roles.html">V3新役職</a></li>
-        <li><a href="queen-wise.html">女王部屋</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="timer.html">タイマー</a></li>
-        <li><a href="exclusion.html">同村制限</a></li>
-        <li><a href="rope-calc.html">縄計算</a></li>
-        <li><a href="synergy.html">役職相性</a></li>
-        <li><a href="quiz.html">クイズ</a></li>
-        <li><a href="notepad.html">メモ帳</a></li>
-        <li><a href="memo.html">ゲームメモ</a></li>
-        <li><a href="role-compatibility.html">相性表</a></li>
-        <li><a href="gallery.html">ギャラリー</a></li>
-        <li><a href="ai-advisor.html">AI相談</a></li>
-        <li><a href="settings.html">設定</a></li>
-      </ul>
-    </nav>
+        <li><a href="composition.html">編成</a></li>
+        <li><a href="index.html#tools">進行ツール</a></li>
+        <li><a href="index.html#directory">全コンテンツ</a></li>
+      </ul></nav>
   </div>
 </header>
 
@@ -131,7 +113,8 @@
   <h1 class="section-title">&#x1F3AD; 役職データベース</h1>
 
   <div class="search-bar">
-    <input type="text" class="search-input" id="roleSearch" placeholder="役職名で検索...">
+    <label for="roleSearch">役職検索</label>
+    <input type="search" class="search-input" id="roleSearch" placeholder="役職名で検索...">
     <button class="filter-btn active" data-team="all">全て</button>
     <button class="filter-btn" data-team="village">市民陣営</button>
     <button class="filter-btn" data-team="werewolf">人狼陣営</button>
@@ -141,7 +124,7 @@
     <button class="filter-btn" data-team="devil">悪魔陣営</button>
     <button class="filter-btn" data-team="chicken">チキン陣営</button>
   </div>
-  <div class="role-count" id="roleCount"></div>
+  <div class="role-count" id="roleCount" role="status" aria-atomic="true"></div>
 
   <div id="roleList" class="card-grid"></div>
   <div id="roleDetail" class="role-detail"></div>
@@ -150,7 +133,8 @@
   <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem;">特定の役職の組み合わせは同じ屋敷に配置できません。<span style="color:#f85149;">&#x2716;</span> が付いている組み合わせは同村不可です。</p>
 
   <div class="exclusion-controls" style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
-    <input type="text" id="exclusionSearch" class="search-input" placeholder="役職名で絞り込み..." style="flex:1;min-width:180px;">
+    <label for="exclusionSearch">同村制限の検索</label>
+    <input type="search" id="exclusionSearch" class="search-input" placeholder="役職名で絞り込み..." style="flex:1;min-width:180px;">
     <button class="filter-btn active" data-ex-mode="matrix" onclick="switchExMode('matrix',this)">マトリクス表</button>
     <button class="filter-btn" data-ex-mode="list" onclick="switchExMode('list',this)">リスト表示</button>
   </div>
@@ -207,9 +191,9 @@
 </div>
 </main>
 
-<div class="affiliate-banner">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+<div class="affiliate-banner"><p class="ad-label">PR</p>
+  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
 </div>
 
 <footer class="site-footer">
@@ -227,7 +211,7 @@
       <a href="glossary.html">用語集</a>
       <a href="composition.html">編成シミュレーター</a>
       <a href="characters.html">キャラクター</a>
-      <a href="synergy.html">役職相性</a>
+      <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="exclusion.html">同村制限</a>
       <a href="faq.html">FAQ</a>
     </div>
@@ -235,8 +219,8 @@
       <h4>ツール</h4>
       <a href="timer.html">議論タイマー</a>
       <a href="rope-calc.html">縄計算</a>
-      <a href="notepad.html">メモ帳</a>
-      <a href="memo.html">ゲームメモ</a>
+      <a href="notepad.html">対戦中のメモ帳</a>
+      <a href="memo.html">対戦後の記録</a>
       <a href="copipe.html">コピペ集</a>
       <a href="templates.html">部屋テンプレ</a>
       <a href="quiz.html">クイズ</a>
@@ -255,31 +239,8 @@
 
 <script src="js/roles-data.js"></script>
 <script src="js/common.js"></script>
+<script src="js/exclusion-data.js"></script>
 <script>
-// ===== 同村しない役職データ =====
-const EXCLUSION_DATA = {
-  '女王': ['キューピッド','悪女','酔っぱらい'],
-  '恋人': ['赤ずきん','魔女','蘇る人狼','キューピッド','悪女'],
-  '独裁者': ['疫病神'],
-  '生霊': ['赤ずきん','魔女','蘇る人狼','怪盗','純愛者','復讐者','テレパシスト'],
-  '赤ずきん': ['恋人','生霊','キューピッド','悪女'],
-  '魔女': ['怪盗','恋人','生霊','プリンセス','ゾンビマニア','キューピッド','悪女'],
-  '蘇る人狼': ['恋人','生霊','キューピッド','悪女'],
-  '怪盗': ['魔女','生霊','饒舌な狩人','酔っぱらい','悪女','純愛者','復讐者','テレパシスト'],
-  '饒舌な狩人': ['怪盗'],
-  'プリンセス': ['魔女','キューピッド','悪女','酔っぱらい'],
-  'キューピッド': ['赤ずきん','魔女','蘇る人狼','恋人','女王','プリンセス','悪女','酔っぱらい','疫病神'],
-  '悪女': ['赤ずきん','魔女','怪盗','蘇る人狼','恋人','女王','プリンセス','キューピッド','酔っぱらい','疫病神'],
-  '酔っぱらい': ['怪盗','女王','プリンセス','キューピッド','悪女'],
-  '疫病神': ['独裁者','キューピッド','悪女'],
-  'ゾンビマニア': ['魔女'],
-  '純愛者': ['怪盗','生霊','テレパシスト'],
-  '復讐者': ['怪盗','生霊'],
-  '狼少年': ['狼少女'],
-  '狼少女': ['狼少年'],
-  'テレパシスト': ['怪盗','生霊','純愛者']
-};
-
 // Build symmetric lookup
 const exRoles = [...new Set(Object.keys(EXCLUSION_DATA).concat(...Object.values(EXCLUSION_DATA)))].sort();
 const exSet = new Set();
@@ -347,9 +308,25 @@ renderExList('');
     return;
   }
 
+  function normalizeRoleSearch(value) {
+    return value.normalize('NFKC').trim().toLowerCase()
+      .replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
+  }
+
+  const aliases = {
+    '占い師': 'うらないし 占 うらない',
+    '霊能者': 'れいのうしゃ 霊 れいのう',
+    '狩人': 'かりうど 狩 かり',
+    '人狼': 'じんろう 狼 おおかみ',
+    '狂人': 'きょうじん 狂',
+    '妖狐': 'ようこ 狐 きつね',
+    '市民': 'しみん 村人 むらびと'
+  };
+
   function renderCards(filter = '', team = 'all') {
+    const query = normalizeRoleSearch(filter);
     const filtered = ROLES_DATA.filter(r => {
-      const matchName = r.name.includes(filter) || r.description.includes(filter) || r.ability.includes(filter);
+      const matchName = normalizeRoleSearch([r.name, aliases[r.name] || '', r.description, r.ability].join(' ')).includes(query);
       const matchTeam = team === 'all' || r.team === team;
       return matchName && matchTeam;
     });
@@ -395,9 +372,9 @@ renderExList('');
   }
 
   // Filter buttons
-  document.querySelectorAll('.filter-btn').forEach(btn => {
+  document.querySelectorAll('.filter-btn[data-team]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter-btn[data-team]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeTeam = btn.dataset.team;
       detail.classList.remove('show');

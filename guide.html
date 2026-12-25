@@ -11,13 +11,13 @@
   <meta name="description" content="人狼ジャッジメントを始めたばかりの方へ。ゲームの基本ルール・進行の流れ・マナーを解説。">
   <meta property="og:title" content="初心者ガイド - 人狼ジャッジメント攻略">
   <meta property="og:description" content="人狼ジャッジメントを始めたばかりの方へ。ゲームの基本ルール・進行の流れ・マナーを解説。">
-  <link rel="canonical" href="https://toukanno.github.io/jinro-judgment-fansite/guide.html">
-  <meta property="og:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
+  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/guide.html">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="初心者ガイド - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="人狼ジャッジメントを始めたばかりの方へ。ゲームの基本ルール・進行の流れ・マナーを解説。">
-  <meta name="twitter:image" content="https://toukanno.github.io/jinro-judgment-fansite/icons/icon-512.svg">
-  <meta property="og:url" content="https://toukanno.github.io/jinro-judgment-fansite/guide.html">
+  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/guide.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +99,7 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
      crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -106,33 +107,14 @@
   <div class="header-inner">
     <a href="index.html" class="site-logo"><span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース</a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
-    <nav class="main-nav">
-      <ul>
+    <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
         <li><a href="roles.html">役職一覧</a></li>
-        <li><a href="characters.html">キャラクター</a></li>
         <li><a href="guide.html">初心者ガイド</a></li>
-        <li><a href="strategy.html">立ち回り</a></li>
-        <li><a href="composition.html">編成考察</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li><a href="templates.html">部屋テンプレ</a></li>
-        <li><a href="copipe.html">コピペ集</a></li>
-        <li><a href="v3roles.html">V3新役職</a></li>
-        <li><a href="queen-wise.html">女王部屋</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="timer.html">タイマー</a></li>
-        <li><a href="exclusion.html">同村制限</a></li>
-        <li><a href="rope-calc.html">縄計算</a></li>
-        <li><a href="synergy.html">役職相性</a></li>
-        <li><a href="quiz.html">クイズ</a></li>
-        <li><a href="notepad.html">メモ帳</a></li>
-        <li><a href="memo.html">ゲームメモ</a></li>
-        <li><a href="role-compatibility.html">相性表</a></li>
-        <li><a href="gallery.html">ギャラリー</a></li>
-        <li><a href="ai-advisor.html">AI相談</a></li>
-        <li><a href="settings.html">設定</a></li>
-      </ul>
-    </nav>
+        <li><a href="composition.html">編成</a></li>
+        <li><a href="index.html#tools">進行ツール</a></li>
+        <li><a href="index.html#directory">全コンテンツ</a></li>
+      </ul></nav>
   </div>
 </header>
 
@@ -358,13 +340,14 @@
         <ul>
           <li>占い師が複数いる場合、それぞれの結果を並べて比較</li>
           <li>白確定・黒確定・グレーを明確に分ける</li>
-          <li>下の<a href="#" onclick="document.querySelector('[data-modal=memo-2-1]').click();return false;">進行メモ</a>を参考にしよう</li>
+          <li>下の<button type="button" class="modal-trigger" data-modal="memo-2-1">進行メモを開く</button>を参考にしよう</li>
         </ul>
       </div>
     </div>
   </div>
 
   <h2 class="section-title">&#x1F4CC; Wikiでよく使われる進行メモ</h2>
+  <p>下の進行例は、基本的な市民・人狼編成での考え方です。役職欠け・初日占い・市民騙り・第三陣営の有無を確認してから、その屋敷に当てはめてください。</p>
   <div class="modal-trigger-list">
     <button class="modal-trigger" type="button" data-modal="memo-1-1">
       <span class="label">1-1進行（占い1・霊能1）</span><br>
@@ -384,17 +367,7 @@
     </button>
   </div>
 
-  <h2 class="section-title">&#x1F3A7; 快適プレイのおすすめアイテム</h2>
-  <div class="card-grid">
-    <div class="card" style="text-align:center;">
-      <div class="card-icon">&#x1F3A7;</div>
-      <h3>ゲーミングヘッドセット</h3>
-      <p>ボイスチャットで議論するならマイク付きヘッドセットがあると快適。相手の声もクリアに聞こえて、推理に集中できます。</p>
-      <a href="https://af.moshimo.com/af/c/click?a_id=5422316&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%259F%25E3%2583%25B3%25E3%2582%25B0%25E3%2583%2598%25E3%2583%2583%25E3%2583%2589%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="btn btn-primary" style="display:inline-block;margin-top:.8rem;padding:.6rem 1.5rem;text-decoration:none;color:#fff;">楽天で見る</a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
-    </div>
-  </div>
-
-  <!-- ===== 中級者への道 ===== -->
+    <!-- ===== 中級者への道 ===== -->
   <h2 class="section-title">&#x1F4C8; 初心者→中級者へのロードマップ</h2>
   <p style="color:var(--text-muted);margin-bottom:1rem;">基本を覚えたら、以下のステップで段階的にスキルアップしましょう。</p>
 
@@ -485,14 +458,14 @@
     <h2 id="phone-stand-pr-title">PR｜卓上スマホスタンド</h2>
     <p>スマホを立ててプレイしたいときに使える、折りたたみ式のスタンドです。</p>
     <p><a href="https://a.r10.to/hPORc4" rel="sponsored nofollow">HONESTのスマホスタンドを楽天市場で見る</a></p>
-    <small>リンク経由で購入されると、当サイトに報酬が入る場合があります。</small>
+    <small>リンク経由で購入されると、当サイトに報酬が入る場合があります。価格・在庫は楽天市場でご確認ください。</small>
   </section>
 
 </main>
 
-<div class="affiliate-banner">
-  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
-  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+<div class="affiliate-banner"><p class="ad-label">PR</p>
+  <span class="af-pc"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000620.gif" width="468" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=620" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
+  <span class="af-sp"><a href="https://af.moshimo.com/af/c/click?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000000617.gif" width="100" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422316&amp;p_id=54&amp;pc_id=54&amp;pl_id=617" width="1" height="1" style="border:none;" alt="" loading="lazy"></span>
 </div>
 
 <footer class="site-footer">
@@ -510,7 +483,7 @@
       <a href="glossary.html">用語集</a>
       <a href="composition.html">編成シミュレーター</a>
       <a href="characters.html">キャラクター</a>
-      <a href="synergy.html">役職相性</a>
+      <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="exclusion.html">同村制限</a>
       <a href="faq.html">FAQ</a>
     </div>
@@ -518,8 +491,8 @@
       <h4>ツール</h4>
       <a href="timer.html">議論タイマー</a>
       <a href="rope-calc.html">縄計算</a>
-      <a href="notepad.html">メモ帳</a>
-      <a href="memo.html">ゲームメモ</a>
+      <a href="notepad.html">対戦中のメモ帳</a>
+      <a href="memo.html">対戦後の記録</a>
       <a href="copipe.html">コピペ集</a>
       <a href="templates.html">部屋テンプレ</a>
       <a href="quiz.html">クイズ</a>
@@ -543,6 +516,7 @@ const wikiMemoData = {
   'memo-1-1': {
     title: '1-1進行（占い1・霊能1）',
     body: `
+      <p>前提：屋敷の編成、役職欠け、初日占いの設定を確認。CO人数だけで役職の真偽は確定しません。</p>
       <p>占い師が1人だけの場合、<strong>その占い師が真か偽かの判断が最重要</strong>です。欠けありルールなら、真占い師が欠けている可能性もあります。</p>
       <p><strong>真占い師の場合：</strong>占い結果を信頼して進行。黒が出たら霊能結果と照合して処刑。白が出た人はグレーから外して詰めていきます。</p>
       <p><strong>偽占い師の可能性：</strong>狂人や人狼が騙っている場合、占い結果が嘘です。発言の不自然さ、占い理由の薄さ、噛み先との矛盾がないかを常にチェックしましょう。</p>
@@ -552,6 +526,7 @@ const wikiMemoData = {
   'memo-2-1': {
     title: '2-1進行（占い2・霊能1）',
     body: `
+      <p>前提：屋敷の編成、役職欠け、初日占いの設定を確認。CO人数だけで役職の真偽は確定しません。</p>
       <p>初日はグレー詰め（グレラン）で情報を増やし、翌日以降に占い結果と投票先のラインを照合して詰める進行が基本です。</p>
       <p>占い候補は結果だけでなく、占い理由・発言の一貫性・噛み先との整合性をセットで比較すると真偽を見分けやすくなります。</p>
       <p>片方を早期に盲信すると情報を捨てやすいので、黒先・白先・投票傾向を毎日メモするのがおすすめです。</p>
@@ -560,6 +535,7 @@ const wikiMemoData = {
   'memo-3-1': {
     title: '3-1進行（占い3・霊能1）',
     body: `
+      <p>前提：屋敷の編成、役職欠け、初日占いの設定を確認。CO人数だけで役職の真偽は確定しません。</p>
       <p>人狼・狂人の騙りが混ざっている可能性が高いため、占いロラ（占い候補を順番に吊る）で人外を確実に減らす進行が安定しやすいです。</p>
       <p>途中で黒が出ても、霊能結果や縄余裕と相談しながら「ロラ完遂」を重視すると取りこぼしを防げます。</p>
       <p>ロラ中は灰の発言精査が重要です。最終日に備えて、誰がどの占い候補を強く庇っていたかを整理しておきましょう。</p>

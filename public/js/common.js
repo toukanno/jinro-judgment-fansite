@@ -1,5 +1,8 @@
 // ===== Mobile Nav Toggle =====
 document.addEventListener('DOMContentLoaded', () => {
+  // Clear keys saved by releases that used localStorage.
+  try { localStorage.removeItem('jg-anthropic-api-key'); } catch { /* storage unavailable */ }
+
   // Skip to content link (accessibility)
   const mainContent = document.querySelector('main, .container, .timer-container, .memo-container');
   if (mainContent && !document.querySelector('.skip-link')) {
@@ -14,16 +17,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.main-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
+    nav.id ||= 'main-navigation';
+    nav.setAttribute('aria-label', 'メインメニュー');
+    const setMenuOpen = open => {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.setAttribute('aria-controls', nav.id);
+    setMenuOpen(false);
+    toggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenuOpen(false);
     });
-    // Close menu when a link is clicked (SP)
-    nav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
     });
   }
 
@@ -58,7 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentPage = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.main-nav a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href === currentPage) a.classList.add('active');
+    if (href === currentPage) {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    }
     const meta = NAV_META[href];
     if (meta) {
       a.style.borderLeftColor = meta.color;
@@ -105,35 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // PC Sticky Sidebar (auto-inject on 900px+ screens with long content)
-  if (window.matchMedia('(min-width: 900px)').matches && !document.querySelector('.page-sidebar')) {
-    var mainEl = document.querySelector('main.container, main');
-    if (mainEl && mainEl.scrollHeight > 600) {
-      var wrapper = document.createElement('div');
-      wrapper.className = 'page-with-sidebar';
-      mainEl.parentNode.insertBefore(wrapper, mainEl);
-      wrapper.appendChild(mainEl);
-      var sidebar = document.createElement('aside');
-      sidebar.className = 'page-sidebar';
-      sidebar.innerHTML =
-        '<div class="sidebar-ad-slot">'
-        + '<div class="ad-label">\u5E83\u544A</div>'
-        + '<div class="sidebar-ad-placeholder">'
-        + '<!-- \u3053\u3053\u306B\u5E83\u544A\u30B3\u30FC\u30C9\u3092\u633F\u5165 -->'
-        + '\u5E83\u544A\u30B9\u30DA\u30FC\u30B9<br>300\u00D7250'
-        + '</div>'
-        + '</div>'
-        + '<div class="sidebar-ad-slot">'
-        + '<div class="ad-label">\u5E83\u544A</div>'
-        + '<div class="sidebar-ad-placeholder">'
-        + '<!-- \u3053\u3053\u306B\u5E83\u544A\u30B3\u30FC\u30C9\u3092\u633F\u5165 -->'
-        + '\u5E83\u544A\u30B9\u30DA\u30FC\u30B9<br>300\u00D7250'
-        + '</div>'
-        + '</div>';
-      wrapper.appendChild(sidebar);
-    }
-  }
-
   // Scroll progress bar (auto-inject)
   if (!document.querySelector('.scroll-progress')) {
     const bar = document.createElement('div');
@@ -159,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (breadcrumbEl && !document.querySelector('script[type="application/ld+json"][data-bc]')) {
     const links = breadcrumbEl.querySelectorAll('a');
     const items = [];
-    const base = 'https://toukanno.github.io/jinro-judgment-fansite/';
+    const base = 'https://jinro-judgment-fansite.vercel.app/';
     links.forEach((a, i) => {
       items.push({
         '@type': 'ListItem',
@@ -204,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = '#' + h.id;
-        a.textContent = h.textContent.replace(/^[\s\S]{0,2}/, '').trim() || h.textContent.trim();
+        a.textContent = h.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
         li.appendChild(a);
         list.appendChild(li);
       });
@@ -215,8 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Scroll reveal animation for cards and sections
-  if ('IntersectionObserver' in window) {
-    const revealTargets = document.querySelectorAll('.card, .accordion-item, .tip-box, .strat-card, .strat-section');
+  if (document.querySelector('.site-header') && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealTargets = document.querySelectorAll('.card:not(:focus-within), .accordion-item, .strat-card, .strat-section');
     revealTargets.forEach(el => el.classList.add('reveal'));
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

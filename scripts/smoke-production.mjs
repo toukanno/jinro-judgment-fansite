@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+
+const base = new URL(process.argv[2] ?? 'https://jinro-judgment-fansite.vercel.app/');
+const expected = {
+  'index.html': ['主要役職', 'id="role-search"', 'id="directory"'],
+  'guide.html': ['id="phone-stand-pr"', 'PR｜卓上スマホスタンド', 'https://a.r10.to/hPORc4'],
+  'roles.html': ['id="roleSearch"', 'role="status"', 'js/exclusion-data.js'],
+  'rope-calc.html': ['id="allies"', 'id="guarded-night"'],
+  'composition.html': ['id="first-divination"', 'id="consecutive-guard"'],
+  'notepad.html': ['id="memo-copy-text"', 'id="memo-save-status"'],
+  'timer.html': ['performance.now()'],
+  'ai-advisor.html': ['id="apiKeyClearBtn"'],
+  'privacy.html': ['楽天アフィリエイト', 'Anthropic'],
+  'offline.html': ['インターネットに接続できません'],
+  'sw.js': ['jinro-judgment-fansite-', 'cache.match(OFFLINE)'],
+};
+
+await Promise.all(Object.entries(expected).map(async ([path, markers]) => {
+  const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(15_000) });
+  assert.ok(response.ok, `${path}: HTTP ${response.status}`);
+  const body = await response.text();
+  for (const marker of markers) {
+    assert.ok(body.includes(marker), `${path}: expected ${marker}`);
+  }
+  console.log(`OK ${path}`);
+}));
