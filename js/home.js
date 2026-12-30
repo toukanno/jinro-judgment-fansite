@@ -1,4 +1,4 @@
-/* global ROLES_DATA, TEAM_INFO */
+/* global ROLES_DATA, TEAM_INFO, rolePortrait */
 const $ = selector => document.querySelector(selector)
 const menu = $('#toggle')
 const nav = $('#navigation')
@@ -105,6 +105,7 @@ function renderRole(role) {
   name.textContent = role.name
   const ability = document.createElement('p')
   ability.textContent = role.description
+  if (typeof rolePortrait === 'function') link.insertAdjacentHTML('afterbegin', rolePortrait(role.name))
   link.append(tag, name, ability)
   row.append(link, saveButton(role.name))
   return row

@@ -1,19 +1,129 @@
-/* A compact thumbnail leaves the full card width available for the synopsis. */
+@font-face {
+  font-family: CatalogMincho;
+  src: url('/art/mincho.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+.role-catalog {
+  --catalog-title: CatalogMincho, "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+.role-catalog .main-content { min-width: 0; padding-top: 1.3rem; }
+.role-catalog .breadcrumb { margin-bottom: .7rem; }
+.catalog-head, .catalog-meta { display: flex; align-items: center; gap: 1rem; }
+.catalog-head { justify-content: space-between; margin-bottom: 1rem; }
+.catalog-head h1 {
+  font: 800 clamp(1.65rem,4vw,2.3rem)/1.3 var(--catalog-title);
+  letter-spacing: .08em;
+}
+.catalog-head h1::before { content: '◆'; color: #ea4959; font-size: .56em; margin-right: .55em; vertical-align: middle; }
+#roleSearch { flex: none; width: min(50%, 23rem); min-width: 0; background: var(--bg-secondary); font-size: 1rem; }
+.role-catalog .search-bar { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: .45rem; margin: 0; }
+.role-catalog [data-team] {
+  min-height: 44px;
+  font-size: clamp(.76rem,1.3vw,.88rem);
+  padding: .3rem 0;
+  color: var(--text-secondary);
+  border-radius: .45rem;
+}
+.role-catalog [data-team]:hover { border-color: #df4356; }
+.role-catalog [data-team].active { background: #b41f34; color: white; border-color: #eb485f; }
+.catalog-meta { font-size: .86rem; margin: .9rem 0; color: var(--text-secondary); }
+.catalog-meta a { color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #a64c55; }
+.catalog-meta a:hover { text-decoration-color: currentColor; }
+#roleCount { margin-right: auto; font-variant-numeric: tabular-nums; }
+#roleList { grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(.65rem,1.3vw,1.1rem); }
+#roleList .empty-list { grid-column: 1/-1; text-align: center; padding: 1.4rem; }
+.card.role-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border-radius: .65rem;
+  background: #101520;
+  border: 1px solid #45404a;
+  text-decoration: none;
+}
+.card.role-card::before { display: none; }
 .role-card .role-portrait {
-  float: right;
-  width: min(38%, 5.4rem);
-  height: 4.5rem;
-  margin-left: .65rem;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 15%;
-  border: 1px solid var(--border-primary);
-  border-radius: .55rem;
+  object-position: 50% 16%;
+  z-index: -1;
+  transition: transform .35s;
 }
-.role-card .role-portrait ~ p {
-  clear: right;
-  padding-top: .4rem;
+.card.role-card:hover, .card.role-card:focus-visible { border-color: #f1c288; box-shadow: 0 6px 24px #12040a66; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .role-card:hover .role-portrait { transform: scale(1.05); }
 }
-.role-card .role-portrait + h3,
+.role-caption {
+  width: 100%;
+  padding: 24% 7% 7%;
+  background: linear-gradient(transparent,rgba(7,8,16,.78) 39%,#090b13 94%);
+  text-shadow: 0 1px 4px black;
+}
+.role-caption .role-badge { background-color: #090b13cc; padding: .12em .65em; font-size: .69rem; }
+.role-caption .werewolf { color: #ff8289; }
+.role-caption .devil { color: #d4a6ff; }
+.role-caption .other { color: #d6d9e4; }
+.role-caption .fox { color: #ffcb72; }
+.card .role-caption h3 {
+  font: 800 clamp(1.1rem,1.8vw,1.4rem)/1.35 var(--catalog-title);
+  margin: .28rem 0;
+  color: #fffbef;
+  overflow-wrap: anywhere;
+}
+.card .role-caption p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: .79rem;
+  line-height: 1.5;
+  min-height: 3em;
+  color: #dbdce3;
+}
+.role-catalog h2 { scroll-margin-top: 6rem; }
+.table-role { color: var(--text-primary); display: inline-flex; gap: .6rem; align-items: center; white-space: nowrap; font-weight: 700; }
+.table-role img { width: 2.3rem; height: 2.7rem; border-radius: .3rem; object-fit: cover; object-position: center 18%; }
+.role-portrait[hidden] { display: none !important; }
+@media (min-width:1024px) {
+  .role-catalog .page-with-sidebar { grid-template-columns: minmax(0,1fr) 150px; }
+}
+@media (max-width:1160px) {
+  #roleList { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:780px) {
+  .role-catalog .page-with-sidebar { padding: 0 1rem; }
+  .role-catalog .search-bar { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #roleList { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:570px) {
+  .role-catalog .main-content { padding-top: .75rem; }
+  .role-catalog .page-with-sidebar { padding: 0 .8rem; }
+  .catalog-head { gap: .7rem; margin-bottom: .7rem; }
+  .catalog-head h1 { font-size: 1.45rem; }
+  .catalog-head h1::before { display: none; }
+  #roleSearch { width: 58%; padding: .55rem; }
+  #roleSearch::placeholder { font-size: .8rem; }
+  .role-catalog .search-bar { gap: .3rem; }
+  .role-catalog [data-team] { font-size: .76rem; }
+  .catalog-meta { font-size: .8rem; gap: .7rem; margin: .7rem 0; }
+  #roleList { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .card .role-caption p { font-size: .75rem; }
+}
+@media (max-width:360px) {
+  .role-catalog [data-team] { font-size: .7rem; }
+  .catalog-head h1 { font-size: 1.21rem; }
+  .card .role-caption h3 { font-size: 1rem; }
+  .card .role-caption p { display: none; }
+}
+
 .char-hero.with-portrait .char-name {
   font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   letter-spacing: .06em;
@@ -55,7 +165,6 @@
   color: var(--text-secondary);
   font-size: clamp(.83rem, 2.5vw, 1rem);
 }
-.with-portrait .role-badge,
-.role-card .role-portrait ~ .role-badge {
+.with-portrait .role-badge {
   color: var(--text-primary);
 }

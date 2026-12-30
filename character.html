@@ -7,17 +7,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
-  <title>人物紹介 - 人狼ジャッジメント攻略</title>
+  <title>役職ギャラリー - 人狼ジャッジメント攻略</title>
   <meta name="description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
-  <meta property="og:title" content="人物紹介 - 人狼ジャッジメント攻略">
+  <meta property="og:title" content="役職ギャラリー - 人狼ジャッジメント攻略">
   <meta property="og:description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
-  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/character.html">
-  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="人物紹介 - 人狼ジャッジメント攻略">
+  <link rel="canonical" href="https://jinro.toukanno.com/character.html">
+  <meta property="og:image" content="https://jinro.toukanno.com/share/roles.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="役職ギャラリー - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
-  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
-  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/character.html">
+  <meta name="twitter:image" content="https://jinro.toukanno.com/share/roles.jpg">
+  <meta property="og:url" content="https://jinro.toukanno.com/character.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,25 +44,23 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sidebar.css">
   <script src="js/theme.js"></script>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <style>
     /* ===== Gallery Mode ===== */
     .gallery-hero {
-      padding: 3rem 1.5rem 2rem;
+      padding: 2rem 1.5rem;
       text-align: center;
       border-bottom: 1px solid var(--border-primary);
-      background: linear-gradient(135deg, #1a1025 0%, #0d1117 50%, #0a1628 100%);
+      background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
     }
     .gallery-hero h1 {
       font-size: 2.2rem;
       font-weight: 900;
-      background: linear-gradient(90deg, #7ee787, #58a6ff, #f85149, #d29922);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      letter-spacing: .06em;
       margin-bottom: .5rem;
     }
-    .gallery-hero p { color: var(--text-muted); font-size: 1rem; }
+    .gallery-hero p { color: var(--text-secondary); font-size: 1rem; }
 
     .gallery-container {
       max-width: 1200px;
@@ -99,15 +99,14 @@
       transition: all .2s;
       white-space: nowrap;
     }
-    .team-filter.active { border-color: currentColor; }
-    .team-filter[data-team="all"].active { color: var(--text-primary); background: #21262d; }
-    .team-filter[data-team="village"].active { color: #7ee787; background: rgba(126,231,135,.12); }
-    .team-filter[data-team="werewolf"].active { color: #f85149; background: rgba(248,81,73,.12); }
-    .team-filter[data-team="fox"].active { color: #d29922; background: rgba(210,153,34,.12); }
-    .team-filter[data-team="lovers"].active { color: #db7ff7; background: rgba(219,127,247,.12); }
-    .team-filter[data-team="other"].active { color: var(--text-muted); background: rgba(139,148,158,.12); }
-    .team-filter[data-team="devil"].active { color: #9333ea; background: rgba(147,51,234,.12); }
-    .team-filter[data-team="chicken"].active { color: #f59e0b; background: rgba(245,158,11,.12); }
+    .team-filter.active { border-color: currentColor; color: var(--text-primary); background: var(--bg-secondary); }
+    .team-filter[data-team="village"].active { background: rgba(126,231,135,.12); }
+    .team-filter[data-team="werewolf"].active { background: rgba(248,81,73,.12); }
+    .team-filter[data-team="fox"].active { background: rgba(210,153,34,.12); }
+    .team-filter[data-team="lovers"].active { background: rgba(219,127,247,.12); }
+    .team-filter[data-team="other"].active { background: rgba(139,148,158,.12); }
+    .team-filter[data-team="devil"].active { background: rgba(147,51,234,.12); }
+    .team-filter[data-team="chicken"].active { background: rgba(245,158,11,.12); }
 
     .team-section-title {
       font-size: 1.4rem;
@@ -123,15 +122,15 @@
     .team-section-title .count {
       font-size: .85rem;
       font-weight: 500;
-      color: var(--text-faint);
+      color: var(--text-muted);
       margin-left: .5rem;
     }
 
     /* Character Cards */
     .char-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+      gap: 1rem;
     }
     .char-card {
       position: relative;
@@ -157,13 +156,21 @@
     .char-card[data-team="chicken"]:hover { border-color: #f59e0b; box-shadow: 0 8px 30px rgba(245,158,11,.15); }
 
     .char-card-banner {
-      height: 100px;
+      aspect-ratio: 1;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
+    .char-card-banner .role-portrait {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+    }
+    .char-card-banner .role-portrait:not([hidden]) + .char-card-icon { display: none; }
     .char-card[data-team="village"] .char-card-banner {
       background: linear-gradient(135deg, #0f2018 0%, #132a1c 50%, #0d1117 100%);
     }
@@ -222,10 +229,11 @@
     }
 
     .char-card-body {
-      padding: 1rem 1.2rem 1.2rem;
+      padding: .9rem 1rem 1rem;
     }
     .char-card-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       margin-bottom: .5rem;
@@ -243,14 +251,15 @@
       font-size: .7rem;
       font-weight: 700;
       white-space: nowrap;
+      color: var(--text-primary);
     }
-    .char-card[data-team="village"] .char-card-badge { background: rgba(126,231,135,.15); color: #7ee787; border: 1px solid rgba(126,231,135,.3); }
-    .char-card[data-team="werewolf"] .char-card-badge { background: rgba(248,81,73,.15); color: #f85149; border: 1px solid rgba(248,81,73,.3); }
-    .char-card[data-team="fox"] .char-card-badge { background: rgba(210,153,34,.15); color: #d29922; border: 1px solid rgba(210,153,34,.3); }
-    .char-card[data-team="lovers"] .char-card-badge { background: rgba(219,127,247,.15); color: #db7ff7; border: 1px solid rgba(219,127,247,.3); }
-    .char-card[data-team="other"] .char-card-badge { background: rgba(139,148,158,.15); color: var(--text-muted); border: 1px solid rgba(139,148,158,.3); }
-    .char-card[data-team="devil"] .char-card-badge { background: rgba(147,51,234,.15); color: #9333ea; border: 1px solid rgba(147,51,234,.3); }
-    .char-card[data-team="chicken"] .char-card-badge { background: rgba(245,158,11,.15); color: #f59e0b; border: 1px solid rgba(245,158,11,.3); }
+    .char-card[data-team="village"] .char-card-badge { background: rgba(126,231,135,.15); border: 1px solid rgba(126,231,135,.3); }
+    .char-card[data-team="werewolf"] .char-card-badge { background: rgba(248,81,73,.15); border: 1px solid rgba(248,81,73,.3); }
+    .char-card[data-team="fox"] .char-card-badge { background: rgba(210,153,34,.15); border: 1px solid rgba(210,153,34,.3); }
+    .char-card[data-team="lovers"] .char-card-badge { background: rgba(219,127,247,.15); border: 1px solid rgba(219,127,247,.3); }
+    .char-card[data-team="other"] .char-card-badge { background: rgba(139,148,158,.15); border: 1px solid rgba(139,148,158,.3); }
+    .char-card[data-team="devil"] .char-card-badge { background: rgba(147,51,234,.15); border: 1px solid rgba(147,51,234,.3); }
+    .char-card[data-team="chicken"] .char-card-badge { background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3); }
 
     .char-card-ability {
       font-size: .82rem;
@@ -275,8 +284,8 @@
       font-weight: 700;
       padding: .15rem .5rem;
       border-radius: 6px;
-      background: rgba(0,0,0,.5);
-      color: var(--text-primary);
+      background: rgba(0,0,0,.72);
+      color: white;
       z-index: 2;
       backdrop-filter: blur(4px);
     }
@@ -289,7 +298,7 @@
     .no-results {
       text-align: center;
       padding: 3rem 1rem;
-      color: var(--text-faint);
+      color: var(--text-muted);
       font-size: 1.1rem;
     }
 
@@ -353,7 +362,7 @@
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
       margin-bottom: 2rem;
     }
@@ -361,7 +370,7 @@
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
       border-radius: 10px;
-      padding: 1.2rem;
+      padding: 1.2rem .6rem;
       text-align: center;
     }
     .info-card .label {
@@ -496,11 +505,13 @@
       margin-top: .8rem;
     }
 
+    @media (max-width: 980px) {
+      .gallery-search { flex-basis: 100%; }
+      .team-filter { flex: 1; }
+    }
     @media (max-width: 768px) {
       .gallery-hero h1 { font-size: 1.8rem; }
       .gallery-hero { padding: 2.5rem 1.25rem 1.5rem; }
-      .char-grid { grid-template-columns: repeat(2, 1fr); }
-      .char-card-banner { height: 85px; }
       .char-card-icon { font-size: 2.8rem; }
       .char-name { font-size: 1.8rem; }
       .char-icon { font-size: 3.5rem; }
@@ -517,14 +528,15 @@
       .gallery-hero h1 { font-size: 1.6rem; }
       .gallery-hero { padding: 2rem 1rem 1.2rem; }
       .gallery-hero p { font-size: .9rem; }
-      .char-grid { grid-template-columns: 1fr; }
-      .char-card-banner { height: 75px; }
+      .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
       .char-card-icon { font-size: 2.4rem; }
-      .char-card-body { padding: .8rem 1rem 1rem; }
+      .char-card-body { padding: .65rem; }
+      .char-card-header .char-card-badge { display: none; }
       .char-card-name { font-size: 1rem; }
       .char-card-desc { -webkit-line-clamp: 2; font-size: .83rem; }
       .char-card-ability { font-size: .8rem; }
       .char-name { font-size: 1.6rem; }
+      .char-hero.with-portrait .char-name { font-size: clamp(1.25rem, 6.25vw, 1.8rem); }
       .char-icon { font-size: 3rem; }
       .info-grid { grid-template-columns: repeat(2, 1fr); }
       .info-card .value { font-size: 1rem; }
@@ -536,8 +548,8 @@
       .char-section p { font-size: .9rem; }
       .char-banner { padding: 1rem; }
       .gallery-container { padding: 1.5rem 1rem; }
-      .gallery-search { min-width: 100%; font-size: .88rem; }
-      .team-filter { flex: 1 1 calc(33% - .4rem); text-align: center; min-height: 44px; font-size: .78rem; }
+      .gallery-search { min-width: 100%; font-size: 1rem; }
+      .team-filter { flex: 1 1 calc(25% - .4rem); text-align: center; min-height: 44px; font-size: .78rem; padding: .5rem .2rem; }
       .team-section-title { font-size: 1.15rem; }
       .nav-arrows { flex-direction: column; gap: .8rem; }
       .nav-arrow.next { text-align: left; margin-left: 0; }
@@ -550,10 +562,11 @@
   <link rel="stylesheet" href="css/role-art.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
 
 <header class="site-header">
   <div class="header-inner">
-    <a href="index.html" class="site-logo"><span class="wolf-icon">&#x1F43A;</span> 人狼JGデータベース</a>
+    <a href="index.html" class="site-logo"><img src="/art/wolf-mark.svg" width="30" height="30" alt=""> 人狼J 攻略DB</a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
     <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
@@ -562,23 +575,21 @@
         <li><a href="composition.html">編成</a></li>
         <li><a href="index.html#tools">進行ツール</a></li>
         <li><a href="index.html#directory">全コンテンツ</a></li>
+        <li><a href="https://toukanno.com/">とうかんのトップ ↗</a></li>
       </ul></nav>
   </div>
 </header>
 
+<div id="main-content" role="main">
 <!-- Gallery View (no ?role= parameter) -->
 <div id="galleryView" style="display:none;">
-  <div class="char-banner">
-    <img src="images/sp4if.png" alt="人狼ジャッジメント キャラクター一覧" loading="lazy">
-    <p>人狼ジャッジメント キャラクター一覧</p>
-  </div>
   <div class="gallery-hero">
-    <h1>&#x1F3AD; 人物紹介</h1>
-    <p>人狼ジャッジメントに登場する全役職キャラクターを陣営別に紹介</p>
+    <h1>役職ギャラリー</h1>
+    <p>役職ごとの能力と立ち回りを紹介します。<wbr>イラストは非公式の創作です。</p>
   </div>
   <div class="gallery-container">
     <div class="gallery-controls">
-      <input type="text" class="gallery-search" id="gallerySearch" placeholder="役職名・能力で検索...">
+      <input type="search" class="gallery-search" id="gallerySearch" aria-label="役職名・能力で検索" placeholder="役職名・能力で検索">
       <button class="team-filter active" data-team="all">全て</button>
       <button class="team-filter" data-team="village">&#x1F33F; 市民</button>
       <button class="team-filter" data-team="werewolf">&#x1F43A; 人狼</button>
@@ -589,6 +600,12 @@
       <button class="team-filter" data-team="chicken">&#x1F414; チキン</button>
     </div>
     <div id="galleryContent"></div>
+  </div>
+  <div class="char-banner">
+    <a href="characters.html">
+      <img src="images/sp4if.png" alt="" loading="lazy">
+      <p>キャラクター一覧を見る →</p>
+    </a>
   </div>
 </div>
 
@@ -604,6 +621,7 @@
     </div>
   </div>
   <div class="char-content" id="charContent"></div>
+</div>
 </div>
 
 <div class="affiliate-banner"><p class="ad-label">PR</p>
@@ -646,6 +664,7 @@
       <a href="settings.html">設定</a>
       <a href="privacy.html">プライバシーポリシー</a>
       <a href="contact.html">お問い合わせ</a>
+      <a href="https://toukanno.com/">とうかんのトップ ↗</a>
     </div>
   </div>
   <p>人狼ジャッジメント 攻略データベース - ファンサイト</p>
@@ -731,10 +750,11 @@
           '<span class="count">' + teamRoles.length + '役職</span></h2>';
         html += '<div class="char-grid">';
         teamRoles.forEach(function(r) {
+          var portrait = typeof rolePortrait === 'function' ? rolePortrait(r.name) : '';
           html += '<a href="character.html?role=' + encodeURIComponent(r.name) + '" class="char-card" data-team="' + r.team + '">';
           html += '<div class="char-card-rarity">' + r.rarity + '</div>';
           html += '<div class="char-card-banner">';
-          html += '<span class="char-card-icon">' + (r.icon || '') + '</span>';
+          html += portrait + '<span class="char-card-icon" aria-hidden="true">' + (r.icon || '') + '</span>';
           html += '</div>';
           html += '<div class="char-card-color-bar" style="background:' + (r.color || '#30363d') + ';"></div>';
           html += '<div class="char-card-body">';
@@ -755,10 +775,13 @@
 
     // Filter buttons
     document.querySelectorAll('.team-filter').forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.team === currentTeam));
       btn.addEventListener('click', function() {
-        document.querySelectorAll('.team-filter').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
         currentTeam = btn.dataset.team;
+        document.querySelectorAll('.team-filter').forEach(function(b) {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
         renderGallery();
       });
     });
@@ -783,7 +806,7 @@
         '<div class="not-found">' +
         '<h2>&#x1F50D; 役職が見つかりませんでした</h2>' +
         '<p>指定された役職は存在しないか、URLが間違っている可能性があります。</p>' +
-        '<a href="characters.html" class="btn btn-primary">人物紹介へ戻る</a>' +
+        '<a href="character.html" class="btn btn-primary">役職ギャラリーへ戻る</a>' +
         '</div>';
       return;
     }
@@ -815,8 +838,8 @@
     var nextRole = idx < ROLES_DATA.length - 1 ? ROLES_DATA[idx + 1] : null;
 
     var html = '';
-    html += '<a href="characters.html" class="back-link">&#x2190; 人物紹介に戻る</a>';
-    html += '<div class="breadcrumb"><a href="index.html">ホーム</a> <span>&gt;</span> <a href="characters.html">人物紹介</a> <span>&gt;</span> ' + role.name + '</div>';
+    html += '<a href="character.html" class="back-link">&#x2190; 役職ギャラリーに戻る</a>';
+    html += '<div class="breadcrumb"><a href="index.html">ホーム</a> <span>&gt;</span> <a href="character.html">役職ギャラリー</a> <span>&gt;</span> ' + role.name + '</div>';
 
     // Info cards
     html += '<div class="info-grid">';

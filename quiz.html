@@ -14,13 +14,13 @@
   <meta name="description" content="人狼ジャッジメントの知識をクイズで確認。初心者から上級者まで楽しめる問題集。">
   <meta property="og:title" content="人狼クイズ - 人狼ジャッジメント攻略">
   <meta property="og:description" content="人狼ジャッジメントの知識をクイズで確認。初心者から上級者まで楽しめる問題集。">
-  <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/quiz.html">
-  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <link rel="canonical" href="https://jinro.toukanno.com/quiz.html">
+  <meta property="og:image" content="https://jinro.toukanno.com/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="人狼クイズ - 人狼ジャッジメント攻略">
   <meta name="twitter:description" content="人狼ジャッジメントの知識をクイズで確認。初心者から上級者まで楽しめる問題集。">
-  <meta name="twitter:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
-  <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/quiz.html">
+  <meta name="twitter:image" content="https://jinro.toukanno.com/icons/icon-512.svg">
+  <meta property="og:url" content="https://jinro.toukanno.com/quiz.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sidebar.css">
   <script src="js/theme.js"></script>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <style>
     .quiz-container { max-width: 700px; margin: 0 auto; }
     .quiz-progress { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; }
@@ -208,6 +208,7 @@
     </div>
     <div>
       <h4>サイト情報</h4>
+      <a href="https://toukanno.com/">とうかんのトップ ↗</a>
       <a href="index.html">ホーム</a>
       <a href="settings.html">設定</a>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -384,7 +385,7 @@ function showResult() {
   // Share buttons
   var diffName = currentDiff === 'beginner' ? '初級' : currentDiff === 'intermediate' ? '中級' : '上級';
   var shareText = '人狼ジャッジメントクイズ（' + diffName + '）で ' + score + '/' + questions.length + '問正解（' + pct + '%）！ランク：' + rank;
-  var shareUrl = 'https://jinro-judgment-fansite.vercel.app/quiz.html';
+  var shareUrl = 'https://jinro.toukanno.com/quiz.html';
   var shareEl = document.getElementById('shareButtons');
   shareEl.innerHTML =
     '<button onclick="shareResult()" style="padding:.5rem 1rem;border-radius:8px;border:1px solid var(--border-primary);background:var(--accent-bg);color:var(--accent);cursor:pointer;font-size:.85rem;font-weight:600;">結果をシェア</button>';

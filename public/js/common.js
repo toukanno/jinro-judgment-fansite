@@ -1,5 +1,9 @@
 // ===== Mobile Nav Toggle =====
 document.addEventListener('DOMContentLoaded', () => {
+  // Open the saved roles directly when arriving from the legacy data links in Settings.
+  if (location.hash === '#favorites' && new URLSearchParams(location.search).get('legacy') === '1') {
+    document.querySelector('#favorites[aria-pressed="false"]:not([hidden])')?.click();
+  }
   // Clear keys saved by releases that used localStorage.
   try { localStorage.removeItem('jg-anthropic-api-key'); } catch { /* storage unavailable */ }
 
@@ -143,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (breadcrumbEl && !document.querySelector('script[type="application/ld+json"][data-bc]')) {
     const links = breadcrumbEl.querySelectorAll('a');
     const items = [];
-    const base = 'https://jinro-judgment-fansite.vercel.app/';
+    const base = 'https://jinro.toukanno.com/';
     links.forEach((a, i) => {
       items.push({
         '@type': 'ListItem',

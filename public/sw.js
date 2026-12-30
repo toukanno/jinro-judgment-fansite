@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jinro-judgment-fansite-';
-const CACHE_NAME = CACHE_PREFIX + 'v17';
+const CACHE_NAME = CACHE_PREFIX + 'v18';
 const OFFLINE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -51,7 +51,7 @@ self.addEventListener('fetch', event => {
       // A crossorigin preload can send a different Origin header than cache.add().
       // Only the public, same-origin art and build artifacts are invariant.
       const path = new URL(request.url).pathname;
-      const staticAsset = /^\/(?:art|assets)\/[\w.-]+\.(?:woff2|webp|svg|js|css)$/.test(path);
+      const staticAsset = /^\/(?:art(?:\/roles)?|assets)\/[\w.-]+\.(?:woff2|webp|svg|js|css)$/.test(path);
       const saved = await cache.match(request, { ignoreVary: staticAsset });
       if (saved) return saved;
       if (request.mode === 'navigate') {

@@ -1,7 +1,7 @@
 import heroImg from './assets/hero.png'
 import './App.css'
 
-const externalSiteUrl = 'https://toukanno.github.io/jinro-judgment-fansite/'
+const externalSiteUrl = 'https://jinro.toukanno.com/'
 
 function App() {
   return (

@@ -102,7 +102,8 @@ select{appearance:none}
 #role-matches{grid-template-columns:repeat(3,minmax(0,1fr))}
 #page-matches:not(:empty){margin-bottom:1rem}
 .match,.tile,.links a{border-radius:9px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,background .2s}
-.match a{display:block;height:100%;padding:16px 48px 16px 16px}
+.match .role-portrait{float:left;width:clamp(56px,6vw,80px);height:auto;margin:0 14px 5px 0;border-radius:6px}
+.match a{display:flow-root;height:100%;padding:16px 48px 16px 16px}
 .match h3{font-size:1.2rem;margin:.15rem 0}
 .match p,.tile p,.note{font-size:.91rem;color:var(--muted)}
 .match:hover,.links a:hover,a.tile:hover{border-color:#a34c56;background:#1b1d2a}

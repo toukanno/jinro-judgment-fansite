@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toukanno.github.io/jinro-judgment-fansite/sitemap.xml
+Sitemap: https://jinro.toukanno.com/sitemap.xml

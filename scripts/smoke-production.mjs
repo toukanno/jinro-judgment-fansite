@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 
-const base = new URL(process.argv[2] ?? 'https://jinro-judgment-fansite.vercel.app/');
+const base = new URL(process.argv[2] ?? 'https://jinro.toukanno.com/');
 const expected = {
-  'index.html': ['主要役職', 'id="role-search"', 'id="directory"'],
+  'index.html': ['注目の役職', 'id="role-search"', 'id="directory"'],
   'guide.html': ['id="phone-stand-pr"', 'PR｜卓上スマホスタンド', 'https://a.r10.to/hPORc4'],
-  'roles.html': ['id="roleSearch"', 'role="status"', 'js/exclusion-data.js'],
+  'roles.html': ['id="roleSearch"', 'role="status"', 'js/exclusion-data.js', 'js/role-art.js', 'https://jinro.toukanno.com/share/roles.jpg'],
   'rope-calc.html': ['id="allies"', 'id="guarded-night"'],
   'composition.html': ['id="first-divination"', 'id="consecutive-guard"'],
   'notepad.html': ['id="memo-copy-text"', 'id="memo-save-status"'],
