@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 const base = new URL(process.argv[2] ?? 'https://jinro.toukanno.com/');
 const expected = {
   'index.html': ['注目の役職', 'id="role-search"', 'id="directory"'],
+  'characters.html': ['id="charSearch"', 'id="charCards"'],
+  'character.html': ['id="charName"'],
   'guide.html': ['id="phone-stand-pr"', 'PR｜卓上スマホスタンド', 'https://a.r10.to/hPORc4'],
   'roles.html': ['id="roleSearch"', 'role="status"', 'js/exclusion-data.js', 'js/role-art.js', 'https://jinro.toukanno.com/share/roles.jpg'],
   'rope-calc.html': ['id="allies"', 'id="guarded-night"'],
@@ -21,6 +23,13 @@ await Promise.all(Object.entries(expected).map(async ([path, markers]) => {
   const body = await response.text();
   for (const marker of markers) {
     assert.ok(body.includes(marker), `${path}: expected ${marker}`);
+  }
+  if (['index.html', 'roles.html', 'characters.html', 'character.html'].includes(path)) {
+    const nav = body.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.match(nav, /href="characters\.html"[^>]*>[\s\S]*?キャラクター<\/a>/, path);
+    const ad = nav.match(/<a [^>]*href="https:\/\/a\.r10\.to\/hPORc4"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+    assert.match(ad, /rel="[^"]*sponsored[^"]*"/, path);
+    assert.ok(ad.includes('>PR<') && ad.includes('スマホスタンド'), path);
   }
   console.log(`OK ${path}`);
 }));

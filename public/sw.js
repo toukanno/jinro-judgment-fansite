@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jinro-judgment-fansite-';
-const CACHE_NAME = CACHE_PREFIX + 'v20';
+const CACHE_NAME = CACHE_PREFIX + 'v21';
 const OFFLINE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_NAME);
     await cache.add(OFFLINE);
     const pages = [
-      './index.html', './guide.html', './roles.html', './character.html',
+      './index.html', './guide.html', './roles.html', './character.html', './characters.html',
       './js/common.js', './js/roles-data.js', './js/role-art.js', './js/theme.js', './js/exclusion-data.js',
       './css/responsive.css',
     ];

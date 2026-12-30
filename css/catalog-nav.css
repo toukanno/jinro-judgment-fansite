@@ -1,0 +1,52 @@
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  min-height: 44px;
+  padding: 0 .9rem;
+  border-radius: 7px;
+  background: linear-gradient(#ffe8bc, #ebbf82);
+  box-shadow: inset 0 1px 0 #fff4d6;
+  color: #2f1912;
+  font-size: .85rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.portal-link span { font-size: 1.2em; line-height: 1; }
+.portal-link:hover, .portal-link:focus-visible { color: #2f1912; background: #fff0cf; }
+
+header nav .pr-badge {
+  display: inline-block;
+  padding: .18em .36em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: #ecc48b;
+  font: 700 .67rem/1.1 system-ui, sans-serif;
+  letter-spacing: .04em;
+}
+[data-theme="light"] .site-header .pr-badge { color: #87450a; }
+.site-header .main-nav .stand-link { color: var(--text-secondary); }
+
+@media (min-width: 1024px) {
+  .site-header .header-inner { max-width: 1360px; gap: .75rem; }
+  .site-header .main-nav a { padding-inline: clamp(.35rem, 2vw - 16px, .8rem); }
+  .site-header .portal-link { order: 1; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .main-nav .nav-icon { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1090px) {
+  .site-logo span { display: none; }
+}
+@media (max-width: 1023px) {
+  .site-header .portal-link { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .header-inner { gap: .5rem; padding-inline: .75rem; }
+  .portal-link { font-size: .8rem; padding: 0 .55rem; }
+}
+@media (max-width: 389px) {
+  .site-logo { font-size: 1.2rem; }
+  .site-logo span { display: none; }
+}
