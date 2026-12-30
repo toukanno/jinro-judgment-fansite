@@ -526,6 +526,134 @@ const DUNGEON_ROLES = [
     description: '透明な間だけ襲撃でき、透明化1回につき襲撃は1回。効果が切れた後、再使用までの待ち時間を経て再び透明になれる。',
     strategy: '透明化の持続時間を先に確かめよう。襲撃地点だけでなく、姿が戻るときに人目を避けられる場所まで決めておこう。',
     nightAction: null, icon: '🌫️', color: '#f85149' },
+  { name: '狼ジャンパー', aliases: ['おおかみじゃんぱー'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '人狼判定',
+    description: '人狼の一種。人狼として数えられ、占い師の水晶でも人狼と判定される。',
+    strategy: '移動先で人と鉢合わせしないように周囲を確かめよう。固有能力の使い方は入室した部屋の役職説明で確認しよう。',
+    nightAction: null, icon: '🐺', color: '#f85149' },
+  { name: '蘇生術師', aliases: ['蘇生師','そせいし','そせいじゅつし','蘇生士','蘇生術士'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '仲間の蘇生',
+    description: '死亡した仲間を復活させる市民側の役職。登場時は協力モード向けに紹介された。',
+    strategy: '仲間の位置と周囲の危険を確かめてから蘇生しよう。探索を続ける人と救援に向かう人を分けておこう。',
+    nightAction: null, icon: '🦋', color: '#7ee787' },
+  { name: '屍使いの人狼', aliases: ['しかばねつかいのじんろう','屍使い','死体使いの人狼'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '死体に仕掛ける罠',
+    description: '自分が襲撃で倒した相手の死体に念を込める。死体を報告しようとした人が、その死体から襲撃を受ける。',
+    strategy: '人通りと目撃される危険を見比べよう。報告者が護衛や襲撃耐性で生き残る可能性にも注意。',
+    nightAction: null, icon: '💀', color: '#f85149' },
+  { name: '鈴職人', aliases: ['すずしょくにん'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '聖なる鈴の製作',
+    description: '探索を生き延びるたびに聖なる鈴を作る。複数の職人がいる場合の個数は、部屋の設定で決まる。',
+    strategy: '鈴があと少しでそろうときは、遠い宝箱まで足を延ばすよりも生還を優先しよう。',
+    nightAction: null, icon: '🔔', color: '#7ee787' },
+  { name: '透明人間', aliases: ['とうめいにんげん'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '一定時間の透明化',
+    description: '透明になると他人の視界や位置マーカーから消える。ただし近くにいる人狼からは襲撃される可能性がある。',
+    strategy: '距離を取ってから姿を消し、行き止まりに追い込まれないように逃げ道を確保しよう。',
+    nightAction: null, icon: '👤', color: '#7ee787' },
+  { name: '聖鈴の長老', aliases: ['せいれいのちょうろう'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '襲撃への耐性',
+    description: '最初の襲撃を耐えるが、死亡すると市民が集めた聖なる鈴がすべて効力を失う。襲撃以外の死因には耐えられない。',
+    strategy: '耐性を使った後は安全な経路を選ぼう。処刑を避けるため、探索中に会った人を覚えておこう。',
+    nightAction: null, icon: '🧙', color: '#7ee787' },
+  { name: '放浪の僧侶', aliases: ['ほうろうのそうりょ'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '死亡の察知',
+    description: '探索中に誰かが殺されると知らせを受ける。設定により現場がマーカーやミニマップに表示される。',
+    strategy: '通知の時刻と、その時点で近くにいた人を記録しよう。報告された場所との距離が推理材料になる。',
+    nightAction: null, icon: '📿', color: '#7ee787' },
+  { name: '警察犬', aliases: ['けいさつけん'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '追跡',
+    description: '探索準備中に選んだプレイヤーの現在地を、マーカーとミニマップで追える。追跡対象が死亡しても表示は残る。',
+    strategy: '追跡先が止まったら、移動の経路と時刻を覚えておこう。次の話し合いで本人の証言と照らし合わせられる。',
+    nightAction: null, icon: '🐕', color: '#7ee787' },
+  { name: '虫', aliases: ['むし'], game: 'dungeon', team: 'village', rarity: 'ダンジョン人狼', ability: '死亡の通知',
+    description: '探索中に死亡すると、死因に関係なく全員に通知される。オウムと違い、通知後も探索は止まらない。',
+    strategy: '通知を見た人が位置を推理できるよう、出発前にどの方向へ進むかを仲間と話しておこう。',
+    nightAction: null, icon: '🦋', color: '#7ee787' },
+  { name: '荒ぶる人狼', aliases: ['あらぶるじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '処刑後の連続襲撃',
+    description: '処刑後の探索に限り、狼の姿になって待ち時間なしで襲撃を繰り返せる。その探索が終わると死亡する。',
+    strategy: '最後の探索は短時間で終わる場合がある。出会いやすい場所と通報される危険を考えよう。',
+    nightAction: null, icon: '🐺', color: '#f85149' },
+  { name: '丸呑み人狼', aliases: ['まるのみじんろう','丸飲み人狼'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '丸呑み',
+    description: '通常の襲撃の代わりに近くの相手を呑み込む。守りの像や巫女の防御を越えられ、猫又の道連れも受けないが、サイコには反撃される。',
+    strategy: '呑み込んだ人と最後に会ったのが誰かを問われやすい。行動経路を意識し、処刑を避けよう。',
+    nightAction: null, icon: '🐺', color: '#f85149' },
+  { name: 'わら人狼', aliases: ['わらじんろう','藁人狼'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '呪いの人形',
+    description: '近くのプレイヤーにわら人形を仕掛ける。人形はほかの人に渡せるが、時間切れや探索終了の時点で持っている人が呪殺される。',
+    strategy: '人形の位置を追い、自分や仲間に渡されそうなら早めに距離を取ろう。',
+    nightAction: null, icon: '🪆', color: '#f85149' },
+  { name: '猛追の人狼', aliases: ['もうついのじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '標的の追跡',
+    description: '指定された相手を襲撃すると、次の襲撃までの待ち時間がなくなり、新しい標的が選ばれる。',
+    strategy: '指定先までの距離と人通りを確認しよう。標的を追う途中で仲間の行動を見落とさないように。',
+    nightAction: null, icon: '🐺', color: '#f85149' },
+  { name: '狙撃の人狼', aliases: ['そげきのじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '遠距離襲撃',
+    description: '離れた位置から爪を飛ばして相手を襲う。待ち時間を終えると再び襲撃できる。',
+    strategy: '狙う相手のすぐそばまで行く必要はない。現場から少し離れた場所にいる目撃者にも注意しよう。',
+    nightAction: null, icon: '🎯', color: '#f85149' },
+  { name: '百面人狼', aliases: ['ひゃくめんじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '他人への変装',
+    description: '探索準備時に選んだプレイヤーの名前と姿を借りる。死体報告も変装した姿で行い、話し合いで元に戻る。',
+    strategy: '本物と同じ場所に現れると変装を見抜かれやすい。本人が向かった方向と違う場所で動こう。',
+    nightAction: null, icon: '🎭', color: '#f85149' },
+  { name: '双頭の人狼', aliases: ['そうとうのじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '同時襲撃',
+    description: '探索ごとに一度、2人をまとめて襲える。範囲内に3人以上いるときは、自分に近い2人が対象になる。',
+    strategy: '二人組の進路を見て、近い順に誰が対象になるかを確かめよう。',
+    nightAction: null, icon: '🐺', color: '#f85149' },
+  { name: '道化の人狼', aliases: ['どうけのじんろう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '襲撃相手への変身',
+    description: '襲撃と同時に、最後に倒した相手の姿に変わる。話し合いが始まるまでその姿で行動する。',
+    strategy: '変身前後を同時に見られない経路を選ぼう。直前に倒した人の移動方向が手掛かりになる。',
+    nightAction: null, icon: '🤡', color: '#f85149' },
+  { name: '狼信者', aliases: ['ろうしんじゃ'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '人狼の支援',
+    description: '人間として数えられる人狼の味方。人狼が誰かは分からないが、人狼陣営が勝てば自分も勝利する。',
+    strategy: '議論で疑いを引き受けるか、探索で市民の動きを妨げるかを残り人数から決めよう。',
+    nightAction: null, icon: '🌙', color: '#f85149' },
+  { name: 'ささやく狼信者', aliases: ['囁く狼信者','ささやくろうしんじゃ'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '人狼との秘密の会話',
+    description: '人狼が誰かを知っており、秘密の会話で方針を合わせられる人狼側の人間。',
+    strategy: '水晶の結果を話す前に、仲間の主張と食い違わないかを確かめよう。',
+    nightAction: null, icon: '💬', color: '#f85149' },
+  { name: '狼信の毒グモ', aliases: ['毒蜘蛛','狼信の毒蜘蛛','どくぐも'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '役職を当てて毒殺',
+    description: '話し合いで対象の役職を正しく当てると毒殺できる。外すと自分が死亡する。',
+    strategy: '候補の役職がまだ複数あるなら、先に行動や水晶の結果を聞き、推理を絞り込もう。',
+    nightAction: null, icon: '🕷', color: '#f85149' },
+  { name: '闇ギャンブラー', aliases: ['やみぎゃんぶらー'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '投票の持ち越し',
+    description: '投票を見送って最大9票までためられる。投票すると、それまでためた票を一度に使う。人狼の正体は分からない。',
+    strategy: '票をためている間は当日の処刑先に関われない。今日の1票と後日の逆転のどちらが重要か見極めよう。',
+    nightAction: null, icon: '🎲', color: '#f85149' },
+  { name: '地雷少女', aliases: ['じらいしょうじょ'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '火薬の使用',
+    description: '人狼を助ける立場で火薬を扱う。人狼陣営に属するが、人数の判定では人間として扱われる。',
+    strategy: '発動条件を部屋の説明で確認して、探索の動きと仲間をかばう投票を両立しよう。',
+    nightAction: null, icon: '💣', color: '#f85149' },
+  { name: '票泥棒', aliases: ['ひょうどろぼう'], game: 'dungeon', team: 'werewolf', rarity: 'ダンジョン人狼', ability: '投票用紙を奪う',
+    description: '探索中にすれ違う相手から投票用紙を奪い、話し合いの票数に影響を与える人狼の味方。',
+    strategy: 'プレイヤーが集まる通路を把握しよう。誰と接触したかを覚えておくと、次の投票で票の偏りを読みやすい。',
+    nightAction: null, icon: '🗳', color: '#f85149' },
+  { name: '盗賊', aliases: ['とうぞく'], game: 'dungeon', team: 'other', rarity: 'ダンジョン人狼', ability: '宝箱の探知',
+    description: '近くの宝箱がある方角を知る。決着時に生存者の中で一番多くの金貨を持っていれば単独で勝利する。',
+    strategy: '残り時間に応じて金貨を集める範囲を変えよう。十分に集まった後は生き残ることも大切。',
+    nightAction: null, icon: '💰', color: '#8b949e' },
+  { name: '化け狐', aliases: ['ばけぎつね'], game: 'dungeon', team: 'fox', rarity: 'ダンジョン人狼', ability: '他人への変装',
+    description: '別の人の姿に化ける妖狐。通常は襲撃に強く占いに弱いが、変装中は占いに強くなり襲撃に弱くなる。',
+    strategy: '水晶を使われそうなときと、人狼が接近しているときで変装の危険が逆になることを覚えておこう。',
+    nightAction: null, icon: '🦊', color: '#d29922' },
+  { name: '妖狐王', aliases: ['洋子王','ようこおう','妖狐おう'], game: 'dungeon', team: 'fox', rarity: 'ダンジョン人狼', ability: '仲間がいる間の耐性',
+    description: '探索で遭遇した相手を狐憑きにできる妖狐の王。人狼の襲撃に強いが、最後の妖狐になったときの呪殺は部屋の設定を確認しよう。',
+    strategy: 'ほかの妖狐が生き残っているかを追おう。最後の一人になったら、水晶を持った人に疑われないよう行動を見直そう。',
+    nightAction: null, icon: '👑', color: '#d29922' },
+  { name: 'スター', aliases: ['すたー'], game: 'dungeon', team: 'other', rarity: 'ダンジョン人狼', ability: 'スターの争奪',
+    description: '元の陣営のまま光をまとい、足が速くなるが、位置も他人に分かる。近くから調査すると奪える。話し合いまで持ち越すと投票の力が増す。',
+    strategy: '投票が重要な局面では、探索終了前に誰が持っているかを見て動こう。目立つので移動経路にも注意。',
+    nightAction: null, icon: '⭐', color: '#8b949e' },
+  { name: '厄病神', aliases: ['やくびょうがみ'], game: 'dungeon', team: 'other', rarity: 'ダンジョン人狼', ability: '憑依の移動',
+    description: '取り憑かれると宝箱を開けられず、投票もできない。探索で近くの人に移さずに次の話し合いを迎えると、死亡する危険がある。',
+    strategy: 'アイコンが出たら移せる相手を探そう。移ったことが相手に伝わるまでの時間は設定によって変わる。',
+    nightAction: null, icon: '👹', color: '#8b949e' },
+  { name: 'ゾンビ', id: 'ダンジョン版ゾンビ', aliases: ['Dゾンビ'], game: 'dungeon', team: 'zombie', rarity: 'ダンジョン人狼', ability: '探索中の感染',
+    description: '探索中に相手を噛んで感染させる。ゾンビが生きている間に、それ以外の生存者全員が感染すると勝利。感染者の陣営は変わらない。',
+    strategy: '感染させた相手と出会った場所を覚えておこう。同じ人を追い続けないように動くと効率がよい。',
+    nightAction: null, icon: '🧟', color: '#54dbc5' },
+  { name: 'ゾンビマニア', id: 'ダンジョン版ゾンビマニア', aliases: ['Dゾンビマニア'], game: 'dungeon', team: 'zombie', rarity: 'ダンジョン人狼', ability: 'ゾンビへの変化',
+    description: 'ゾンビに噛まれると自分もゾンビになる。変化前にゾンビが死亡すると後を追う。正体を認識できるかは部屋の設定次第。',
+    strategy: 'まず認識設定を確認しよう。探索中にゾンビと接触する機会を作り、感染後は別々の方向で感染を広げよう。',
+    nightAction: null, icon: '🧸', color: '#54dbc5' },
+  { name: '囁くゾンビ博士', id: 'ダンジョン版囁くゾンビ博士', aliases: ['ささやくゾンビ博士','Dゾンビ博士'], game: 'dungeon', team: 'zombie', rarity: 'ダンジョン人狼', ability: 'ゾンビとの連携',
+    description: 'ゾンビの正体を知り、秘密の会話で連携できる。ゾンビが死亡すると後を追う。',
+    strategy: '次の探索で誰に接触するか、事前にゾンビと決めておこう。自分も感染対象に含まれる。',
+    nightAction: null, icon: '🧪', color: '#54dbc5' },
+  { name: 'グール', aliases: ['ぐーる'], game: 'dungeon', team: 'other', rarity: 'ダンジョン人狼', ability: '死体を食べて勝利',
+    description: '探索中に指定の数だけ死体を食べるとグール陣営が勝利する。1体以上食べて最後まで生存することでも勝てる設定がある。',
+    strategy: '必要数と生存勝利の設定を先に確認しよう。同じ死体を狙うほかのプレイヤーにも注意。',
+    nightAction: null, icon: '🦴', color: '#8b949e' },
 ];
 
 const EXTRA_ROLES = [
@@ -633,10 +761,6 @@ const EXTRA_ROLES = [
     description: 'V3新役職。妖狐陣営で夜に一人を選んで陣営を知ることができる。',
     strategy: '占い能力を持つ妖狐。人狼の位置を把握して生存戦略に活かす。',
     nightAction: true, icon: '\u{1F319}', color: '#e3b341' },
-  { name: 'グール', game: 'extra', team: 'other', rarity: 'ネタ', ability: '死者蘇生',
-    description: 'ネタ役職。処刑された翌日に一度だけ蘇生できる。蘇生後は能力を失い普通の村人として行動する。',
-    strategy: 'あえて処刑されてから蘇生するという斬新な戦法が可能。蘇生後は情報アドバンテージを活かして推理に貢献する。ネタ枠だが使いこなせれば強力。',
-    nightAction: false, icon: '\u{1F9DF}', color: '#6b7280' },
 ];
 
 // Team display info
@@ -659,13 +783,23 @@ function normalizeRoleText(value) {
     .replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
 }
 
-function findCatalogRole(name) {
+// Same-named roles from different games have independent bookmarks and deep links.
+function roleKey(role) {
+  return role.id || role.name;
+}
+
+function roleHref(role) {
+  return 'character.html?role=' + encodeURIComponent(role.name) + (role.game === 'dungeon' ? '&game=dungeon' : '');
+}
+
+function findCatalogRole(name, game) {
   const key = normalizeRoleText(name);
-  return ALL_ROLES.find(r => normalizeRoleText(r.name) === key) ||
-    ALL_ROLES.find(r => r.aliases?.some(alias => normalizeRoleText(alias) === key));
+  const pool = game === 'dungeon' ? DUNGEON_ROLES : ALL_ROLES;
+  return pool.find(r => (r.id && normalizeRoleText(r.id) === key) || normalizeRoleText(r.name) === key) ||
+    pool.find(r => r.aliases?.some(alias => normalizeRoleText(alias) === key));
 }
 
 function roleSearchText(role) {
-  const game = role.game === 'dungeon' ? 'ダンジョン人狼' : role.game === 'extra' ? '公式一覧外' : '';
-  return normalizeRoleText([role.name, ...(role.aliases || []), role.ability, TEAM_INFO[role.team].name, game].join(' '));
+  const game = role.game === 'dungeon' ? 'ダンジョン人狼 D人狼' : role.game === 'extra' ? '公式一覧外' : '';
+  return normalizeRoleText([role.name, role.id, ...(role.aliases || []), role.ability, TEAM_INFO[role.team].name, game].join(' '));
 }

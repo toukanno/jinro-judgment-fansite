@@ -211,3 +211,32 @@
 .with-portrait .role-badge {
   color: var(--text-primary);
 }
+
+.mania-chooser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.4rem, 2vw, 1rem);
+  padding: .85rem .4rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: .88rem;
+}
+.mania-chooser button {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-primary);
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  gap: .4rem;
+  padding: 3px .65rem 3px 3px;
+  cursor: pointer;
+}
+.mania-chooser img { border-radius: 5px; object-fit: cover; }
+.mania-chooser button[aria-pressed=true] { border-color: #e74756; box-shadow: inset 0 0 0 1px #ff8590; }
+.mania-chooser button[aria-pressed=true]::after { content: '✓'; }
+.mania-chooser button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

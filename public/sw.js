@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jinro-judgment-fansite-';
-const CACHE_NAME = CACHE_PREFIX + 'v19';
+const CACHE_NAME = CACHE_PREFIX + 'v20';
 const OFFLINE = './offline.html';
 
 self.addEventListener('install', event => {

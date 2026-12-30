@@ -1,4 +1,4 @@
-/* global TEAM_INFO, rolePortrait, ALL_ROLES, CATALOG_ROLES, roleSearchText, findCatalogRole, normalizeRoleText */
+/* global roleKey, roleHref, TEAM_INFO, rolePortrait, ALL_ROLES, CATALOG_ROLES, roleSearchText, findCatalogRole, normalizeRoleText */
 const $ = selector => document.querySelector(selector)
 const menu = $('#toggle')
 const nav = $('#navigation')
@@ -41,7 +41,7 @@ function readBookmarks() {
       saved.clear()
       for (const name of names) {
         const role = typeof name === 'string' && findCatalogRole(name)
-        if (role) saved.add(role.name)
+        if (role) saved.add(roleKey(role))
       }
     }
   } catch { /* Keep the last usable state if storage is unavailable. */ }
@@ -100,7 +100,7 @@ function renderRole(role) {
   const row = document.createElement('article')
   row.className = 'match ' + role.team
   const link = document.createElement('a')
-  link.href = 'character.html?role=' + encodeURIComponent(role.name)
+  link.href = roleHref(role)
   const tag = document.createElement('span')
   tag.className = 'faction'
   tag.textContent = (role.game === 'dungeon' ? 'ダンジョン人狼 · ' : role.game === 'extra' ? '公式一覧外 · ' : '') + TEAM_INFO[role.team].name
@@ -108,9 +108,9 @@ function renderRole(role) {
   name.textContent = role.name
   const ability = document.createElement('p')
   ability.textContent = role.description
-  if (typeof rolePortrait === 'function') link.insertAdjacentHTML('afterbegin', rolePortrait(role.name))
+  if (typeof rolePortrait === 'function') link.insertAdjacentHTML('afterbegin', rolePortrait(roleKey(role)))
   link.append(tag, name, ability)
-  row.append(link, saveButton(role.name))
+  row.append(link, saveButton(roleKey(role)))
   return row
 }
 
@@ -127,7 +127,7 @@ function render() {
 
   const words = query.split(/\s+/)
   const hits = (onlyFavorites ? ALL_ROLES : CATALOG_ROLES).filter(role => {
-    if (onlyFavorites && !saved.has(role.name)) return false
+    if (onlyFavorites && !saved.has(roleKey(role))) return false
     if (side.value === 'dungeon' ? role.game !== 'dungeon' : side.value && side.value !== role.team) return false
     const index = roleSearchText(role) + ' ' + normalize(role.rarity)
     return words.every(word => index.includes(word))

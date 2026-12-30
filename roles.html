@@ -315,6 +315,7 @@ renderExList('');
   const gameButtons = document.querySelectorAll('[data-game-filter]');
   const params = new URLSearchParams(location.search);
   let game = Object.hasOwn(games, params.get('game')) ? params.get('game') : 'all';
+  if (Array.from(filters).some(btn => btn.dataset.team === params.get('team'))) activeTeam = params.get('team');
   const requestedRole = params.get('q');
   if (requestedRole) searchInput.value = requestedRole;
   const extraNote = document.getElementById('extraNote');
@@ -323,7 +324,7 @@ renderExList('');
   function renderCards(filter = '', team = 'all') {
     const query = normalizeRoleText(filter);
     const words = query.split(/\s+/);
-    const exact = query && findCatalogRole(query);
+    const exact = query && findCatalogRole(query, game);
     const pool = games[game];
     const filtered = pool.filter(r => {
       if (team !== 'all' && r.team !== team) return false;
@@ -348,8 +349,8 @@ renderExList('');
     });
     list.innerHTML = filtered.map(r => {
       const info = TEAM_INFO[r.team];
-      return `<a href="character.html?role=${encodeURIComponent(r.name)}" class="card role-card">
-        ${portrait(r.name)}
+      return `<a href="${roleHref(r)}" class="card role-card">
+        ${portrait(roleKey(r))}
         ${badge(r) ? `<span class="game-tag">${badge(r)}</span>` : ''}
         <div class="role-caption">
           <span class="role-badge ${r.team}">${info.name}</span>
@@ -364,10 +365,10 @@ renderExList('');
     tbody.innerHTML = filtered.map(r => {
       const info = TEAM_INFO[r.team];
       return `<tr>
-        <td><a href="character.html?role=${encodeURIComponent(r.name)}" class="table-role">${portrait(r.name)}${r.name}</a>${badge(r) ? `<small class="table-game">${badge(r)}</small>` : ''}</td>
+        <td><a href="${roleHref(r)}" class="table-role">${portrait(roleKey(r))}${r.name}</a>${badge(r) ? `<small class="table-game">${badge(r)}</small>` : ''}</td>
         <td><span class="role-badge ${r.team}">${info.name}</span></td>
         <td>${r.rarity}</td>
-        <td>${r.game === 'dungeon' ? '探索中' : r.nightAction ? '&#x2705; あり' : '&#x274C; なし'}</td>
+        <td>${r.game === 'dungeon' ? '対象外' : r.nightAction ? '&#x2705; あり' : '&#x274C; なし'}</td>
         <td>${r.ability}</td>
       </tr>`;
     }).join('');
@@ -381,6 +382,7 @@ renderExList('');
       if (game === 'all') url.searchParams.delete('game');
       else url.searchParams.set('game', game);
       url.searchParams.delete('q');
+      url.searchParams.delete('team');
       history.replaceState(null, '', url);
       renderCards(searchInput.value);
     });
@@ -388,6 +390,10 @@ renderExList('');
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
       activeTeam = btn.dataset.team;
+      const url = new URL(location.href);
+      if (activeTeam === 'all') url.searchParams.delete('team');
+      else url.searchParams.set('team', activeTeam);
+      history.replaceState(null, '', url);
       renderCards(searchInput.value, activeTeam);
     });
   });
@@ -396,7 +402,7 @@ renderExList('');
     renderCards(searchInput.value, activeTeam);
   });
 
-  renderCards(searchInput.value);
+  renderCards(searchInput.value, activeTeam);
 })();
 </script>
 </body>

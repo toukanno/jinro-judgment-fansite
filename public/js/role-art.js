@@ -1,3 +1,36 @@
+// A player can choose the same Zombie Mania portrait on both games' pages.
+const maniaArt = (() => {
+  const key = 'jg-mania-art';
+  const files = { black: 'art/roles/136.webp', red: 'art/roles/186.webp' };
+  let current;
+  function read() {
+    try { current = localStorage.getItem(key); } catch { /* Keep the session choice. */ }
+  }
+  function source(id) {
+    const preset = id === 'ゾンビマニア' ? 'black' : 'red';
+    return files[current === 'black' || current === 'red' ? current : preset];
+  }
+  function refresh() {
+    document.querySelectorAll('img[data-mania]').forEach(img => {
+      img.hidden = false;
+      img.src = source(img.dataset.mania);
+    });
+    document.querySelectorAll('[data-mania-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(files[button.dataset.maniaChoice] === source(button.dataset.role)));
+    });
+  }
+  function select(choice) {
+    current = choice;
+    try { localStorage.setItem(key, choice); } catch { /* Still preview the selected portrait. */ }
+    refresh();
+  }
+  if (typeof window !== 'undefined') {
+    read();
+    window.addEventListener('pageshow', () => { read(); refresh(); });
+    window.addEventListener('storage', e => { if (e.key === key || !e.key) { read(); refresh(); } });
+  }
+  return { files, source, select };
+})();
 // Only use portraits drawn for the exact role, including when search returns related roles.
 const rolePortrait = (() => {
   const files = new Map([
@@ -152,8 +185,42 @@ const rolePortrait = (() => {
     ['狼信のハイエナ', 'roles/154'],
     ['オウム', 'roles/155'],
     ['姿なき人狼', 'roles/156'],
+    ['狼ジャンパー', 'roles/157'],
+    ['蘇生術師', 'roles/158'],
+    ['屍使いの人狼', 'roles/159'],
+    ['鈴職人', 'roles/160'],
+    ['透明人間', 'roles/161'],
+    ['聖鈴の長老', 'roles/162'],
+    ['放浪の僧侶', 'roles/163'],
+    ['警察犬', 'roles/164'],
+    ['虫', 'roles/165'],
+    ['荒ぶる人狼', 'roles/166'],
+    ['丸呑み人狼', 'roles/167'],
+    ['わら人狼', 'roles/168'],
+    ['猛追の人狼', 'roles/169'],
+    ['狙撃の人狼', 'roles/170'],
+    ['百面人狼', 'roles/171'],
+    ['双頭の人狼', 'roles/172'],
+    ['道化の人狼', 'roles/173'],
+    ['狼信者', 'roles/174'],
+    ['ささやく狼信者', 'roles/175'],
+    ['狼信の毒グモ', 'roles/176'],
+    ['闇ギャンブラー', 'roles/177'],
+    ['地雷少女', 'roles/178'],
+    ['票泥棒', 'roles/179'],
+    ['盗賊', 'roles/180'],
+    ['化け狐', 'roles/181'],
+    ['妖狐王', 'roles/182'],
+    ['スター', 'roles/183'],
+    ['厄病神', 'roles/184'],
+    ['ダンジョン版ゾンビ', 'roles/185'],
+    ['ダンジョン版ゾンビマニア', 'roles/186'],
+    ['ダンジョン版囁くゾンビ博士', 'roles/187'],
   ]);
   return (name, loading = 'lazy') => {
+    if (name === 'ゾンビマニア' || name === 'ダンジョン版ゾンビマニア') {
+      return `<img class="role-portrait" data-mania="${name}" src="${maniaArt.source(name)}" width="432" height="592" decoding="async" loading="${loading}" alt="">`;
+    }
     const file = files.get(name);
     return file ? `<img class="role-portrait" src="art/${file}.webp" width="432" height="592" decoding="async" loading="${loading}" alt="">` : '';
   };

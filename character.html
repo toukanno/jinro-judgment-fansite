@@ -728,7 +728,7 @@
   var roleName = params.get('role');
 
   if (roleName) {
-    showDetail(findCatalogRole(roleName));
+    showDetail(findCatalogRole(roleName, params.get('game')));
   } else {
     showGallery();
   }
@@ -785,8 +785,8 @@
           '<span class="count">' + teamRoles.length + '役職</span></h2>';
         html += '<div class="char-grid">';
         teamRoles.forEach(function(r) {
-          var portrait = typeof rolePortrait === 'function' ? rolePortrait(r.name) : '';
-          html += '<a href="character.html?role=' + encodeURIComponent(r.name) + '" class="char-card" data-game="' +
+          var portrait = typeof rolePortrait === 'function' ? rolePortrait(roleKey(r)) : '';
+          html += '<a href="' + roleHref(r) + '" class="char-card" data-game="' +
             (isDungeon ? 'dungeon' : 'judgment') + '" data-team="' + r.team + '">';
           html += '<div class="char-card-rarity">' + (isDungeon ? 'ダンジョン人狼' : r.rarity) + '</div>';
           html += '<div class="char-card-banner">';
@@ -865,7 +865,7 @@
 
     // Hero
     document.getElementById('charHero').classList.add(role.team);
-    var portrait = typeof rolePortrait === 'function' ? rolePortrait(role.name, 'eager') : '';
+    var portrait = typeof rolePortrait === 'function' ? rolePortrait(roleKey(role), 'eager') : '';
     if (portrait) {
       document.getElementById('charHero').classList.add('with-portrait');
       var icon = document.getElementById('charIcon');
@@ -877,11 +877,34 @@
     } else {
       document.getElementById('charIcon').textContent = role.icon || '';
     }
+    if (role.name === 'ゾンビマニア' && typeof maniaArt !== 'undefined') {
+      const chooser = document.createElement('div');
+      chooser.className = 'mania-chooser';
+      chooser.setAttribute('role', 'group');
+      chooser.setAttribute('aria-label', 'ゾンビマニアのイラストを選ぶ');
+      const label = document.createElement('strong');
+      label.textContent = '姿を選ぶ';
+      chooser.append(label);
+      for (const [choice, title] of [['black', '黒髪'], ['red', '赤髪']]) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.role = roleKey(role);
+        btn.dataset.maniaChoice = choice;
+        btn.setAttribute('aria-pressed', String(maniaArt.files[choice] === maniaArt.source(roleKey(role))));
+        const thumb = new Image(36, 46);
+        thumb.src = maniaArt.files[choice];
+        thumb.alt = '';
+        btn.append(thumb, title);
+        btn.addEventListener('click', () => maniaArt.select(choice));
+        chooser.append(btn);
+      }
+      document.getElementById('charHero').after(chooser);
+    }
     document.getElementById('charName').textContent = role.name;
     document.getElementById('charBadge').innerHTML =
       '<span class="char-game">' + gameTitle + '</span>' +
       '<span class="role-badge ' + role.team + '">' + info.icon + ' ' + info.name + '</span>';
-    document.getElementById('charAbilityLabel').textContent = (isDungeon ? '探索スキル　' : '能力　') + role.ability;
+    document.getElementById('charAbilityLabel').textContent = (isDungeon ? '固有能力　' : '能力　') + role.ability;
 
     // Content
     var sameTeam = roles.filter(function(r) { return r.team === role.team && r.name !== role.name; });
@@ -899,7 +922,7 @@
     html += '<div class="info-grid' + (isDungeon ? ' dungeon' : '') + '">';
     html += '<div class="info-card"><span class="label">陣営</span><span class="value" style="color:' + info.color + '">' + info.name + '</span></div>';
     if (isDungeon) {
-      html += '<div class="info-card"><span class="label">探索スキル</span><span class="value">' + role.ability + '</span></div>';
+      html += '<div class="info-card"><span class="label">固有能力</span><span class="value">' + role.ability + '</span></div>';
     } else {
       html += '<div class="info-card"><span class="label">能力</span><span class="value">' + role.ability + '</span></div>';
       html += '<div class="info-card"><span class="label">レアリティ</span><span class="value">' + role.rarity + '</span></div>';
@@ -913,11 +936,20 @@
     html += '<p>' + role.description + '</p>';
     if (!isDungeon) {
       html += '<div class="role-source"><a href="https://help.sorairo.jp/werewolf-judgment/01.html">人狼ジャッジメント公式役職一覧 ↗</a></div>';
-    } else if (role.name === '道具屋') {
-      html += '<div class="role-source">役職の掲載は<a href="https://apps.apple.com/jp/app/id6443576983">App Store ↗</a>、能力は<a href="https://wikiwiki.jp/zinroudwiki/役職（市民陣営）">ダンジョン人狼 Wiki（非公式）↗</a>を参照。</div>';
     } else {
-      var helpPage = role.team === 'werewolf' ? 'werewolf_group.html' : 'citizen_group.html';
-      html += '<div class="role-source"><a href="https://help.sorairo.jp/dungeon-werewolf/' + helpPage + '">ダンジョン人狼公式ヘルプ（' + info.name + '）↗</a></div>';
+      var announcements = {
+        '蘇生術師': '2117097413295157717', '票泥棒': '2076516087882297607',
+        '妖狐王': '2094629674320343044', '地雷少女': '2099695600120070589'
+      };
+      var storeRoles = ['道具屋', '蘇生術師', '狼ジャンパー', '屍使いの人狼', '地雷少女', '票泥棒', '化け狐', '妖狐王', 'スター'];
+      if (storeRoles.includes(role.name)) {
+        var wiki = role.team === 'werewolf' ? '人狼陣営' : role.team === 'village' ? '市民陣営' : '第３陣営';
+        var officialLink = announcements[role.name] ? 'https://x.com/sorairo_jrj/status/' + announcements[role.name] : 'https://apps.apple.com/jp/app/id6443576983';
+        html += '<div class="role-source"><a href="' + officialLink + '">役職の公式紹介 ↗</a> · <a href="https://wikiwiki.jp/zinroudwiki/役職（' + wiki + '）">ダンジョン人狼 Wiki（非公式）↗</a></div>';
+      } else {
+        var helpPage = role.team === 'werewolf' ? 'werewolf' : role.team === 'village' ? 'citizen' : 'other';
+        html += '<div class="role-source"><a href="https://help.sorairo.jp/dungeon-werewolf/' + helpPage + '_group.html">ダンジョン人狼公式ヘルプ ↗</a></div>';
+      }
     }
     html += '</div>';
 
@@ -977,7 +1009,7 @@
       html += '<h2>' + info.icon + ' ' + info.name + 'の他の役職</h2>';
       html += '<div class="related-grid">';
       sameTeam.forEach(function(r) {
-        html += '<a href="character.html?role=' + encodeURIComponent(r.name) + '" class="related-card">';
+        html += '<a href="' + roleHref(r) + '" class="related-card">';
         html += '<h4>' + (r.icon || '') + ' ' + r.name + '</h4>';
         html += '<p>' + r.ability + '</p>';
         html += '</a>';
@@ -989,7 +1021,7 @@
     // Prev/Next
     html += '<div class="nav-arrows">';
     if (prevRole) {
-      html += '<a href="character.html?role=' + encodeURIComponent(prevRole.name) + '" class="nav-arrow prev">';
+      html += '<a href="' + roleHref(prevRole) + '" class="nav-arrow prev">';
       html += '<span class="dir">&#x2190; 前の役職</span>';
       html += '<span class="name">' + prevRole.name + '</span>';
       html += '</a>';
@@ -997,7 +1029,7 @@
       html += '<span></span>';
     }
     if (nextRole) {
-      html += '<a href="character.html?role=' + encodeURIComponent(nextRole.name) + '" class="nav-arrow next">';
+      html += '<a href="' + roleHref(nextRole) + '" class="nav-arrow next">';
       html += '<span class="dir">次の役職 &#x2192;</span>';
       html += '<span class="name">' + nextRole.name + '</span>';
       html += '</a>';
