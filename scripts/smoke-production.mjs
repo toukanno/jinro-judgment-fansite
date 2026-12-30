@@ -12,7 +12,9 @@ const expected = {
   'notepad.html': ['id="memo-copy-text"', 'id="memo-save-status"'],
   'timer.html': ['performance.now()'],
   'ai-advisor.html': ['id="apiKeyClearBtn"'],
-  'privacy.html': ['楽天アフィリエイト', 'Anthropic'],
+  'privacy.html': ['楽天アフィリエイト', 'Anthropic', 'Google アナリティクス 4', 'アクセス解析の設定'],
+  'js/jinro-analytics.js': ['https://jinro.toukanno.com', 'G-9TFEVT07NE', 'ga-disable-', 'analytics_storage'],
+  'css/jinro-analytics.css': ['#jg-analytics-choice'],
   'offline.html': ['インターネットに接続できません'],
   'sw.js': ['jinro-judgment-fansite-', 'cache.match(OFFLINE)'],
 };
@@ -23,6 +25,11 @@ await Promise.all(Object.entries(expected).map(async ([path, markers]) => {
   const body = await response.text();
   for (const marker of markers) {
     assert.ok(body.includes(marker), `${path}: expected ${marker}`);
+  }
+  if (path.endsWith('.html')) {
+    assert.doesNotMatch(body, /G-XXXXXXXXXX|a_id=54223(?:16|23)|googletagmanager\.com\/gtag\/js/, path);
+    const tags = body.match(/src="\/js\/jinro-analytics\.js"/g) ?? [];
+    assert.equal(tags.length, path === 'offline.html' ? 0 : 1, path);
   }
   if (['index.html', 'roles.html', 'characters.html', 'character.html'].includes(path)) {
     const nav = body.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';

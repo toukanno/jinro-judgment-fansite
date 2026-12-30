@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jinro-judgment-fansite-';
-const CACHE_NAME = CACHE_PREFIX + 'v21';
+const CACHE_NAME = CACHE_PREFIX + 'v22';
 const OFFLINE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -9,7 +9,7 @@ self.addEventListener('install', event => {
     const pages = [
       './index.html', './guide.html', './roles.html', './character.html', './characters.html',
       './js/common.js', './js/roles-data.js', './js/role-art.js', './js/theme.js', './js/exclusion-data.js',
-      './css/responsive.css',
+      './css/responsive.css', './css/jinro-analytics.css', './js/jinro-analytics.js',
     ];
     await Promise.allSettled(pages.map(path => cache.add(path)));
     // The first visit can finish before this worker controls the page.
