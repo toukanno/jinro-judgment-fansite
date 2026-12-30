@@ -12,16 +12,14 @@
   <meta property="og:title" content="人狼ジャッジメント 攻略・役職データベース">
   <meta property="og:description" content="役職・立ち回り・編成を調べられる非公式攻略サイト。">
   <link rel="canonical" href="https://jinro-judgment-fansite.vercel.app/index.html">
-  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/icons/icon-512.svg">
+  <meta property="og:image" content="https://jinro-judgment-fansite.vercel.app/art/blood-moon.webp">
   <meta property="og:url" content="https://jinro-judgment-fansite.vercel.app/index.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="人狼ジャッジメント 攻略データベース">
   <meta name="twitter:description" content="全役職の能力・立ち回り・編成考察を網羅したファンサイト。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/art/wolf-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120x120.png">
   <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152x152.png">
@@ -39,113 +37,152 @@
   <link rel="apple-touch-startup-image" href="icons/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="apple-touch-startup-image" href="icons/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="manifest" href="manifest.json">
-  <style>
-    :root { color-scheme: dark; --bg:#101014; --panel:#19191f; --ink:#f8f1e7; --muted:#c4bac1; --line:#39323b; --gold:#ffd28d; --rose:#efa6a8; font: 16px/1.65 system-ui,sans-serif; }
-    * { box-sizing:border-box; }
-    html { scroll-padding-top:6rem; }
-    body { margin:0; background:var(--bg); color:var(--ink); }
-    a { color:inherit; text-underline-offset:.24em; }
-    a:hover { color:var(--gold); }
-    :focus-visible { outline:3px solid var(--gold); outline-offset:5px; }
-    h1,h2,h3,p { margin:0; }
-    [hidden] { display:none!important; }
-    .wrap { width:min(1160px, calc(100% - 2.5rem)); margin-inline:auto; }
-    .skip { position:absolute; z-index:8; top:-8rem; background:var(--bg); padding:1rem; }
-    .skip:focus { top:.5rem; }
-    .bar { position:sticky; top:0; z-index:5; background:#101014; border-bottom:1px solid var(--line); }
-    .bar .wrap,.bar nav { display:flex; align-items:center; gap:clamp(.65rem,3vw,2rem); }
-    .bar .wrap { min-height:72px; justify-content:space-between; flex-wrap:wrap; }
-    .bar a { text-decoration:none; }
-    .brand { font-weight:850; white-space:nowrap; }
-    .brand span { color:var(--gold); margin-right:.45em; }
-    .bar nav { color:var(--muted); font-size:.85rem; flex-wrap:wrap; }
-    .lead { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(125deg,#161419 32%,#39232c 100%); border-bottom:1px solid var(--line); }
-    .lead .wrap { min-height:480px; display:grid; align-items:center; position:relative; }
-    .hero-copy { position:relative; z-index:1; padding:4rem 0; }
-    .kicker { color:var(--gold); font-size:.8rem; font-weight:750; letter-spacing:.15em; }
-    h1 { margin:.75rem 0 1.1rem; font-size:clamp(2.15rem,6vw,5.4rem); letter-spacing:-.065em; line-height:1.12; }
-    h1 span { display:block; color:var(--gold); }
-    .intro { max-width:29rem; color:var(--muted); }
-    .actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.7rem; }
-    .button { border:1px solid var(--line); padding:.7rem 1rem; display:inline-flex; align-items:center; min-height:44px; text-decoration:none; border-radius:.5rem; background:var(--panel); font-weight:700; }
-    .primary,.primary:hover { color:#241621; background:var(--gold); border-color:transparent; }
-    .moon { position:absolute; width:clamp(170px,32vw,375px); aspect-ratio:1; right:6%; top:7%; border-radius:50%; background:radial-gradient(circle at 35% 26%,#ffe2b6,#e7a291 58%,#9f566b); box-shadow:0 0 100px #c66c744d; opacity:.88; }
-    .moon::after { content:''; position:absolute; inset:-9%; border:1px solid #ffd28d38; border-radius:50%; }
-    .ridge { position:absolute; inset:18% 0 0 43%; background:#1e1721; clip-path:polygon(0 100%,15% 69%,26% 75%,36% 62%,43% 65%,48% 56%,51% 56%,51% 45%,56% 45%,56% 30%,61% 18%,66% 30%,66% 48%,70% 48%,70% 40%,74% 32%,78% 40%,78% 63%,84% 58%,93% 64%,100% 55%,100% 100%); }
-    section.wrap { padding-block:clamp(2.5rem,6vw,5rem); border-bottom:1px solid var(--line); }
-    h2 { font-size:clamp(1.65rem,4vw,2.7rem); line-height:1.25; letter-spacing:-.045em; }
-    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem 1.5rem; margin-bottom:1.4rem; flex-wrap:wrap; }
-    .section-head a,.source { color:var(--gold); }
-    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .tile { background:var(--panel); border:1px solid var(--line); border-radius:.8rem; padding:1.2rem; min-width:0; }
-    a.tile { text-decoration:none; display:block; transition:border-color .2s,background .2s; }
-    a.tile:hover { border-color:var(--gold); background:#232028; }
-    .tile h3 { margin:.45rem 0; font-size:1.2rem; }
-    .tile p, .note { color:var(--muted); font-size:.94rem; }
-    .tag { font-size:.78rem; color:#b7e0cc; }
-    [data-side="人狼"] .tag { color:var(--rose); }
-    [data-side="妖狐"] .tag { color:var(--gold); }
-    .glyph { font-size:2rem; display:block; color:var(--gold); line-height:1; margin-bottom:.75rem; }
-    .toolbar { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; margin-bottom:.45rem; }
-    .toolbar :is(input,select) { min-height:44px; max-width:100%; background:var(--panel); color:var(--ink); border-radius:.5rem; border:1px solid var(--line); padding:.55rem .8rem; font:inherit; }
-    .toolbar input { width:min(100%,21rem); }
-    .status { min-height:1.65rem; margin:.35rem 0 .65rem; }
-    .guide { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .guide .tile { border-top-color:#a37854; }
-    .guide strong { color:var(--gold); }
-    .source { display:inline-block; margin-top:1rem; }
-    summary { cursor:pointer; padding:.9rem 0; font-weight:700; }
-    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.7rem; padding-bottom:1rem; }
-    .links a { display:block; min-height:44px; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.5rem; text-decoration:none; }
-    footer { padding:2rem 0; color:var(--muted); }
-    footer .affiliate-banner { margin-inline:0!important; text-align:left!important; }
-    @media (max-width:850px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .moon { right:1%; } }
-    @media (max-width:560px) { .bar .wrap { min-height:0; padding-block:.6rem; gap:.3rem; } .bar nav { flex-basis:100%; } .bar nav a { padding:.3rem 0; } .lead .wrap { min-height:390px; } .moon { right:-4%; opacity:.3; } .ridge { left:24%; opacity:.65; } .guide { grid-template-columns:1fr; } .tile { padding:.9rem; } }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
-  </style>
+  <link rel="preload" href="/art/mincho.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/home.css">
+  <script defer src="/js/roles-data.js"></script>
+  <script type="module" src="./js/home.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1V21"/></symbol>
+  <symbol id="cards" viewBox="0 0 24 24"><path d="M9 3h12v16H9zM6 6l-4 1 3 15 12-1m-2-14-2.5 4 2.5 4 2.5-4Z"/></symbol>
+  <symbol id="sword" viewBox="0 0 24 24"><path d="M5 19 3 21m1-6 5 5m-2-3L19 5l2-1-1 5L9 19M4 4l5 1 2 3-3 3-3-3zm10 11 4 4m1-4-4 4m3-1 3 3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2m0-17q7 4 0 8m2 3q4 1 4 6"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M9 11h.5m5 0h.5M9 15h.5m5 0h.5M9 19h.5m5 0h.5"/></symbol>
+  <symbol id="quill" viewBox="0 0 24 24"><path d="M4 20 16 8M4 20l3-9q4-7 15-9l-3 8h-4l2 2q-3 5-10 5M2 22h15"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM9 1h6m-3 0v4m6 2 2-2m-8 9 4-5"/></symbol>
+  <symbol id="tool" viewBox="0 0 24 24"><path d="M14 5a5 5 0 0 0-1 6L3 20l2 2 10-10a5 5 0 0 0 7-6l-4 3-3-3 3-4a5 5 0 0 0-4 3ZM3 3l4 1 3 4-2 2-4-3ZM14 17l5 5 3-3-5-5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip-link" href="#main">本文へ移動</a>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="index.html"><span aria-hidden="true">◈</span>人狼JGデータベース</a>
-  <nav aria-label="メインメニュー"><a href="#roles">役職</a><a href="#guide">初心者</a><a href="#tools">ツール</a><a href="#directory">全コンテンツ</a></nav>
+  <a class="brand" href="index.html"><img src="/art/wolf-mark.svg" width="42" height="44" alt="">人狼J<span>攻略DB</span></a>
+  <nav id="navigation" aria-label="メインメニュー" class="auto-toc">
+    <a href="#main" aria-current="page"><svg aria-hidden="true" class="icon"><use href="#home"/></svg>ホーム</a>
+    <a href="roles.html"><svg aria-hidden="true" class="icon"><use href="#cards"/></svg>役職一覧</a>
+    <a href="guide.html"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>初心者ガイド</a>
+    <a href="strategy.html"><svg aria-hidden="true" class="icon"><use href="#sword"/></svg>立ち回り</a>
+    <a href="#tools"><svg aria-hidden="true" class="icon"><use href="#tool"/></svg>ツール</a>
+    <a href="#directory"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>すべて</a>
+  </nav>
+  <div class="utility">
+    <button id="favorites" aria-pressed="false" aria-label="お気に入り" hidden><svg aria-hidden="true" class="icon"><use href="#save"/></svg><span>お気に入り</span></button>
+    <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="メニュー" hidden><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
+  </div>
 </div></header>
 <main id="main">
   <div class="lead">
-    <div class="moon" aria-hidden="true"></div><div class="ridge" aria-hidden="true"></div>
-    <div class="wrap"><div class="hero-copy">
-      <p class="kicker">非公式攻略データベース</p>
-      <h1>人狼ジャッジメント<span>攻略ガイド</span></h1>
-      <p class="intro">役職の能力を調べる。初戦の流れをつかむ。部屋の編成と投票を考える。</p>
-      <div class="actions"><a class="button primary" href="#roles">主要役職を探す <span aria-hidden="true">↓</span></a><a class="button" href="guide.html">初心者ガイドへ <span aria-hidden="true">↗</span></a></div>
-    </div></div>
+    <div class="backdrop"><img src="/art/blood-moon.webp" width="2060" height="763" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">UNOFFICIAL FAN SITE</p>
+        <h1><em>人狼</em>ジャッジメント<span>攻略データベース</span></h1>
+        <form id="search-box" role="search" hidden>
+          <svg aria-hidden="true" class="icon"><use href="#search"/></svg>
+          <input type="search" aria-label="役職名・能力・攻略記事を検索" id="role-search" placeholder="役職名・能力・攻略記事を検索" autocomplete="off" enterkeyhint="search">
+          <button>検索</button>
+        </form>
+        <div class="shortcuts">
+          <a href="guide.html"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>初心者ガイド</a>
+          <a href="composition.html"><svg aria-hidden="true" class="icon"><use href="#people"/></svg>編成シミュレーター</a>
+          <a href="glossary.html"><svg aria-hidden="true" class="icon"><use href="#quill"/></svg>用語集</a>
+        </div>
+      </div>
+    </div>
   </div>
-  <section class="wrap" id="roles" aria-labelledby="roles-title">
-    <div class="section-head"><h2 id="roles-title">主要役職</h2><a href="roles.html">役職データベースを見る →</a></div>
-    <div class="toolbar" id="role-controls" hidden>
-      <label for="role-search">役職名</label><input id="role-search" type="search" placeholder="例：占い師">
-      <label for="role-side">陣営</label><select id="role-side"><option value="">すべて</option><option>市民</option><option>人狼</option><option>妖狐</option></select>
+  <section class="wrap" id="roles" tabindex="-1" aria-labelledby="roles-title">
+    <div class="section-head">
+      <h2 id="roles-title"><svg aria-hidden="true" class="icon"><use href="#cards"/></svg><span>注目の役職</span></h2>
+      <div class="filters">
+        <label class="select" hidden>
+          <select id="role-side" aria-label="陣営で絞り込む"><option value="">すべての陣営</option></select><svg aria-hidden="true" class="icon"><use href="#down"/></svg>
+        </label>
+        <button id="clear" hidden><svg aria-hidden="true" class="icon"><use href="#close"/></svg>解除</button>
+        <a href="roles.html">役職一覧へ <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      </div>
     </div>
-    <p class="note status" id="role-status" role="status" hidden></p>
-    <div class="grid" id="role-grid">
-      <a href="character.html?role=%E5%8D%A0%E3%81%84%E5%B8%AB" class="tile" data-role="占い師" data-side="市民"><span class="glyph" aria-hidden="true">◇</span><span class="tag">市民陣営</span><h3>占い師</h3><p>夜の占いで対象が人狼かどうかを調べる。初日の結果は部屋設定を確認。</p></a>
-      <a href="character.html?role=%E9%9C%8A%E8%83%BD%E8%80%85" class="tile" data-role="霊能者" data-side="市民"><span class="glyph" aria-hidden="true">◉</span><span class="tag">市民陣営</span><h3>霊能者</h3><p>処刑・突然死した人の判定を翌朝に確認できる。</p></a>
-      <a href="character.html?role=%E7%8B%A9%E4%BA%BA" class="tile" data-role="狩人" data-side="市民"><span class="glyph" aria-hidden="true">⬡</span><span class="tag">市民陣営</span><h3>狩人</h3><p>夜に護衛先を選び、人狼の襲撃から守る。連続ガードの可否は部屋設定による。</p></a>
-      <a href="character.html?role=%E5%B8%82%E6%B0%91" class="tile" data-role="市民" data-side="市民"><span class="glyph" aria-hidden="true">✦</span><span class="tag">市民陣営</span><h3>市民</h3><p>特殊能力を持たず、発言・投票・結果を手がかりに人狼を探す。</p></a>
-      <a href="character.html?role=%E4%BA%BA%E7%8B%BC" class="tile" data-role="人狼" data-side="人狼"><span class="glyph" aria-hidden="true">◈</span><span class="tag">人狼陣営</span><h3>人狼</h3><p>昼は市民に紛れ、夜は仲間と襲撃先を選ぶ。</p></a>
-      <a href="character.html?role=%E7%8B%82%E4%BA%BA" class="tile" data-role="狂人" data-side="人狼"><span class="glyph" aria-hidden="true">✧</span><span class="tag">人狼陣営</span><h3>狂人</h3><p>人狼陣営で、人狼が誰かは知らない。占いなどで人狼とは判定されない。</p></a>
-      <a href="character.html?role=%E5%A6%96%E7%8B%90" class="tile" data-role="妖狐" data-side="妖狐"><span class="glyph" aria-hidden="true">⌑</span><span class="tag">妖狐陣営</span><h3>妖狐</h3><p>通常の人狼の襲撃では死亡しない。占い師に占われると呪殺される。</p></a>
+    <div id="role-grid">
+      <article class="portrait village" data-role="占い師">
+        <a href="character.html?role=%E5%8D%A0%E3%81%84%E5%B8%AB">
+          <img src="/art/seer.webp" width="432" height="592" alt="">
+          <div><span class="faction">市民陣営</span><h3>占い師</h3></div>
+        </a>
+      </article>
+      <article class="portrait werewolf" data-role="人狼">
+        <a href="character.html?role=%E4%BA%BA%E7%8B%BC">
+          <img src="/art/wolf.webp" width="432" height="592" alt="">
+          <div><span class="faction">人狼陣営</span><h3>人狼</h3></div>
+        </a>
+      </article>
+      <article class="portrait village" data-role="狩人">
+        <a href="character.html?role=%E7%8B%A9%E4%BA%BA">
+          <img src="/art/hunter.webp" width="432" height="592" alt="">
+          <div><span class="faction">市民陣営</span><h3>狩人</h3></div>
+        </a>
+      </article>
+      <article class="portrait village" data-role="霊能者">
+        <a href="character.html?role=%E9%9C%8A%E8%83%BD%E8%80%85">
+          <img src="/art/medium.webp" width="432" height="592" alt="">
+          <div><span class="faction">市民陣営</span><h3>霊能者</h3></div>
+        </a>
+      </article>
+      <article class="portrait werewolf" data-role="狂人">
+        <a href="character.html?role=%E7%8B%82%E4%BA%BA">
+          <img src="/art/madman.webp" width="432" height="592" alt="">
+          <div><span class="faction">人狼陣営</span><h3>狂人</h3></div>
+        </a>
+      </article>
+      <article class="portrait fox" data-role="妖狐">
+        <a href="character.html?role=%E5%A6%96%E7%8B%90">
+          <img src="/art/fox.webp" width="432" height="592" alt="">
+          <div><span class="faction">妖狐陣営</span><h3>妖狐</h3></div>
+        </a>
+      </article>
     </div>
-    <p class="note" id="empty-roles" hidden>該当する主要役職がありません。<a href="roles.html">役職一覧から探す</a></p>
-    <a class="source" href="https://help.sorairo.jp/werewolf-judgment/beginner.html">出典・公式初心者ヘルプ ↗</a>
+    <div id="results" hidden>
+      <p id="role-status" role="status"></p>
+      <div class="links" id="page-matches"></div>
+      <div id="role-matches"></div>
+    </div>
+    <p id="notice" role="status"></p>
+    <template id="save-template"><button type="button" class="save"><svg aria-hidden="true" class="icon"><use href="#save"/></svg></button></template>
+  </section>
+  <section class="wrap" id="tools" aria-labelledby="tool-title">
+    <div class="section-head"><h2 id="tool-title"><svg aria-hidden="true" class="icon"><use href="#tool"/></svg>対戦ツール</h2><a href="#directory">全コンテンツへ <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></div>
+    <div class="grid">
+      <a class="tile" href="composition.html"><svg aria-hidden="true" class="icon"><use href="#people"/></svg><div><h3>編成シミュレーター</h3><p>人数と役職から部屋を作る</p></div><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <a class="tile" href="rope-calc.html"><svg aria-hidden="true" class="icon"><use href="#calc"/></svg><div><h3>縄計算</h3><p>残りの処刑回数を調べる</p></div><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <a class="tile" href="notepad.html"><svg aria-hidden="true" class="icon"><use href="#quill"/></svg><div><h3>人狼メモ帳</h3><p>CO・占い結果・投票先を記録</p></div><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <a class="tile" href="timer.html"><svg aria-hidden="true" class="icon"><use href="#timer"/></svg><div><h3>議論タイマー</h3><p>議論の残り時間を計る</p></div><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+    </div>
   </section>
   <section class="wrap" id="guide" aria-labelledby="guide-title">
-    <div class="section-head"><h2 id="guide-title">初戦の流れ</h2><a href="guide.html">初心者ガイドを読む →</a></div>
+    <div class="section-head"><h2 id="guide-title"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>初戦の流れ</h2><a href="guide.html">初心者ガイドを読む <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></div>
     <div class="grid guide">
       <article class="tile"><strong>昼</strong><h3>話し合う</h3><p>誰がどの役職を名乗ったか、占い・霊能の結果は何かを整理し、発言の根拠を聞く。</p></article>
       <article class="tile"><strong>夕方</strong><h3>投票する</h3><p>議論を踏まえて処刑したい相手を選ぶ。同票や投票の公開方法は屋敷設定を確認する。</p></article>
       <article class="tile"><strong>夜</strong><h3>能力を使う</h3><p>役職に応じて占い・護衛・襲撃などを行い、翌朝の情報を次の議論につなげる。</p></article>
     </div>
+    <details>
+      <summary>基本の7役職と能力の早見表</summary>
+      <ul class="reference">
+        <li><a href="character.html?role=%E5%8D%A0%E3%81%84%E5%B8%AB">占い師</a><span>市民陣営</span><p>夜の占いで対象が人狼かどうかを調べる。初日の結果は部屋設定を確認。</p></li>
+        <li><a href="character.html?role=%E9%9C%8A%E8%83%BD%E8%80%85">霊能者</a><span>市民陣営</span><p>処刑・突然死した人の判定を翌朝に確認できる。</p></li>
+        <li><a href="character.html?role=%E7%8B%A9%E4%BA%BA">狩人</a><span>市民陣営</span><p>夜に護衛先を選び、人狼の襲撃から守る。連続ガードの可否は部屋設定による。</p></li>
+        <li><a href="character.html?role=%E5%B8%82%E6%B0%91">市民</a><span>市民陣営</span><p>特殊能力を持たず、発言・投票・結果を手がかりに人狼を探す。</p></li>
+        <li><a href="character.html?role=%E4%BA%BA%E7%8B%BC">人狼</a><span>人狼陣営</span><p>昼は市民に紛れ、夜は仲間と襲撃先を選ぶ。</p></li>
+        <li><a href="character.html?role=%E7%8B%82%E4%BA%BA">狂人</a><span>人狼陣営</span><p>人狼陣営で、人狼が誰かは知らない。占いなどで人狼とは判定されない。</p></li>
+        <li><a href="character.html?role=%E5%A6%96%E7%8B%90">妖狐</a><span>妖狐陣営</span><p>通常の人狼の襲撃では死亡しない。占い師に占われると呪殺される。</p></li>
+      </ul>
+      <a class="source" href="https://help.sorairo.jp/werewolf-judgment/beginner.html">出典・公式初心者ヘルプ ↗</a>
+    </details>
     <details>
       <summary>9人部屋の基本編成と、入室前に見る設定</summary>
       <p class="note">公式ヘルプの9人編成例は、市民3人、占い師・霊能者・狩人・狂人が各1人、人狼が2人。入室前に初日占い、連続ガード、投票まわりの設定を確認すると、同じ役職でも進行が変わる理由をつかみやすくなります。</p>
@@ -157,32 +194,23 @@
       <a class="source" href="https://help.sorairo.jp/werewolf-judgment/01_03.html">出典・公式の妖狐陣営ヘルプ ↗</a>
     </details>
   </section>
-  <section class="wrap" id="tools" aria-labelledby="tool-title">
-    <div class="section-head"><h2 id="tool-title">編成・進行ツール</h2></div>
-    <div class="grid">
-      <a class="tile" href="composition.html"><span class="glyph" aria-hidden="true">↗</span><h3>編成シミュレーター</h3><p>人数と役職を組み合わせて部屋を考える。</p></a>
-      <a class="tile" href="rope-calc.html"><span class="glyph" aria-hidden="true">↗</span><h3>縄計算</h3><p>生存人数から処刑回数の目安を調べる。</p></a>
-      <a class="tile" href="notepad.html"><span class="glyph" aria-hidden="true">↗</span><h3>人狼メモ帳</h3><p>CO・占い結果・投票先を整理する。</p></a>
-      <a class="tile" href="timer.html"><span class="glyph" aria-hidden="true">↗</span><h3>議論タイマー</h3><p>昼の議論や進行の時間を計る。</p></a>
-    </div>
-  </section>
   <section class="wrap" id="directory" aria-labelledby="directory-title">
-    <div class="section-head"><h2 id="directory-title">全コンテンツ</h2></div>
+    <div class="section-head"><h2 id="directory-title"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>全コンテンツ</h2></div>
     <div class="links">
       <a href="roles.html">役職一覧</a>
       <a href="characters.html">キャラクター</a>
       <a href="guide.html">初心者ガイド</a>
       <a href="strategy.html">立ち回り</a>
-      <a href="composition.html">編成考察</a>
+      <a href="composition.html">編成シミュレーター・考察</a>
       <a href="glossary.html">用語集</a>
       <a href="templates.html">部屋テンプレ</a>
       <a href="copipe.html">コピペ集</a>
       <a href="v3roles.html">V3新役職</a>
       <a href="queen-wise.html">女王部屋</a>
       <a href="faq.html">FAQ</a>
-      <a href="timer.html">タイマー</a>
+      <a href="timer.html">議論タイマー</a>
       <a href="exclusion.html">同村制限</a>
-      <a href="rope-calc.html">縄計算</a>
+      <a href="rope-calc.html">縄計算ツール</a>
       <a href="synergy.html">役職の組み合わせ解説</a>
       <a href="quiz.html">クイズ</a>
       <a href="notepad.html">対戦中のメモ帳</a>
@@ -208,30 +236,6 @@
     <a href="https://af.moshimo.com/af/c/click?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" rel="sponsored nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="https://image.moshimo.com/af-img/0032/000000001252.gif" width="234" height="60" style="border:none;" alt="楽天市場" loading="lazy"></a><img aria-hidden="true" src="https://i.moshimo.com/af/i/impression?a_id=5422323&p_id=54&pc_id=54&pl_id=1252" width="1" height="1" style="border:none;" alt="" loading="lazy">
   </div>
 </footer>
-<script>
-  const search = document.querySelector('#role-search');
-  const side = document.querySelector('#role-side');
-  const cards = [...document.querySelectorAll('[data-role]')];
-  const status = document.querySelector('#role-status');
-  const empty = document.querySelector('#empty-roles');
-
-  function updateRoles() {
-    const term = search.value.normalize('NFKC').trim();
-    let visible = 0;
-    for (const card of cards) {
-      card.hidden = !card.dataset.role.includes(term) || Boolean(side.value && card.dataset.side !== side.value);
-      visible += Number(!card.hidden);
-    }
-    status.textContent = visible + '件の主要役職';
-    empty.hidden = visible !== 0;
-  }
-
-  search.addEventListener('input', updateRoles);
-  side.addEventListener('change', updateRoles);
-  document.querySelector('#role-controls').hidden = false;
-  status.hidden = false;
-  updateRoles();
-</script>
-<script src="js/common.js"></script>
+<script src="/js/common.js"></script>
 </body>
 </html>

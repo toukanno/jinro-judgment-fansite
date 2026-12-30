@@ -252,18 +252,22 @@
       }
       root.style.cssText = css;
     }
-    localStorage.setItem('jg-theme', id);
+    try { localStorage.setItem('jg-theme', id); } catch { /* Apply without persisting. */ }
   }
 
   // Apply on load immediately (no flash)
-  var saved = localStorage.getItem('jg-theme') || 'dark';
-  if (saved !== 'dark' && THEMES[saved]) {
+  var saved;
+  var oldMode;
+  try {
+    saved = localStorage.getItem('jg-theme');
+    oldMode = localStorage.getItem('theme-mode');
+  } catch { /* Keep the default theme when storage is blocked. */ }
+  if (saved && saved !== 'dark' && Object.hasOwn(THEMES, saved)) {
     applyTheme(saved);
   }
 
   // Migrate old settings
-  var oldMode = localStorage.getItem('theme-mode');
-  if (oldMode === 'light' && !localStorage.getItem('jg-theme')) {
+  if (oldMode === 'light' && !saved) {
     applyTheme('light');
   }
 

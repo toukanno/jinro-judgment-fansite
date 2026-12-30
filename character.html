@@ -547,6 +547,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/role-art.css">
 </head>
 <body>
 
@@ -565,13 +566,12 @@
   </div>
 </header>
 
-<div class="char-banner">
-  <img src="images/sp4if.png" alt="人狼ジャッジメント キャラクター一覧" loading="lazy">
-  <p>人狼ジャッジメント キャラクター一覧</p>
-</div>
-
 <!-- Gallery View (no ?role= parameter) -->
 <div id="galleryView" style="display:none;">
+  <div class="char-banner">
+    <img src="images/sp4if.png" alt="人狼ジャッジメント キャラクター一覧" loading="lazy">
+    <p>人狼ジャッジメント キャラクター一覧</p>
+  </div>
   <div class="gallery-hero">
     <h1>&#x1F3AD; 人物紹介</h1>
     <p>人狼ジャッジメントに登場する全役職キャラクターを陣営別に紹介</p>
@@ -653,9 +653,25 @@
 </footer>
 
 <script src="js/roles-data.js"></script>
+<script src="/js/role-art.js"></script>
 <script src="js/common.js"></script>
 <script>
 (function() {
+  if (typeof ROLES_DATA === 'undefined' || typeof TEAM_INFO === 'undefined') {
+    document.getElementById('detailView').style.display = 'block';
+    document.getElementById('charHero').style.display = 'none';
+    var content = document.getElementById('charContent');
+    content.textContent = '役職データを読み込めませんでした。通信状況を確認して、';
+    var retry = document.createElement('a');
+    retry.href = location.pathname + location.search;
+    retry.addEventListener('click', function(event) {
+      event.preventDefault();
+      location.reload();
+    });
+    retry.textContent = '再読み込みしてください。';
+    content.appendChild(retry);
+    return;
+  }
   var params = new URLSearchParams(location.search);
   var roleName = params.get('role');
 
@@ -673,6 +689,8 @@
 
   // ===== GALLERY =====
   function showGallery() {
+    var banner = document.querySelector('.char-banner');
+    banner.querySelector('img').addEventListener('error', function() { banner.hidden = true; });
     document.getElementById('galleryView').style.display = '';
     var currentTeam = 'all';
     var currentSearch = '';
@@ -779,7 +797,13 @@
 
     // Hero
     document.getElementById('charHero').classList.add(role.team);
-    document.getElementById('charIcon').textContent = role.icon || '';
+    var portrait = typeof rolePortrait === 'function' ? rolePortrait(role.name, 'eager') : '';
+    if (portrait) {
+      document.getElementById('charHero').classList.add('with-portrait');
+      document.getElementById('charIcon').innerHTML = portrait;
+    } else {
+      document.getElementById('charIcon').textContent = role.icon || '';
+    }
     document.getElementById('charName').textContent = role.name;
     document.getElementById('charBadge').innerHTML =
       '<span class="role-badge ' + role.team + '">' + info.icon + ' ' + info.name + '</span>';

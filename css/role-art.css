@@ -1,0 +1,61 @@
+/* A compact thumbnail leaves the full card width available for the synopsis. */
+.role-card .role-portrait {
+  float: right;
+  width: min(38%, 5.4rem);
+  height: 4.5rem;
+  margin-left: .65rem;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 1px solid var(--border-primary);
+  border-radius: .55rem;
+}
+.role-card .role-portrait ~ p {
+  clear: right;
+  padding-top: .4rem;
+}
+.role-card .role-portrait + h3,
+.char-hero.with-portrait .char-name {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  letter-spacing: .06em;
+}
+.char-hero.with-portrait {
+  padding: 0 1rem;
+  text-align: left;
+  background: linear-gradient(120deg, var(--bg-primary), var(--bg-secondary));
+}
+.with-portrait .char-hero-inner {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  column-gap: clamp(1rem, 5vw, 4rem);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+}
+.with-portrait .char-icon {
+  grid-row: 1 / -1;
+  margin: 0;
+}
+.with-portrait .role-portrait {
+  display: block;
+  width: 100%;
+  height: clamp(13.5rem, 35vw, 19rem);
+  object-fit: cover;
+  object-position: 50% 5%;
+  mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+}
+.with-portrait .char-name {
+  grid-row: 3;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--text-primary);
+  margin: .25rem 0;
+}
+.with-portrait #charBadge { grid-row: 2; }
+.with-portrait .char-ability-label {
+  grid-row: 4;
+  align-self: start;
+  color: var(--text-secondary);
+  font-size: clamp(.83rem, 2.5vw, 1rem);
+}
+.with-portrait .role-badge,
+.role-card .role-portrait ~ .role-badge {
+  color: var(--text-primary);
+}

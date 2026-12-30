@@ -87,6 +87,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5638346660274603"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/role-art.css">
 </head>
 <body>
 
@@ -238,6 +239,7 @@
 </footer>
 
 <script src="js/roles-data.js"></script>
+<script src="/js/role-art.js"></script>
 <script src="js/common.js"></script>
 <script src="js/exclusion-data.js"></script>
 <script>
@@ -334,6 +336,7 @@ renderExList('');
     list.innerHTML = filtered.map((r, i) => {
       const info = TEAM_INFO[r.team];
       return `<a href="character.html?role=${encodeURIComponent(r.name)}" class="card role-card" data-idx="${ROLES_DATA.indexOf(r)}" style="text-decoration:none;">
+        ${typeof rolePortrait === 'function' ? rolePortrait(r.name) : ''}
         <h3>${r.name}</h3>
         <span class="role-badge ${r.team}">${info.name}</span>
         <p style="margin-top:.5rem;">${r.description.slice(0, 50)}...</p>
