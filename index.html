@@ -8,22 +8,22 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <title>人狼ジャッジメント 攻略・役職データベース</title>
-  <meta name="description" content="人狼ジャッジメントの全役職データ、立ち回りガイド、編成シミュレーター、初心者向け解説をまとめたファンサイトです。">
+  <meta name="description" content="人狼ジャッジメントの役職データ、立ち回りガイド、編成シミュレーター、初心者向け解説をまとめたファンサイトです。">
   <meta property="og:title" content="人狼ジャッジメント 攻略・役職データベース">
   <meta property="og:description" content="役職・立ち回り・編成を調べられる非公式攻略サイト。">
   <link rel="canonical" href="https://jinro.toukanno.com/index.html">
   <meta property="og:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="人狼ジャッジメント非公式攻略データベース　全135役職にオリジナルイラスト">
+  <meta property="og:image:alt" content="人狼ジャッジメント非公式攻略データベース　役職ごとの能力と立ち回りを紹介">
   <meta name="twitter:image" content="https://jinro.toukanno.com/share/roles.jpg">
-  <meta name="twitter:image:alt" content="人狼ジャッジメント非公式攻略データベース　全135役職にオリジナルイラスト">
+  <meta name="twitter:image:alt" content="人狼ジャッジメント非公式攻略データベース　役職ごとの能力と立ち回りを紹介">
   <meta property="og:url" content="https://jinro.toukanno.com/index.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="人狼ジャッジメント 攻略データベース">
-  <meta name="twitter:description" content="全役職の能力・立ち回り・編成考察を網羅したファンサイト。">
+  <meta name="twitter:description" content="役職の能力・立ち回り・編成を調べられる非公式攻略サイト。">
   <link rel="icon" href="/art/wolf-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120x120.png">
@@ -69,7 +69,7 @@
 </svg>
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="index.html"><img src="/art/wolf-mark.svg" width="42" height="44" alt="">人狼J<span>攻略DB</span></a>
+  <a class="brand" href="index.html" aria-label="人狼J 攻略DB"><img src="/art/wolf-mark.svg" width="42" height="44" alt="">人狼J<span>攻略DB</span></a>
   <nav id="navigation" aria-label="メインメニュー" class="auto-toc">
     <a href="#main" aria-current="page"><svg aria-hidden="true" class="icon"><use href="#home"/></svg>ホーム</a>
     <a href="roles.html"><svg aria-hidden="true" class="icon"><use href="#cards"/></svg>役職一覧</a>
@@ -79,6 +79,7 @@
     <a href="#directory"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>すべて</a>
   </nav>
   <div class="utility">
+    <a class="portal-link" href="https://toukanno.com/">とうかんの <span aria-hidden="true">↗</span></a>
     <button id="favorites" aria-pressed="false" aria-label="お気に入り" hidden><svg aria-hidden="true" class="icon"><use href="#save"/></svg><span>お気に入り</span></button>
     <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="メニュー" hidden><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
   </div>
@@ -108,10 +109,10 @@
       <h2 id="roles-title"><svg aria-hidden="true" class="icon"><use href="#cards"/></svg><span>注目の役職</span></h2>
       <div class="filters">
         <label class="select" hidden>
-          <select id="role-side" aria-label="陣営で絞り込む"><option value="">すべての陣営</option></select><svg aria-hidden="true" class="icon"><use href="#down"/></svg>
+          <select id="role-side" aria-label="陣営・作品で絞り込む"><option value="">すべての陣営</option></select><svg aria-hidden="true" class="icon"><use href="#down"/></svg>
         </label>
         <button id="clear" hidden><svg aria-hidden="true" class="icon"><use href="#close"/></svg>解除</button>
-        <a href="roles.html">全135役職を見る <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        <a href="roles.html">役職一覧を見る <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <div id="role-grid">

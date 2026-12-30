@@ -8,19 +8,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <title>役職一覧 - 人狼ジャッジメント攻略</title>
-  <meta name="description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
+  <meta name="description" content="人狼ジャッジメントの124役職とダンジョン人狼の一部をイラスト付きで掲載。作品・陣営・能力で検索できます。">
   <meta property="og:title" content="役職一覧 - 人狼ジャッジメント攻略">
-  <meta property="og:description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
+  <meta property="og:description" content="人狼ジャッジメントの124役職とダンジョン人狼の一部をイラスト付きで掲載。作品・陣営・能力で検索できます。">
   <link rel="canonical" href="https://jinro.toukanno.com/roles.html">
   <meta property="og:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="人狼ジャッジメント非公式攻略データベース　全135役職にオリジナルイラスト">
+  <meta property="og:image:alt" content="人狼ジャッジメント非公式攻略データベース　役職ごとの能力と立ち回りを紹介">
   <meta name="twitter:image" content="https://jinro.toukanno.com/share/roles.jpg">
-  <meta name="twitter:image:alt" content="人狼ジャッジメント非公式攻略データベース　全135役職にオリジナルイラスト">
+  <meta name="twitter:image:alt" content="人狼ジャッジメント非公式攻略データベース　役職ごとの能力と立ち回りを紹介">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="役職一覧 - 人狼ジャッジメント攻略">
-  <meta name="twitter:description" content="人狼ジャッジメントの全役職の能力・陣営・立ち回りを検索・フィルタリングできるデータベース。">
+  <meta name="twitter:description" content="人狼ジャッジメントの124役職とダンジョン人狼の一部をイラスト付きで掲載。作品・陣営・能力で検索できます。">
   <meta property="og:url" content="https://jinro.toukanno.com/roles.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
@@ -69,7 +69,8 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a href="index.html" class="site-logo"><img src="/art/wolf-mark.svg" width="30" height="30" alt=""> 人狼J 攻略DB</a>
+    <a href="index.html" class="site-logo" aria-label="人狼J 攻略DB"><img src="/art/wolf-mark.svg" width="30" height="30" alt="">人狼J<span>攻略DB</span></a>
+    <a class="portal-link" href="https://toukanno.com/">とうかんの <span aria-hidden="true">↗</span></a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
     <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
@@ -91,15 +92,21 @@
     <h1>役職一覧</h1>
     <input type="search" class="search-input" id="roleSearch" aria-label="役職名・能力で検索" placeholder="役職名・能力で検索" enterkeyhint="search">
   </div>
+  <div class="game-filters" role="group" aria-label="作品で絞り込む">
+    <button data-game-filter="all">両作品 <small></small></button>
+    <button data-game-filter="jinro">人狼J <small></small></button>
+    <button data-game-filter="dungeon">ダンジョン人狼 <small></small></button>
+  </div>
+  <p id="extraNote" hidden>以前の掲載分です。人狼ジャッジメントの公式ヘルプに記載がない役職を別に表示しています。</p>
   <div class="search-bar" role="group" aria-label="陣営で絞り込む">
     <button class="filter-btn active" data-team="all">全て</button>
     <button class="filter-btn" data-team="village">市民陣営</button>
     <button class="filter-btn" data-team="werewolf">人狼陣営</button>
     <button class="filter-btn" data-team="fox">妖狐陣営</button>
     <button class="filter-btn" data-team="lovers">恋人陣営</button>
-    <button class="filter-btn" data-team="other">その他</button>
+    <button class="filter-btn" data-team="zombie">ゾンビ陣営</button>
     <button class="filter-btn" data-team="devil">悪魔陣営</button>
-    <button class="filter-btn" data-team="chicken">チキン陣営</button>
+    <button class="filter-btn" data-team="other">その他</button>
   </div>
   <div class="catalog-meta">
     <span id="roleCount" role="status" aria-atomic="true"></span>
@@ -108,8 +115,9 @@
   </div>
 
   <div id="roleList" class="card-grid"></div>
+  <p class="catalog-links"><a href="https://help.sorairo.jp/werewolf-judgment/01.html">人狼Jの公式役職一覧 ↗</a> · <a href="roles.html?game=extra">公式一覧外の旧掲載分</a></p>
 
-  <h2 class="section-title" id="exclusion" style="margin-top:2rem;">&#x1F6AB; 同村しない役職 早見表</h2>
+  <h2 class="section-title" id="exclusion" style="margin-top:2rem;">&#x1F6AB; 人狼Jの同村制限 早見表</h2>
   <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem;">特定の役職の組み合わせは同じ屋敷に配置できません。<span style="color:#f85149;">&#x2716;</span> が付いている組み合わせは同村不可です。</p>
 
   <div class="exclusion-controls" style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
@@ -233,14 +241,26 @@ for (const [r, partners] of Object.entries(EXCLUSION_DATA)) {
 }
 function isExcluded(a, b) { return exSet.has([a, b].sort().join('|')); }
 
+function matchingExRoles(filter) {
+  const query = filter.trim();
+  if (!query) return exRoles;
+  if (typeof findCatalogRole !== 'function') return exRoles.filter(name => name.includes(query));
+  const exact = findCatalogRole(query);
+  if (exact && exRoles.includes(exact.name)) return [exact.name];
+  const key = normalizeRoleText(query);
+  return exRoles.filter(name => [name, ...(findCatalogRole(name)?.aliases || [])]
+    .some(alias => normalizeRoleText(alias).includes(key)));
+}
+
 function renderExMatrix(filter) {
-  const roles = filter ? exRoles.filter(r => r.includes(filter)) : exRoles;
+  const roles = matchingExRoles(filter);
+  const columns = filter.trim() ? exRoles.filter(c => roles.some(r => isExcluded(r, c))) : exRoles;
   let html = '<thead><tr><th></th>';
-  roles.forEach(r => { html += `<th><span>${r}</span></th>`; });
+  columns.forEach(r => { html += `<th><span>${r}</span></th>`; });
   html += '</tr></thead><tbody>';
   roles.forEach(r => {
     html += `<tr><th>${r}</th>`;
-    roles.forEach(c => {
+    columns.forEach(c => {
       if (r === c) html += '<td class="ex-self">-</td>';
       else if (isExcluded(r, c)) html += `<td class="ex-no" title="${r} ✕ ${c}">✕</td>`;
       else html += '<td class="ex-ok">○</td>';
@@ -248,18 +268,18 @@ function renderExMatrix(filter) {
     html += '</tr>';
   });
   html += '</tbody>';
-  document.getElementById('exTable').innerHTML = html;
+  document.getElementById('exTable').innerHTML = roles.length ? html : '<caption>該当する同村制限はありません。</caption>';
 }
 
 function renderExList(filter) {
-  const entries = Object.entries(EXCLUSION_DATA).filter(([r]) => !filter || r.includes(filter));
-  document.getElementById('exListCards').innerHTML = entries.map(([role, partners]) => {
-    const pFiltered = filter ? partners.filter(p => p.includes(filter) || role.includes(filter)) : partners;
+  const roles = matchingExRoles(filter);
+  document.getElementById('exListCards').innerHTML = roles.map(role => {
+    const partners = exRoles.filter(other => isExcluded(role, other));
     return `<div class="ex-card">
       <h4>🚫 ${role}</h4>
-      <div>${pFiltered.map(p => `<span class="ex-partner">${p}</span>`).join('')}</div>
+      <div>${partners.map(p => `<span class="ex-partner">${p}</span>`).join('')}</div>
     </div>`;
-  }).join('');
+  }).join('') || '<p>該当する同村制限はありません。</p>';
 }
 
 function switchExMode(mode, btn) {
@@ -291,29 +311,36 @@ renderExList('');
     return;
   }
 
-  function normalizeRoleSearch(value) {
-    return value.normalize('NFKC').trim().toLowerCase()
-      .replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
-  }
-
-  const aliases = {
-    '占い師': 'うらないし 占 うらない',
-    '霊能者': 'れいのうしゃ 霊 れいのう',
-    '狩人': 'かりうど 狩 かり',
-    '人狼': 'じんろう 狼 おおかみ',
-    '狂人': 'きょうじん 狂',
-    '妖狐': 'ようこ 狐 きつね',
-    '市民': 'しみん 村人 むらびと'
-  };
+  const games = { all: CATALOG_ROLES, jinro: ROLES_DATA, dungeon: DUNGEON_ROLES, extra: EXTRA_ROLES };
+  const gameButtons = document.querySelectorAll('[data-game-filter]');
+  const params = new URLSearchParams(location.search);
+  let game = Object.hasOwn(games, params.get('game')) ? params.get('game') : 'all';
+  const requestedRole = params.get('q');
+  if (requestedRole) searchInput.value = requestedRole;
+  const extraNote = document.getElementById('extraNote');
+  const badge = r => r.game === 'dungeon' ? 'ダンジョン人狼' : r.game === 'extra' ? '公式一覧外' : '';
 
   function renderCards(filter = '', team = 'all') {
-    const query = normalizeRoleSearch(filter);
-    const filtered = ROLES_DATA.filter(r => {
-      const matchName = normalizeRoleSearch([r.name, aliases[r.name] || '', r.description, r.ability].join(' ')).includes(query);
-      const matchTeam = team === 'all' || r.team === team;
-      return matchName && matchTeam;
+    const query = normalizeRoleText(filter);
+    const words = query.split(/\s+/);
+    const exact = query && findCatalogRole(query);
+    const pool = games[game];
+    const filtered = pool.filter(r => {
+      if (team !== 'all' && r.team !== team) return false;
+      const text = roleSearchText(r) + ' ' + normalizeRoleText(r.description);
+      return words.every(word => text.includes(word));
     });
-    countEl.textContent = `${filtered.length} / ${ROLES_DATA.length} 役職`;
+    if (query) {
+      const rank = r => r === exact ? 0 : normalizeRoleText(r.name).includes(query) ? 1 : 2;
+      filtered.sort((a,b) => rank(a) - rank(b));
+    }
+    countEl.textContent = `${filtered.length} / ${pool.length} 役職`;
+    extraNote.hidden = game !== 'extra';
+    gameButtons.forEach(button => {
+      const key = button.dataset.gameFilter;
+      button.setAttribute('aria-pressed', String(key === game));
+      button.querySelector('small').textContent = games[key].length;
+    });
     filters.forEach(button => {
       const active = button.dataset.team === team;
       button.classList.toggle('active', active);
@@ -323,6 +350,7 @@ renderExList('');
       const info = TEAM_INFO[r.team];
       return `<a href="character.html?role=${encodeURIComponent(r.name)}" class="card role-card">
         ${portrait(r.name)}
+        ${badge(r) ? `<span class="game-tag">${badge(r)}</span>` : ''}
         <div class="role-caption">
           <span class="role-badge ${r.team}">${info.name}</span>
           <h3>${r.name}</h3>
@@ -336,15 +364,27 @@ renderExList('');
     tbody.innerHTML = filtered.map(r => {
       const info = TEAM_INFO[r.team];
       return `<tr>
-        <td><a href="character.html?role=${encodeURIComponent(r.name)}" class="table-role">${portrait(r.name)}${r.name}</a></td>
+        <td><a href="character.html?role=${encodeURIComponent(r.name)}" class="table-role">${portrait(r.name)}${r.name}</a>${badge(r) ? `<small class="table-game">${badge(r)}</small>` : ''}</td>
         <td><span class="role-badge ${r.team}">${info.name}</span></td>
         <td>${r.rarity}</td>
-        <td>${r.nightAction ? '&#x2705; あり' : '&#x274C; なし'}</td>
+        <td>${r.game === 'dungeon' ? '探索中' : r.nightAction ? '&#x2705; あり' : '&#x274C; なし'}</td>
         <td>${r.ability}</td>
       </tr>`;
     }).join('');
   }
 
+  gameButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      game = button.dataset.gameFilter;
+      activeTeam = 'all';
+      const url = new URL(location.href);
+      if (game === 'all') url.searchParams.delete('game');
+      else url.searchParams.set('game', game);
+      url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      renderCards(searchInput.value);
+    });
+  });
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
       activeTeam = btn.dataset.team;
@@ -356,7 +396,7 @@ renderExList('');
     renderCards(searchInput.value, activeTeam);
   });
 
-  renderCards();
+  renderCards(searchInput.value);
 })();
 </script>
 </body>

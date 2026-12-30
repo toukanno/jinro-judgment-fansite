@@ -1,4 +1,4 @@
-/* global ROLES_DATA, TEAM_INFO, rolePortrait */
+/* global TEAM_INFO, rolePortrait, ALL_ROLES, CATALOG_ROLES, roleSearchText, findCatalogRole, normalizeRoleText */
 const $ = selector => document.querySelector(selector)
 const menu = $('#toggle')
 const nav = $('#navigation')
@@ -39,7 +39,10 @@ function readBookmarks() {
     const names = JSON.parse(localStorage.getItem(storageKey) || '[]')
     if (Array.isArray(names)) {
       saved.clear()
-      for (const role of ROLES_DATA) if (names.includes(role.name)) saved.add(role.name)
+      for (const name of names) {
+        const role = typeof name === 'string' && findCatalogRole(name)
+        if (role) saved.add(role.name)
+      }
     }
   } catch { /* Keep the last usable state if storage is unavailable. */ }
 }
@@ -100,7 +103,7 @@ function renderRole(role) {
   link.href = 'character.html?role=' + encodeURIComponent(role.name)
   const tag = document.createElement('span')
   tag.className = 'faction'
-  tag.textContent = TEAM_INFO[role.team].name
+  tag.textContent = (role.game === 'dungeon' ? 'ダンジョン人狼 · ' : role.game === 'extra' ? '公式一覧外 · ' : '') + TEAM_INFO[role.team].name
   const name = document.createElement('h3')
   name.textContent = role.name
   const ability = document.createElement('p')
@@ -111,12 +114,7 @@ function renderRole(role) {
   return row
 }
 
-const normalize = value => value.normalize('NFKC').trim().toLowerCase()
-  .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))
-const readings = {
-  '占い師':'うらないし', '人狼':'じんろう おおかみ', '市民':'しみん むらびと 村人', '狩人':'かりうど',
-  '霊能者':'れいのうしゃ', '狂人':'きょうじん', '妖狐':'ようこ きつね', '女王':'じょおう'
-}
+function normalize(value) { return normalizeRoleText(value) }
 
 function render() {
   const query = normalize(search.value)
@@ -128,17 +126,17 @@ function render() {
   if (!filtered) return
 
   const words = query.split(/\s+/)
-  const hits = ROLES_DATA.filter(role => {
+  const hits = (onlyFavorites ? ALL_ROLES : CATALOG_ROLES).filter(role => {
     if (onlyFavorites && !saved.has(role.name)) return false
-    if (side.value && side.value !== role.team) return false
-    const fields = [role.name, readings[role.name], role.ability, TEAM_INFO[role.team].name, role.rarity]
-    const index = normalize(fields.join(' '))
+    if (side.value === 'dungeon' ? role.game !== 'dungeon' : side.value && side.value !== role.team) return false
+    const index = roleSearchText(role) + ' ' + normalize(role.rarity)
     return words.every(word => index.includes(word))
   })
   // Name matches precede matches on the faction or ability.
+  const exact = query && findCatalogRole(query)
   function rank(role) {
     const name = normalize(role.name)
-    return name === query ? 0 : name.includes(query) ? 1 : 2
+    return role === exact ? 0 : name.includes(query) ? 1 : 2
   }
   hits.sort((a,b) => rank(a) - rank(b))
   const articles = query && !onlyFavorites && !side.value
@@ -166,12 +164,13 @@ function reset() {
   render()
 }
 
-if (typeof ROLES_DATA !== 'undefined' && typeof TEAM_INFO !== 'undefined') {
+if (typeof CATALOG_ROLES !== 'undefined' && typeof TEAM_INFO !== 'undefined') {
   readBookmarks()
   window.addEventListener('storage', event => {
     if (!event.key || event.key === storageKey) refreshBookmarks()
   })
   for (const [id, team] of Object.entries(TEAM_INFO)) side.add(new Option(team.name, id))
+  side.add(new Option('ダンジョン人狼', 'dungeon'))
   for (const card of grid.children) card.append(saveButton(card.dataset.role))
   search.addEventListener('input', () => {
     allRoles = false

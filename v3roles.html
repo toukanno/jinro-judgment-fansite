@@ -8,14 +8,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <title>V3新役職一覧 - 人狼ジャッジメント攻略</title>
-  <meta name="description" content="人狼ジャッジメント大型バージョンアップV3で追加された新役職40種以上の能力・陣営・立ち回りを解説。">
+  <meta name="description" content="人狼ジャッジメントの大型バージョンアップV3の更新内容と、新旧の役職の能力・陣営・立ち回りを解説。">
   <meta property="og:title" content="V3新役職一覧 - 人狼ジャッジメント攻略">
-  <meta property="og:description" content="人狼ジャッジメント大型バージョンアップV3で追加された新役職40種以上の能力・陣営・立ち回りを解説。">
+  <meta property="og:description" content="人狼ジャッジメントの大型バージョンアップV3の更新内容と、新旧の役職の能力・陣営・立ち回りを解説。">
   <link rel="canonical" href="https://jinro.toukanno.com/v3roles.html">
   <meta property="og:image" content="https://jinro.toukanno.com/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="V3新役職一覧 - 人狼ジャッジメント攻略">
-  <meta name="twitter:description" content="人狼ジャッジメント大型バージョンアップV3で追加された新役職40種以上の能力・陣営・立ち回りを解説。">
+  <meta name="twitter:description" content="人狼ジャッジメントの大型バージョンアップV3の更新内容と、新旧の役職の能力・陣営・立ち回りを解説。">
   <meta name="twitter:image" content="https://jinro.toukanno.com/icons/icon-512.svg">
   <meta property="og:url" content="https://jinro.toukanno.com/v3roles.html">
   <meta property="og:type" content="website">
@@ -230,7 +230,7 @@
 <div class="update-hero">
   <div class="update-hero-inner">
     <h1>&#x1F195; 大型バージョンアップV3 新役職</h1>
-    <p class="subtitle">新役職40種以上が追加！より奥深い人狼体験を楽しもう</p>
+    <p class="subtitle">V3で新たに24役職が登場。既存の役職とあわせて紹介します。</p>
     <span class="update-date">&#x1F4C5; 2025年12月15日 更新</span>
   </div>
 </div>
@@ -242,34 +242,14 @@
     &#x2139;&#xFE0F; このページは<a href="https://help.sorairo.jp/werewolf-judgment/100.html" target="_blank" rel="noopener">公式ヘルプ「大型バージョンアップV3更新内容」</a>を参考に作成しています。最新の正確な情報は公式ページをご確認ください。
   </div>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-num" style="color:#e6edf3">24</div>
-      <div class="stat-label">新役職数</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--color-green, #7ee787)">13</div>
-      <div class="stat-label">市民陣営</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--color-red, #f85149)">8</div>
-      <div class="stat-label">人狼陣営</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:var(--color-yellow, #d29922)">2</div>
-      <div class="stat-label">妖狐陣営</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" style="color:#db7ff7">1</div>
-      <div class="stat-label">その他陣営</div>
-    </div>
-  </div>
+  <div class="stats-grid" id="roleStats"></div>
 
   <div class="filter-bar">
-    <button class="filter-btn active" data-team="all">全て (24)</button>
+    <button class="filter-btn active" data-team="all">全て</button>
     <button class="filter-btn" data-team="village">市民陣営</button>
     <button class="filter-btn" data-team="werewolf">人狼陣営</button>
     <button class="filter-btn" data-team="fox">妖狐陣営</button>
+    <button class="filter-btn" data-team="zombie">ゾンビ陣営</button>
     <button class="filter-btn" data-team="other">その他</button>
   </div>
 
@@ -334,8 +314,8 @@
       <p style="margin-top:.5rem;font-size:.85rem;color:#c9d1d9;line-height:1.7;">爆弾狂が設置した爆弾は狩人の護衛では防げません。爆弾は処刑時に発動するため、「爆弾狂を吊ってはいけない」のが基本。爆弾狂COがあった場合は吊り先から外し、噛まれるのを待つのが定石です。</p>
     </details>
     <details style="background:rgba(255,255,255,.03);border:1px solid #30363d;border-radius:8px;padding:.8rem 1rem;">
-      <summary style="cursor:pointer;font-weight:600;color:#e6edf3;font-size:.95rem;">幸運の梟の「祝福」は誰に使うべき？</summary>
-      <p style="margin-top:.5rem;font-size:.85rem;color:#c9d1d9;line-height:1.7;">投票力が2倍になるため、確定白（共有者、白確定の市民など）に使うのが安全です。人狼に祝福してしまうと相手の投票力が2倍になり、最終日に致命的な差がつきます。情報が揃った中盤以降に使うのが理想です。</p>
+      <summary style="cursor:pointer;font-weight:600;color:#e6edf3;font-size:.95rem;">幸福の梟の「祝福」は誰に使うべき？</summary>
+      <p style="margin-top:.5rem;font-size:.85rem;color:#c9d1d9;line-height:1.7;">市民陣営だと信頼できる進行役が候補です。人狼に祝福を与えると、相手の投票先に二票入ります。使用回数が一回だけの屋敷では、票が割れそうな日を見極めましょう。</p>
     </details>
   </div>
 
@@ -413,9 +393,9 @@ const V3_ROLES = [
     strategy: '3つの能力を適切なタイミングで使い分けることが重要。序盤は占い、中盤は護衛、終盤は霊能など状況に応じて判断しよう。'
   },
   {
-    name: 'チキン', team: 'village', icon: '&#x1F414;', ability: '逃走',
-    desc: '自分に投票が集まると怖くなって逃走してしまう。投票で最多票を得た場合、処刑を回避して翌日に持ち越すことがある。',
-    strategy: '処刑回避能力があるため、グレランで吊り位置にいても生き延びられることがある。ただし確実ではないので過信は禁物。'
+    name: 'チキン', team: 'village', icon: '&#x1F414;', ability: '生存で逆転勝利',
+    desc: '市民陣営以外が勝つ場面で生きていれば、市民陣営が逆転勝利する。恋人や悪魔の眷属になった場合は例外。市民陣営以外の人から投票されると処刑者とともに死亡し、護衛中でも襲撃されれば死亡する。',
+    strategy: '最多票を避けるだけでは危険。票が集まる前に自分の推理を伝え、襲撃の標的にならないよう正体を伏せよう。'
   },
   {
     name: '偽女王', team: 'village', icon: '&#x1F478;', ability: '偽りの女王',
@@ -470,9 +450,9 @@ const V3_ROLES = [
     strategy: '襲撃された翌日に重要な情報を伝えられる。遺言代わりに推理結果を公表し、村に最大限の貢献をしよう。'
   },
   {
-    name: '幸運の梟', team: 'village', icon: '&#x1F989;', ability: '祝福',
-    desc: '夜に一人を選んで祝福を与える。祝福された対象は翌日の投票で二票分の効果を持つ。',
-    strategy: '確定白や信頼できる進行役に祝福を与えて投票力を倍増させる。人狼への祝福を避けるため、見極めが重要。'
+    name: '幸福の梟', team: 'village', icon: '&#x1F989;', ability: '祝福',
+    desc: '夜に一人を祝福し、翌日の投票を二票分にする。疫病神が祝福を受けると三票分になる。',
+    strategy: '屋敷設定で毎晩使えるか、一回のみかを確認しよう。毎晩使える場合も、同じ人に二度は祝福できない。'
   },
   {
     name: '狼憑きの狩人', team: 'village', icon: '&#x1F6E1;', ability: '護衛（黒判定）',
@@ -596,9 +576,9 @@ const V3_ROLES = [
   },
   // ===== 大型アプデ追加・その他陣営 =====
   {
-    name: '囁くゾンビ博士', team: 'other', icon: '&#x1F9DF;', ability: 'ゾンビチャット',
-    desc: 'ゾンビ陣営の上位種。ゾンビ同士で秘密のチャットができる能力を持ち、連携した戦略的プレイが可能。',
-    strategy: 'ゾンビ仲間と情報共有しながら独自の勝利条件を目指す。チャットを活かした連携が強み。'
+    name: '囁くゾンビ博士', team: 'zombie', icon: '&#x1F9DF;', ability: '秘密の会話・身代わり',
+    desc: 'ゾンビの正体を知り、秘密の会話ができる。ゾンビが襲撃されると身代わりになり、ゾンビが死亡すると後を追う。襲撃のゾンビも対象。',
+    strategy: '噛み先を共有して、まだ感染していない人を整理しよう。生きている博士自身も感染させる必要がある。'
   },
   {
     name: 'テレパシスト', team: 'other', icon: '&#x1F52E;', ability: 'テレパシー',
@@ -611,23 +591,33 @@ const V3_ROLES = [
     strategy: '二面性を活かした独特の立ち回りが必要。両方の陣営の動きを理解した上級者向けの役職。'
   },
   {
-    name: 'ねずみ娘', team: 'other', icon: '&#x1F42D;', ability: '感染',
-    desc: '独自の勝利条件を持つ第三陣営。他のプレイヤーに感染させる能力を持ち、感染者を増やすことで勝利に近づく。',
-    strategy: '感染を広げつつ目立たず潜伏する。バレると即排除されるため、怪しまれない立ち回りが重要。'
+    name: 'ねずみ娘', team: 'other', icon: '&#x1F42D;', ability: '正体の把握・追加勝利',
+    desc: '妖狐・恋人・ゾンビ・悪魔陣営の正体を知り、いずれかが勝つと追加で勝利する。対象の陣営がすべて全滅すると自身も死亡する。',
+    strategy: 'どの陣営に勝ち筋が残っているかを見極めよう。ゾンビ陣営を応援する場合は、ゾンビが処刑されないように議論を進める。'
   },
 ];
 
 let activeTeam = 'all';
 
-function renderRoles(team) {
-  const listEl = document.getElementById('rolesList');
-  const teamGroups = {
+const teamGroups = {
     village: { name: '市民陣営', icon: '&#x1F33F;', color: '#7ee787' },
     werewolf: { name: '人狼陣営', icon: '&#x1F43A;', color: '#f85149' },
     fox: { name: '妖狐陣営', icon: '&#x1F98A;', color: '#d29922' },
+    zombie: { name: 'ゾンビ陣営', icon: '&#x1F9DF;', color: '#54dbc5' },
     other: { name: 'その他陣営', icon: '&#x2753;', color: '#8b949e' }
-  };
+};
 
+const totals = [{ name: '掲載役職数', count: V3_ROLES.length, color: 'var(--text-primary)' }];
+for (const [team, info] of Object.entries(teamGroups)) {
+  totals.push({ ...info, count: V3_ROLES.filter(role => role.team === team).length });
+}
+document.getElementById('roleStats').innerHTML = totals.map(info =>
+  `<div class="stat-card"><div class="stat-num" style="color:${info.color}">${info.count}</div><div class="stat-label">${info.name}</div></div>`
+).join('');
+document.querySelector('.filter-btn[data-team="all"]').textContent = `全て (${V3_ROLES.length})`;
+
+function renderRoles(team) {
+  const listEl = document.getElementById('rolesList');
   const filtered = team === 'all' ? V3_ROLES : V3_ROLES.filter(r => r.team === team);
 
   // Group by team
@@ -637,7 +627,7 @@ function renderRoles(team) {
     groups[r.team].push(r);
   });
 
-  const order = ['village', 'werewolf', 'fox', 'other'];
+  const order = Object.keys(teamGroups);
   let html = '';
 
   order.forEach(t => {

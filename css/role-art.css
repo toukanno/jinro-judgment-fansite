@@ -4,6 +4,37 @@
   font-weight: 800;
   font-display: swap;
 }
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  min-height: 44px;
+  padding: 0 .9rem;
+  border-radius: 7px;
+  background: linear-gradient(#ffe8bc, #ebbf82);
+  box-shadow: inset 0 1px 0 #fff4d6;
+  color: #2f1912;
+  font-size: .85rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.portal-link span { font-size: 1.2em; line-height: 1; }
+.portal-link:hover, .portal-link:focus-visible { color: #2f1912; background: #fff0cf; }
+@media (min-width: 1024px) {
+  .portal-link { order: 1; }
+}
+@media (max-width: 1023px) {
+  .portal-link { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .header-inner { gap: .5rem; padding-inline: .75rem; }
+  .portal-link { font-size: .8rem; padding: 0 .55rem; }
+}
+@media (max-width: 389px) {
+  .site-logo { font-size: 1.2rem; }
+  .site-logo span { display: none; }
+}
 .role-catalog {
   --catalog-title: CatalogMincho, "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
@@ -17,6 +48,18 @@
 }
 .catalog-head h1::before { content: '◆'; color: #ea4959; font-size: .56em; margin-right: .55em; vertical-align: middle; }
 #roleSearch { flex: none; width: min(50%, 23rem); min-width: 0; background: var(--bg-secondary); font-size: 1rem; }
+.game-filters { display: flex; gap: clamp(.4rem, 2vw, 1.65rem); margin-bottom: .85rem; border-bottom: 1px solid var(--border-primary); }
+.game-filters button {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-secondary); font: inherit; font-size: clamp(.74rem, 2.5vw, .95rem);
+  padding: .4rem .2rem; min-height: 44px; cursor: pointer;
+}
+.game-filters small { font-variant-numeric: tabular-nums; margin-left: .12em; }
+.game-filters [aria-pressed=true] { color: var(--text-primary); border-color: #ec4858; font-weight: 800; }
+.game-tag { position: absolute; top: .4rem; left: .4rem; background: #101124e8; color: #ffdfa0; padding: .18rem .45rem; border-radius: .35rem; font-size: .72rem; }
+.table-game { display: block; white-space: nowrap; }
+#extraNote, .catalog-links { font-size: .85rem; margin-block: .8rem; color: var(--text-secondary); }
+.catalog-links a { color: inherit; text-decoration: underline; text-underline-offset: .2rem; }
 .role-catalog .search-bar { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: .45rem; margin: 0; }
 .role-catalog [data-team] {
   min-height: 44px;

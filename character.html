@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <title>役職ギャラリー - 人狼ジャッジメント攻略</title>
-  <meta name="description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
+  <meta name="description" content="人狼ジャッジメントの役職を陣営別に紹介。ダンジョン人狼の一部役職も掲載。役職名や別名、能力から検索できます。">
   <meta property="og:title" content="役職ギャラリー - 人狼ジャッジメント攻略">
-  <meta property="og:description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
+  <meta property="og:description" content="人狼ジャッジメントの役職を陣営別に紹介。ダンジョン人狼の一部役職も掲載。役職名や別名、能力から検索できます。">
   <link rel="canonical" href="https://jinro.toukanno.com/character.html">
   <meta property="og:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="役職ギャラリー - 人狼ジャッジメント攻略">
-  <meta name="twitter:description" content="人狼ジャッジメントの全役職キャラクター紹介。市民陣営・人狼陣営・妖狐陣営など各役職の能力・立ち回りを掲載。">
+  <meta name="twitter:description" content="人狼ジャッジメントの役職を陣営別に紹介。ダンジョン人狼の一部役職も掲載。役職名や別名、能力から検索できます。">
   <meta name="twitter:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:url" content="https://jinro.toukanno.com/character.html">
   <meta property="og:type" content="website">
@@ -61,6 +61,7 @@
       margin-bottom: .5rem;
     }
     .gallery-hero p { color: var(--text-secondary); font-size: 1rem; }
+    .gallery-hero p span { display: inline-block; }
 
     .gallery-container {
       max-width: 1200px;
@@ -70,15 +71,29 @@
 
     /* Search & Filter */
     .gallery-controls {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: .5rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-      align-items: center;
     }
+    .gallery-filters {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: .4rem;
+    }
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .25rem 1rem;
+      margin: .8rem 0 1.2rem;
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+    .gallery-meta a, .role-source a { text-decoration: underline; text-underline-offset: .2em; }
+    #galleryCount { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     .gallery-search {
-      flex: 1;
-      min-width: 200px;
+      min-width: 0;
       padding: .65rem 1rem .65rem 2.5rem;
       border: 1px solid var(--border-primary);
       border-radius: 10px;
@@ -88,7 +103,8 @@
     }
     .gallery-search:focus { outline: none; border-color: var(--accent); }
     .team-filter {
-      padding: .55rem 1rem;
+      padding: .55rem .4rem;
+      min-height: 44px;
       border: 1px solid var(--border-primary);
       border-radius: 10px;
       background: transparent;
@@ -106,7 +122,13 @@
     .team-filter[data-team="lovers"].active { background: rgba(219,127,247,.12); }
     .team-filter[data-team="other"].active { background: rgba(139,148,158,.12); }
     .team-filter[data-team="devil"].active { background: rgba(147,51,234,.12); }
-    .team-filter[data-team="chicken"].active { background: rgba(245,158,11,.12); }
+    .team-filter[data-team="zombie"].active { background: rgba(84,219,197,.12); }
+    .team-filter[data-team="dungeon"] {
+      padding-inline: .9rem;
+      border-color: #a48455;
+      color: var(--text-primary);
+    }
+    .team-filter[data-team="dungeon"].active { background: #f2d8a7; color: #261807; }
 
     .team-section-title {
       font-size: 1.4rem;
@@ -153,7 +175,7 @@
     .char-card[data-team="lovers"]:hover { border-color: #db7ff7; box-shadow: 0 8px 30px rgba(219,127,247,.15); }
     .char-card[data-team="other"]:hover { border-color: var(--text-muted); box-shadow: 0 8px 30px rgba(139,148,158,.15); }
     .char-card[data-team="devil"]:hover { border-color: #9333ea; box-shadow: 0 8px 30px rgba(147,51,234,.15); }
-    .char-card[data-team="chicken"]:hover { border-color: #f59e0b; box-shadow: 0 8px 30px rgba(245,158,11,.15); }
+    .char-card[data-team="zombie"]:hover { border-color: #54dbc5; box-shadow: 0 8px 30px rgba(84,219,197,.15); }
 
     .char-card-banner {
       aspect-ratio: 1;
@@ -189,8 +211,8 @@
     .char-card[data-team="devil"] .char-card-banner {
       background: linear-gradient(135deg, #1a0f25 0%, #25153a 50%, #0d1117 100%);
     }
-    .char-card[data-team="chicken"] .char-card-banner {
-      background: linear-gradient(135deg, #1a150a 0%, #2a2010 50%, #0d1117 100%);
+    .char-card[data-team="zombie"] .char-card-banner {
+      background: linear-gradient(135deg, #13232b 0%, #143931 50%, #0d1117 100%);
     }
     .char-card-banner::before {
       content: '';
@@ -216,8 +238,8 @@
     .char-card[data-team="devil"] .char-card-banner::before {
       background: radial-gradient(circle at 50% 120%, #9333ea, transparent 70%);
     }
-    .char-card[data-team="chicken"] .char-card-banner::before {
-      background: radial-gradient(circle at 50% 120%, #f59e0b, transparent 70%);
+    .char-card[data-team="zombie"] .char-card-banner::before {
+      background: radial-gradient(circle at 50% 120%, #54dbc5, transparent 70%);
     }
 
     .char-card-icon {
@@ -259,7 +281,8 @@
     .char-card[data-team="lovers"] .char-card-badge { background: rgba(219,127,247,.15); border: 1px solid rgba(219,127,247,.3); }
     .char-card[data-team="other"] .char-card-badge { background: rgba(139,148,158,.15); border: 1px solid rgba(139,148,158,.3); }
     .char-card[data-team="devil"] .char-card-badge { background: rgba(147,51,234,.15); border: 1px solid rgba(147,51,234,.3); }
-    .char-card[data-team="chicken"] .char-card-badge { background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3); }
+    .char-card[data-team="zombie"] .char-card-badge,
+    .role-badge.zombie { background: rgba(84,219,197,.15); border: 1px solid rgba(84,219,197,.3); }
 
     .char-card-ability {
       font-size: .82rem;
@@ -329,8 +352,18 @@
     .char-hero.other::before { background: radial-gradient(circle at 50% 80%, #8b949e, transparent 70%); }
     .char-hero.devil { background: linear-gradient(135deg, #0d1117 0%, #1a0f25 100%); }
     .char-hero.devil::before { background: radial-gradient(circle at 50% 80%, #9333ea, transparent 70%); }
-    .char-hero.chicken { background: linear-gradient(135deg, #0d1117 0%, #1a150a 100%); }
-    .char-hero.chicken::before { background: radial-gradient(circle at 50% 80%, #f59e0b, transparent 70%); }
+    .char-hero.zombie { background: linear-gradient(135deg, #0d1117 0%, #143931 100%); }
+    .char-hero.zombie::before { background: radial-gradient(circle at 50% 80%, #54dbc5, transparent 70%); }
+    .char-hero.with-portrait .char-icon { width: 100%; max-width: 15rem; justify-self: end; }
+    .char-hero.with-portrait .role-portrait {
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent);
+    }
+    .char-game { display: block; margin: .5rem 0; font-size: .85rem; font-weight: 700; }
+    .role-source { font-size: .86rem; color: var(--text-secondary); margin-top: .65rem; }
+    .archive-note { margin-bottom: 1.2rem; padding: .75rem; border-left: 3px solid #db9e51; background: var(--bg-secondary); }
 
     .char-hero-inner {
       position: relative;
@@ -366,6 +399,7 @@
       gap: 1rem;
       margin-bottom: 2rem;
     }
+    .info-grid.dungeon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .info-card {
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
@@ -505,10 +539,6 @@
       margin-top: .8rem;
     }
 
-    @media (max-width: 980px) {
-      .gallery-search { flex-basis: 100%; }
-      .team-filter { flex: 1; }
-    }
     @media (max-width: 768px) {
       .gallery-hero h1 { font-size: 1.8rem; }
       .gallery-hero { padding: 2.5rem 1.25rem 1.5rem; }
@@ -520,7 +550,8 @@
       .char-content { padding: 1.5rem 1.2rem; }
       .gallery-container { padding: 1.5rem 1.2rem; }
       .gallery-controls { gap: .4rem; }
-      .team-filter { padding: .5rem .8rem; font-size: .8rem; min-height: 44px; }
+      .gallery-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .team-filter { padding: .5rem .2rem; font-size: .8rem; }
       .nav-arrow { min-height: 44px; }
     }
 
@@ -531,7 +562,7 @@
       .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
       .char-card-icon { font-size: 2.4rem; }
       .char-card-body { padding: .65rem; }
-      .char-card-header .char-card-badge { display: none; }
+      .char-card:not([data-game="dungeon"]) .char-card-badge { display: none; }
       .char-card-name { font-size: 1rem; }
       .char-card-desc { -webkit-line-clamp: 2; font-size: .83rem; }
       .char-card-ability { font-size: .8rem; }
@@ -548,8 +579,10 @@
       .char-section p { font-size: .9rem; }
       .char-banner { padding: 1rem; }
       .gallery-container { padding: 1.5rem 1rem; }
-      .gallery-search { min-width: 100%; font-size: 1rem; }
-      .team-filter { flex: 1 1 calc(25% - .4rem); text-align: center; min-height: 44px; font-size: .78rem; padding: .5rem .2rem; }
+      .gallery-search { font-size: 1rem; padding-inline: .6rem; background-image: none; }
+      .gallery-search::placeholder { font-size: .8rem; }
+      .team-filter { font-size: .78rem; }
+      .team-filter[data-team="dungeon"] { padding-inline: .45rem; }
       .team-section-title { font-size: 1.15rem; }
       .nav-arrows { flex-direction: column; gap: .8rem; }
       .nav-arrow.next { text-align: left; margin-left: 0; }
@@ -566,7 +599,8 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a href="index.html" class="site-logo"><img src="/art/wolf-mark.svg" width="30" height="30" alt=""> 人狼J 攻略DB</a>
+    <a href="index.html" class="site-logo" aria-label="人狼J 攻略DB"><img src="/art/wolf-mark.svg" width="30" height="30" alt="">人狼J<span>攻略DB</span></a>
+    <a class="portal-link" href="https://toukanno.com/">とうかんの <span aria-hidden="true">↗</span></a>
     <button class="nav-toggle" aria-label="メニュー">&#9776;</button>
     <nav class="main-nav"><ul>
         <li><a href="index.html">ホーム</a></li>
@@ -575,7 +609,6 @@
         <li><a href="composition.html">編成</a></li>
         <li><a href="index.html#tools">進行ツール</a></li>
         <li><a href="index.html#directory">全コンテンツ</a></li>
-        <li><a href="https://toukanno.com/">とうかんのトップ ↗</a></li>
       </ul></nav>
   </div>
 </header>
@@ -585,19 +618,19 @@
 <div id="galleryView" style="display:none;">
   <div class="gallery-hero">
     <h1>役職ギャラリー</h1>
-    <p>役職ごとの能力と立ち回りを紹介します。<wbr>イラストは非公式の創作です。</p>
+    <p>役職ごとの能力と立ち回りを紹介します。<span>イラストは非公式の創作です。</span></p>
   </div>
   <div class="gallery-container">
     <div class="gallery-controls">
-      <input type="search" class="gallery-search" id="gallerySearch" aria-label="役職名・能力で検索" placeholder="役職名・能力で検索">
-      <button class="team-filter active" data-team="all">全て</button>
-      <button class="team-filter" data-team="village">&#x1F33F; 市民</button>
-      <button class="team-filter" data-team="werewolf">&#x1F43A; 人狼</button>
-      <button class="team-filter" data-team="fox">&#x1F98A; 妖狐</button>
-      <button class="team-filter" data-team="lovers">&#x1F495; 恋人</button>
-      <button class="team-filter" data-team="other">&#x2753; その他</button>
-      <button class="team-filter" data-team="devil">&#x1F608; 悪魔</button>
-      <button class="team-filter" data-team="chicken">&#x1F414; チキン</button>
+      <input type="search" class="gallery-search" id="gallerySearch" aria-label="役職名・別名・能力で検索" placeholder="役職名・別名・能力">
+      <button class="team-filter" data-team="dungeon">ダンジョン人狼</button>
+      <div class="gallery-filters" role="group" aria-label="陣営で絞り込む">
+        <button class="team-filter active" data-team="all">すべて</button>
+      </div>
+    </div>
+    <div class="gallery-meta">
+      <span id="galleryCount" role="status" aria-atomic="true"></span>
+      <span><a href="https://help.sorairo.jp/werewolf-judgment/01.html">公式役職一覧 ↗</a> · <a href="https://help.sorairo.jp/dungeon-werewolf/index.html">ダンジョン人狼ヘルプ ↗</a></span>
     </div>
     <div id="galleryContent"></div>
   </div>
@@ -676,7 +709,7 @@
 <script src="js/common.js"></script>
 <script>
 (function() {
-  if (typeof ROLES_DATA === 'undefined' || typeof TEAM_INFO === 'undefined') {
+  if (typeof CATALOG_ROLES === 'undefined' || typeof TEAM_INFO === 'undefined' || typeof findCatalogRole !== 'function') {
     document.getElementById('detailView').style.display = 'block';
     document.getElementById('charHero').style.display = 'none';
     var content = document.getElementById('charContent');
@@ -695,13 +728,7 @@
   var roleName = params.get('role');
 
   if (roleName) {
-    // Sanitize: only allow role names that exist in ROLES_DATA
-    var validRole = ROLES_DATA.find(function(r) { return r.name === roleName; });
-    if (validRole) {
-      showDetail(validRole.name);
-    } else {
-      showDetail(roleName); // Will show "not found" message safely
-    }
+    showDetail(findCatalogRole(roleName));
   } else {
     showGallery();
   }
@@ -711,29 +738,36 @@
     var banner = document.querySelector('.char-banner');
     banner.querySelector('img').addEventListener('error', function() { banner.hidden = true; });
     document.getElementById('galleryView').style.display = '';
-    var currentTeam = 'all';
+    var currentTeam = params.get('game') === 'dungeon' ? 'dungeon' : 'all';
     var currentSearch = '';
 
-    var teamOrder = ['village', 'werewolf', 'fox', 'lovers', 'other', 'devil', 'chicken'];
-    var teamNames = {
-      village: '&#x1F33F; 市民陣営',
-      werewolf: '&#x1F43A; 人狼陣営',
-      fox: '&#x1F98A; 妖狐陣営',
-      lovers: '&#x1F495; 恋人陣営',
-      other: '&#x2753; その他陣営',
-      devil: '&#x1F608; 悪魔陣営',
-      chicken: '&#x1F414; チキン陣営'
-    };
+    var teams = Object.keys(TEAM_INFO);
+    var filters = document.querySelector('.gallery-filters');
+    teams.forEach(function(team) {
+      var info = TEAM_INFO[team];
+      var button = document.createElement('button');
+      button.className = 'team-filter';
+      button.dataset.team = team;
+      button.innerHTML = info.icon + ' ' + info.name.replace(/陣営$/, '');
+      filters.appendChild(button);
+    });
+
+    function groupKey(role) {
+      return role.game === 'dungeon' ? 'dungeon' : role.team;
+    }
 
     function renderGallery() {
-      var filtered = ROLES_DATA.filter(function(r) {
-        var matchTeam = currentTeam === 'all' || r.team === currentTeam;
-        var matchSearch = !currentSearch ||
-          r.name.indexOf(currentSearch) !== -1 ||
-          r.ability.indexOf(currentSearch) !== -1 ||
-          r.description.indexOf(currentSearch) !== -1;
-        return matchTeam && matchSearch;
+      var filtered = CATALOG_ROLES.filter(function(r) {
+        if (currentTeam !== 'all' && groupKey(r) !== currentTeam) return false;
+        return !currentSearch || roleSearchText(r).includes(currentSearch) ||
+          normalizeRoleText(r.description).includes(currentSearch);
       });
+      var dungeonCount = filtered.filter(function(r) { return r.game === 'dungeon'; }).length;
+      var judgmentCount = filtered.length - dungeonCount;
+      var counts = [];
+      if (judgmentCount) counts.push('人狼ジャッジメント ' + judgmentCount + '役職');
+      if (dungeonCount) counts.push('ダンジョン人狼 ' + dungeonCount + '役職');
+      document.getElementById('galleryCount').innerHTML = '<span>' + (counts.join('</span> <span>') || '0役職') + '</span>';
 
       if (filtered.length === 0) {
         document.getElementById('galleryContent').innerHTML =
@@ -742,17 +776,19 @@
       }
 
       var html = '';
-      teamOrder.forEach(function(team) {
-        var teamRoles = filtered.filter(function(r) { return r.team === team; });
+      teams.concat('dungeon').forEach(function(team) {
+        var teamRoles = filtered.filter(function(r) { return groupKey(r) === team; });
         if (teamRoles.length === 0) return;
-
-        html += '<h2 class="team-section-title">' + teamNames[team] +
+        var isDungeon = team === 'dungeon';
+        var title = isDungeon ? 'ダンジョン人狼' : TEAM_INFO[team].icon + ' ' + TEAM_INFO[team].name;
+        html += '<h2 class="team-section-title">' + title +
           '<span class="count">' + teamRoles.length + '役職</span></h2>';
         html += '<div class="char-grid">';
         teamRoles.forEach(function(r) {
           var portrait = typeof rolePortrait === 'function' ? rolePortrait(r.name) : '';
-          html += '<a href="character.html?role=' + encodeURIComponent(r.name) + '" class="char-card" data-team="' + r.team + '">';
-          html += '<div class="char-card-rarity">' + r.rarity + '</div>';
+          html += '<a href="character.html?role=' + encodeURIComponent(r.name) + '" class="char-card" data-game="' +
+            (isDungeon ? 'dungeon' : 'judgment') + '" data-team="' + r.team + '">';
+          html += '<div class="char-card-rarity">' + (isDungeon ? 'ダンジョン人狼' : r.rarity) + '</div>';
           html += '<div class="char-card-banner">';
           html += portrait + '<span class="char-card-icon" aria-hidden="true">' + (r.icon || '') + '</span>';
           html += '</div>';
@@ -774,33 +810,37 @@
     }
 
     // Filter buttons
-    document.querySelectorAll('.team-filter').forEach(function(btn) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.team === currentTeam));
+    var buttons = document.querySelectorAll('.team-filter');
+    function updateButtons() {
+      buttons.forEach(function(btn) {
+        var active = btn.dataset.team === currentTeam;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+    buttons.forEach(function(btn) {
       btn.addEventListener('click', function() {
         currentTeam = btn.dataset.team;
-        document.querySelectorAll('.team-filter').forEach(function(b) {
-          b.classList.toggle('active', b === btn);
-          b.setAttribute('aria-pressed', String(b === btn));
-        });
+        updateButtons();
         renderGallery();
       });
     });
 
     // Search
     document.getElementById('gallerySearch').addEventListener('input', function() {
-      currentSearch = this.value.trim();
+      currentSearch = normalizeRoleText(this.value.trim());
       renderGallery();
     });
 
+    updateButtons();
     renderGallery();
   }
 
   // ===== DETAIL =====
-  function showDetail(name) {
+  function showDetail(role) {
     document.getElementById('detailView').style.display = '';
 
-    var idx = ROLES_DATA.findIndex(function(r) { return r.name === name; });
-    if (idx === -1) {
+    if (!role) {
       document.getElementById('charHero').style.display = 'none';
       document.getElementById('charContent').innerHTML =
         '<div class="not-found">' +
@@ -811,10 +851,15 @@
       return;
     }
 
-    var role = ROLES_DATA[idx];
-    var info = TEAM_INFO[role.team];
+    var isDungeon = role.game === 'dungeon';
+    var isExtra = role.game === 'extra';
+    var roles = isDungeon ? DUNGEON_ROLES : isExtra ? EXTRA_ROLES : ROLES_DATA;
+    var idx = roles.findIndex(function(r) { return r.name === role.name; });
+    var info = TEAM_INFO[role.team] || TEAM_INFO.other;
+    var gameTitle = isDungeon ? 'ダンジョン人狼' : isExtra ? '公式一覧外・非公式資料' : '人狼ジャッジメント';
+    var galleryUrl = isDungeon ? 'character.html?game=dungeon' : 'character.html';
 
-    document.title = role.name + ' - 人狼ジャッジメント攻略';
+    document.title = role.name + ' - ' + gameTitle;
     document.querySelector('meta[name="description"]').content =
       role.name + 'の能力・立ち回り詳細。' + role.description;
 
@@ -823,36 +868,57 @@
     var portrait = typeof rolePortrait === 'function' ? rolePortrait(role.name, 'eager') : '';
     if (portrait) {
       document.getElementById('charHero').classList.add('with-portrait');
-      document.getElementById('charIcon').innerHTML = portrait;
+      var icon = document.getElementById('charIcon');
+      icon.addEventListener('error', function() {
+        document.getElementById('charHero').classList.remove('with-portrait');
+        icon.textContent = role.icon || '';
+      }, true);
+      icon.innerHTML = portrait;
     } else {
       document.getElementById('charIcon').textContent = role.icon || '';
     }
     document.getElementById('charName').textContent = role.name;
     document.getElementById('charBadge').innerHTML =
+      '<span class="char-game">' + gameTitle + '</span>' +
       '<span class="role-badge ' + role.team + '">' + info.icon + ' ' + info.name + '</span>';
-    document.getElementById('charAbilityLabel').textContent = '能力: ' + role.ability;
+    document.getElementById('charAbilityLabel').textContent = (isDungeon ? '探索スキル　' : '能力　') + role.ability;
 
     // Content
-    var sameTeam = ROLES_DATA.filter(function(r) { return r.team === role.team && r.name !== role.name; });
-    var prevRole = idx > 0 ? ROLES_DATA[idx - 1] : null;
-    var nextRole = idx < ROLES_DATA.length - 1 ? ROLES_DATA[idx + 1] : null;
+    var sameTeam = roles.filter(function(r) { return r.team === role.team && r.name !== role.name; });
+    var prevRole = roles[idx - 1];
+    var nextRole = roles[idx + 1];
 
     var html = '';
-    html += '<a href="character.html" class="back-link">&#x2190; 役職ギャラリーに戻る</a>';
-    html += '<div class="breadcrumb"><a href="index.html">ホーム</a> <span>&gt;</span> <a href="character.html">役職ギャラリー</a> <span>&gt;</span> ' + role.name + '</div>';
+    html += '<a href="' + galleryUrl + '" class="back-link">&#x2190; 役職ギャラリーに戻る</a>';
+    html += '<div class="breadcrumb"><a href="index.html">ホーム</a> <span>&gt;</span> <a href="' + galleryUrl + '">役職ギャラリー</a> <span>&gt;</span> ' + role.name + '</div>';
+    if (isExtra) {
+      html += '<p class="archive-note">この役職は人狼ジャッジメントの公式役職一覧に掲載されていません。以前のリンクから参照できるよう、非公式の資料として残しています。</p>';
+    }
 
     // Info cards
-    html += '<div class="info-grid">';
+    html += '<div class="info-grid' + (isDungeon ? ' dungeon' : '') + '">';
     html += '<div class="info-card"><span class="label">陣営</span><span class="value" style="color:' + info.color + '">' + info.name + '</span></div>';
-    html += '<div class="info-card"><span class="label">能力</span><span class="value">' + role.ability + '</span></div>';
-    html += '<div class="info-card"><span class="label">レアリティ</span><span class="value">' + role.rarity + '</span></div>';
-    html += '<div class="info-card"><span class="label">夜アクション</span><span class="value">' + (role.nightAction ? '&#x2705; あり' : '&#x274C; なし') + '</span></div>';
+    if (isDungeon) {
+      html += '<div class="info-card"><span class="label">探索スキル</span><span class="value">' + role.ability + '</span></div>';
+    } else {
+      html += '<div class="info-card"><span class="label">能力</span><span class="value">' + role.ability + '</span></div>';
+      html += '<div class="info-card"><span class="label">レアリティ</span><span class="value">' + role.rarity + '</span></div>';
+      html += '<div class="info-card"><span class="label">夜アクション</span><span class="value">' + (role.nightAction ? '&#x2705; あり' : '&#x274C; なし') + '</span></div>';
+    }
     html += '</div>';
 
     // Description
     html += '<div class="char-section">';
     html += '<h2>&#x1F4DD; 役職説明</h2>';
     html += '<p>' + role.description + '</p>';
+    if (!isDungeon) {
+      html += '<div class="role-source"><a href="https://help.sorairo.jp/werewolf-judgment/01.html">人狼ジャッジメント公式役職一覧 ↗</a></div>';
+    } else if (role.name === '道具屋') {
+      html += '<div class="role-source">役職の掲載は<a href="https://apps.apple.com/jp/app/id6443576983">App Store ↗</a>、能力は<a href="https://wikiwiki.jp/zinroudwiki/役職（市民陣営）">ダンジョン人狼 Wiki（非公式）↗</a>を参照。</div>';
+    } else {
+      var helpPage = role.team === 'werewolf' ? 'werewolf_group.html' : 'citizen_group.html';
+      html += '<div class="role-source"><a href="https://help.sorairo.jp/dungeon-werewolf/' + helpPage + '">ダンジョン人狼公式ヘルプ（' + info.name + '）↗</a></div>';
+    }
     html += '</div>';
 
     // Strategy
@@ -869,7 +935,7 @@
         html += '<div style="margin-bottom:.8rem;"><strong style="color:var(--color-green, #7ee787);">&#x2705; 相性が良い役職：</strong><br>';
         html += '<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;">';
         role.compatibility.good.forEach(function(name) {
-          var r = ROLES_DATA.find(function(x) { return x.name === name; });
+          var r = roles.find(function(x) { return x.name === name; });
           if (r) {
             html += '<a href="character.html?role=' + encodeURIComponent(name) + '" class="role-badge ' + r.team + '">' + (r.icon || '') + ' ' + name + '</a>';
           } else {
@@ -882,7 +948,7 @@
         html += '<div style="margin-bottom:.8rem;"><strong style="color:var(--color-red, #f85149);">&#x274C; 相性が悪い（天敵）：</strong><br>';
         html += '<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;">';
         role.compatibility.bad.forEach(function(name) {
-          var r = ROLES_DATA.find(function(x) { return x.name === name; });
+          var r = roles.find(function(x) { return x.name === name; });
           if (r) {
             html += '<a href="character.html?role=' + encodeURIComponent(name) + '" class="role-badge ' + r.team + '">' + (r.icon || '') + ' ' + name + '</a>';
           } else {
