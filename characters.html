@@ -205,11 +205,10 @@
       max-width: none;
       width: 360%;
       height: 356%;
-      left: -10%;
+      /* Show the IF version: the top-right cell of the 3x3 sheet. */
+      left: -250%;
       top: -9%;
     }
-    /* The IF version is the top-right cell of the 3x3 sheet. */
-    .if-portrait .char-card-avatar img, .if-portrait .char-detail-avatar img { left: -250%; }
     .single-portrait .char-card-avatar img, .single-portrait .char-detail-avatar img {
       width: 139%;
       height: 159%;
@@ -583,7 +582,7 @@
   var CHARACTERS = [
     // ===== 初期キャラクター (23) =====
     { name: 'アンナ', ruby: 'Anna', gender: 'female', category: 'cat1', color: '#f9a8d4',
-      icon: '\u{1F338}', img: 'images/アンナ1-9.png', ifIcon: true,
+      icon: '\u{1F338}', img: 'images/アンナ1-9.png',
       summary: '幼い顔立ちとみつあみが特徴の少女',
       appearance: ['みつあみの髪型', '幼い顔立ち', '小柄な体格', '純朴な雰囲気'],
       desc: '幼い顔立ちとみつあみが特徴の少女。純粋で大人しそうな見た目のため、初心者プレイヤーにも人気が高い。控えめながらも芯の強さを感じさせる瞳が印象的。' },
@@ -812,7 +811,7 @@
       const style = '--tint:' + c.color + ';--scene:url(' + art + ');--x:' + positions[cell % 3] + ';--y:' + positions[Math.floor(cell / 3)];
       const genderTag = c.gender === 'male' ? '♂ 男性' : '♀ 女性';
       const genderClass = c.gender === 'male' ? 't-male' : 't-female';
-      return '<button type="button" class="char-card' + (c.category === 'cat3' ? ' single-portrait' : '') + (c.ifIcon ? ' if-portrait' : '') + '" data-idx="' + CHARACTERS.indexOf(c) + '" style="' + style + '" aria-haspopup="dialog">' +
+      return '<button type="button" class="char-card' + (c.category === 'cat3' ? ' single-portrait' : '') + '" data-idx="' + CHARACTERS.indexOf(c) + '" style="' + style + '" aria-haspopup="dialog">' +
         '<span class="char-cover" aria-hidden="true"></span>' +
         '<span class="char-identity">' +
           '<span class="char-card-avatar"><img src="' + art + '" alt="" loading="lazy" decoding="async"></span>' +
@@ -839,7 +838,6 @@
     var genderClass = c.gender === 'male' ? 't-male' : 't-female';
     var motifHtml = c.motif ? '<div class="char-detail-section"><h3>\u{1F3AD} モチーフ役職</h3><p>' + c.motif + '</p></div>' : '';
     detailEl.classList.toggle('single-portrait', c.category === 'cat3');
-    detailEl.classList.toggle('if-portrait', Boolean(c.ifIcon));
     detailEl.innerHTML =
       '<button class="char-detail-close" aria-label="閉じる">\u2715</button>' +
       '<button type="button" class="char-detail-avatar" aria-label="画像を拡大" style="background:linear-gradient(135deg,' + c.color + '33,' + c.color + '11);border-color:' + c.color + '66;">' +
