@@ -353,10 +353,13 @@ function openX() {
 }
 
 function postOnX() {
-  // Drawing takes longest the first time. Asking for the picture now has it ready when X comes for it.
-  fetch(cardUrl() + '.jpg', { mode: 'no-cors', keepalive: true }).catch(() => { /* X asks for it again. */ })
+  // The page and the picture take longest the first time. Asking for both now has them ready when X comes.
+  for (const url of [cardUrl(), cardUrl() + '.jpg']) {
+    fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => { /* X asks for it again. */ })
+  }
   const opened = openX()
-  say('Xの投稿画面を開きました。カードの絵が出るまで、少しかかることがあります。', true)
+  // X looks at a link it has never seen in its own time, and its form does not always show the result by itself.
+  say('Xの投稿画面を開きました。カードの絵が出ないときは、Xの画面を読み込み直すか、もう一度「Xでつぶやく」を押してください。', true)
   if (opened) return
   const retry = document.createElement('button')
   retry.type = 'button'
