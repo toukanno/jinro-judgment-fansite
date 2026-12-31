@@ -9,6 +9,7 @@
       vars: {}  // default :root
     },
     'light': {
+      light: true,
       label: 'ライト', icon: '\u{2600}',
       preview: ['#ffffff', '#f6f8fa', '#0969da'],
       vars: {
@@ -34,6 +35,7 @@
       }
     },
     'daytime': {
+      light: true,
       label: '昼', icon: '\u{1F324}',
       preview: ['#f0f5ff', '#e8effc', '#2563eb'],
       vars: {
@@ -109,6 +111,7 @@
       }
     },
     'skyblue': {
+      light: true,
       label: 'スカイブルー', icon: '\u{1F4A7}',
       preview: ['#f0f9ff', '#e0f2fe', '#0ea5e9'],
       vars: {
@@ -159,6 +162,7 @@
       }
     },
     'sakura': {
+      light: true,
       label: 'サクラ', icon: '\u{1F338}',
       preview: ['#fdf2f8', '#fce7f3', '#ec4899'],
       vars: {
@@ -241,6 +245,9 @@
     var root = document.documentElement;
     // Reset to default first
     root.removeAttribute('data-theme');
+    // Lets a page restyle fixed dark-theme colors on every light theme.
+    if (theme.light) root.setAttribute('data-tone', 'light');
+    else root.removeAttribute('data-tone');
     var vars = theme.vars;
     if (Object.keys(vars).length === 0) {
       // Default dark: clear all inline styles
