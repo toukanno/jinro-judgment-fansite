@@ -374,22 +374,36 @@ async function copyImage() {
   }
 }
 
-async function copyAndOpenX() {
-  // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
-  const copied = await copyImage()
-  const message = copied
-    ? '画像をコピーしました。Xの' + PASTE
-    : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。'
-  const opened = window.open(POST_URL, '_blank')
-  if (opened) opened.opener = null
-  say(message, true)
-  if (opened) return
+// Returns true only when the new tab is known to be open. Some extensions that stop pop-ups remove window.open.
+function openX() {
+  if (typeof window.open === 'function') {
+    const opened = window.open(POST_URL, '_blank')
+    if (opened) opened.opener = null
+    return Boolean(opened)
+  }
   const link = document.createElement('a')
   link.href = POST_URL
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
-  link.textContent = 'Xの投稿画面を開く ↗'
-  status.append(' ', link)
+  document.body.append(link)
+  link.click()
+  link.remove()
+  return false
+}
+
+async function copyAndOpenX() {
+  // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
+  const copied = await copyImage()
+  const opened = openX()
+  say(copied
+    ? '画像をコピーしました。Xの' + PASTE
+    : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。', true)
+  if (opened) return
+  const retry = document.createElement('button')
+  retry.type = 'button'
+  retry.textContent = 'Xが開かないときはここを押す'
+  retry.addEventListener('click', openX)
+  status.append(' ', retry)
 }
 
 for (const button of document.querySelectorAll('.pc-go')) button.addEventListener('click', copyAndOpenX)
