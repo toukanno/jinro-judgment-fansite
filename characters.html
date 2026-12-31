@@ -929,9 +929,9 @@
         '<span class="char-tag ' + CATEGORY_TAG[c.category] + '">' + CATEGORY_LABELS[c.category] + 'キャラ</span>' +
       '</div>' +
       // The icon above shows the IF version, so describe that one first.
-      (c.ifAppearance ? appearanceSection('IFの姿（上のアイコン）', c.ifAppearance) : '') +
+      (c.ifAppearance ? appearanceSection('IFの姿（上のアイコン）', c.ifAppearance) + appearanceSection('通常の姿', c.appearance) : '') +
       '<div class="char-detail-section"><h3>\u{1F4DD} キャラクター紹介</h3><p>' + c.desc + '</p></div>' +
-      appearanceSection(c.ifAppearance ? '通常の姿' : '外見の特徴', c.appearance) +
+      (c.ifAppearance ? '' : appearanceSection('外見の特徴', c.appearance)) +
       motifHtml +
       '<button class="char-detail-back">\u2190 一覧に戻る</button>';
 
