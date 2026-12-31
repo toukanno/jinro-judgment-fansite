@@ -193,7 +193,7 @@ function toggleFavorite(name) {
 
 const picked = $('#pc-picked')
 const pickedNote = document.createElement('p')
-pickedNote.className = 'pc-note'
+pickedNote.className = 'pc-note pc-picked-note'
 pickedNote.setAttribute('role', 'status')
 picked.after(pickedNote)
 function syncFavorites() {

@@ -32,8 +32,10 @@
 .pc-form option { background: var(--bg-secondary); color: var(--text-primary); }
 
 .pc-filter { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .5rem; margin-bottom: .6rem; }
-.pc-picked { display: flex; flex-wrap: wrap; gap: .5rem; }
-.pc-picked:not(:empty) { margin-bottom: .6rem; }
+/* Room is kept while empty, so the portraits do not move under the finger after the first pick. */
+.pc-picked { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 44px; }
+.pc-picked:empty::before { content: "下の絵から選んでください"; color: var(--text-secondary); font-size: .88rem; }
+.pc-picked-note { min-height: 1.7em; }
 .pc-picked button {
   min-height: 44px;
   padding: .3rem .9rem;
