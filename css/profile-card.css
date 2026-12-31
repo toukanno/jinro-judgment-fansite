@@ -129,7 +129,8 @@
 }
 .pc-main:hover { background: #cb2b3b; }
 .pc-preview .pc-main { margin-top: .6rem; }
-.pc-tweet-end { display: none; margin-bottom: .6rem; }
+.pc-go-end { display: none; margin-bottom: .6rem; }
+.pc-buttons + .pc-note { margin-top: .6rem; }
 .pc-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .pc-buttons button {
   display: flex;
@@ -150,6 +151,7 @@
 .pc-buttons button:hover { border-color: var(--accent); }
 .pc-buttons [hidden] { display: none; }
 #pc-status { color: var(--text-primary); font-weight: 700; font-size: .9rem; }
+#pc-post-help { margin-bottom: .8rem; }
 #pc-status:not(:empty) { padding-top: .4rem; }
 #pc-status a { text-decoration: underline; text-underline-offset: 3px; }
 .pc-reset { min-height: 44px; margin-top: .4rem; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
@@ -162,7 +164,7 @@
 }
 /* Where the card scrolls away, the button is needed again after the form. */
 @media (max-width: 1023px) and (max-height: 639px) {
-  .pc-tweet-end { display: block; }
+  .pc-go-end { display: block; }
 }
 @media (min-width: 600px) and (max-width: 1023px) {
   .pc-preview { width: min(100%, 520px); justify-self: center; }

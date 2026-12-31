@@ -356,11 +356,11 @@ copyButton.addEventListener('click', async () => {
 const POST_TEXT = '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント'
 const PAGE_URL = 'https://jinro.toukanno.com/profile-card.html'
 const POST_URL = 'https://x.com/intent/post?' + new URLSearchParams({ text: POST_TEXT, url: PAGE_URL })
-// Phones hand the image straight to the X app. X's web form takes no image, so elsewhere it has to be pasted.
-const useShareSheet = !shareButton.hidden && matchMedia('(pointer: coarse)').matches
-if (useShareSheet) {
-  $('#pc-tweet-help').textContent = '「Xでつぶやく」を押すと共有画面が開きます。Xを選ぶと、カードの画像を付けて投稿できます。'
-}
+// X's web form takes no image, so it is copied for pasting. Sharing the file itself stays a separate button:
+// desktop browsers offer it too, and their share sheet often has no X in it.
+const touch = matchMedia('(pointer: coarse)').matches
+const PASTE = touch ? '投稿の欄を長押しして貼り付けてください。' : '投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。'
+$('#pc-post-help').textContent = '「Xでつぶやく」を押すと、カードの画像をコピーしてXの投稿画面を開きます。画像は自動では付かないので、' + PASTE
 
 async function copyImage() {
   if (copyButton.hidden) return false
@@ -374,19 +374,11 @@ async function copyImage() {
   }
 }
 
-async function shareToX() {
-  try {
-    await navigator.share({ files: [toFile(await currentImage())], text: POST_TEXT + '\n' + PAGE_URL })
-  } catch (error) {
-    if (error.name !== 'AbortError') say('共有画面を開けませんでした。「画像を保存」をしてから、Xの投稿に付けてください。', true)
-  }
-}
-
 async function copyAndOpenX() {
   // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
   const copied = await copyImage()
   const message = copied
-    ? '画像をコピーしました。Xの投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。'
+    ? '画像をコピーしました。Xの' + PASTE
     : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。'
   const opened = window.open(POST_URL, '_blank')
   if (opened) opened.opener = null
@@ -400,9 +392,7 @@ async function copyAndOpenX() {
   status.append(' ', link)
 }
 
-for (const button of document.querySelectorAll('.pc-tweet')) {
-  button.addEventListener('click', useShareSheet ? shareToX : copyAndOpenX)
-}
+for (const button of document.querySelectorAll('.pc-go')) button.addEventListener('click', copyAndOpenX)
 
 $('#pc-reset').addEventListener('click', () => {
   if (!confirm('入力した内容を全部消しますか？')) return
