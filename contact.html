@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="人狼JGDB">
   <title>お問い合わせ - 人狼ジャッジメント攻略データベース</title>
-  <meta name="description" content="人狼ジャッジメント攻略データベースへのお問い合わせフォーム。ご質問・ご意見・修正依頼等はこちらから。">
+  <meta name="description" content="人狼ジャッジメント攻略データベースのお問い合わせについて。フォームは準備中です。">
   <meta property="og:title" content="お問い合わせ - 人狼ジャッジメント攻略データベース">
-  <meta property="og:description" content="当サイトへのお問い合わせはこちらから。">
+  <meta property="og:description" content="お問い合わせフォームは準備中です。">
   <link rel="canonical" href="https://jinro.toukanno.com/contact.html">
   <meta property="og:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="お問い合わせ - 人狼ジャッジメント攻略データベース">
-  <meta name="twitter:description" content="当サイトへのお問い合わせはこちらから。">
+  <meta name="twitter:description" content="お問い合わせフォームは準備中です。">
   <meta name="twitter:image" content="https://jinro.toukanno.com/share/roles.jpg">
   <meta property="og:url" content="https://jinro.toukanno.com/contact.html">
   <meta property="og:type" content="website">
@@ -46,97 +46,6 @@
   <script src="js/theme.js"></script>
   <link rel="manifest" href="/manifest.json">
   <style>
-    .contact-form {
-      background: var(--bg-secondary, rgba(22,27,34,.7));
-      border: 1px solid var(--border-color, rgba(48,54,61,.6));
-      border-radius: 14px;
-      padding: 2rem;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: .88rem;
-      font-weight: 600;
-      color: var(--text-secondary, #c9d1d9);
-      margin-bottom: .4rem;
-    }
-    .form-group label .required {
-      color: var(--color-red, #f85149);
-      font-size: .78rem;
-      margin-left: .3rem;
-    }
-    .form-input,
-    .form-textarea,
-    .form-select {
-      width: 100%;
-      padding: .7rem 1rem;
-      border: 1px solid var(--border-color, rgba(48,54,61,.6));
-      border-radius: 10px;
-      background: var(--bg-primary, rgba(10,14,23,.6));
-      color: var(--text-primary, #e6edf3);
-      font-size: .95rem;
-      font-family: inherit;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .form-input:focus,
-    .form-textarea:focus,
-    .form-select:focus {
-      outline: none;
-      border-color: var(--accent, #58a6ff);
-      box-shadow: 0 0 0 3px rgba(88,166,255,.12);
-    }
-    .form-textarea {
-      min-height: 180px;
-      resize: vertical;
-    }
-    .form-submit {
-      display: block;
-      width: 100%;
-      padding: .8rem;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #238636, #2ea043);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all .2s;
-      font-family: inherit;
-      min-height: 48px;
-    }
-    .form-submit:hover {
-      background: linear-gradient(135deg, #2ea043, #3fb950);
-      box-shadow: 0 4px 20px rgba(35,134,54,.3);
-      transform: translateY(-1px);
-    }
-    .form-submit:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .form-note {
-      font-size: .82rem;
-      color: var(--text-muted, #8b949e);
-      margin-top: .3rem;
-    }
-    .success-msg {
-      display: none;
-      text-align: center;
-      padding: 2rem;
-    }
-    .success-msg h2 {
-      font-size: 1.3rem;
-      color: var(--color-green, #7ee787);
-      margin-bottom: .8rem;
-    }
-    .success-msg p {
-      color: var(--text-muted, #8b949e);
-      font-size: .95rem;
-    }
     .contact-info {
       max-width: 640px;
       margin: 1.5rem auto 0;
@@ -161,13 +70,6 @@
       font-size: .88rem;
       color: var(--text-muted, #8b949e);
       line-height: 1.7;
-    }
-
-    @media (max-width: 600px) {
-      .contact-form { padding: 1.2rem; }
-      .form-input, .form-textarea, .form-select { font-size: 16px; padding: .65rem .8rem; }
-      .form-textarea { min-height: 150px; }
-      .form-submit { font-size: .95rem; }
     }
   </style>
   <link rel="stylesheet" href="css/responsive.css">
@@ -198,55 +100,10 @@
   <h1 class="section-title">&#x1F4E9; お問い合わせ</h1>
 
   <div class="tip-box">
-    当サイトに関するご質問・ご意見・誤情報の報告・修正依頼などがございましたら、以下のフォームよりお気軽にお問い合わせください。
-  </div>
-
-  <div class="contact-form" id="contactForm">
-    <form id="form" action="https://formspree.io/f/placeholder" method="POST">
-      <div class="form-group">
-        <label for="name">お名前<span class="required">*必須</span></label>
-        <input type="text" class="form-input" id="name" name="name" required placeholder="お名前またはハンドルネーム">
-      </div>
-
-      <div class="form-group">
-        <label for="email">メールアドレス<span class="required">*必須</span></label>
-        <input type="email" class="form-input" id="email" name="email" required placeholder="返信用メールアドレス">
-        <p class="form-note">返信が必要な場合に使用します。</p>
-      </div>
-
-      <div class="form-group">
-        <label for="category">カテゴリ</label>
-        <select class="form-select" id="category" name="category">
-          <option value="question">ご質問</option>
-          <option value="feedback">ご意見・ご感想</option>
-          <option value="correction">誤情報の報告・修正依頼</option>
-          <option value="request">機能リクエスト</option>
-          <option value="copyright">著作権に関するお問い合わせ</option>
-          <option value="other">その他</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">お問い合わせ内容<span class="required">*必須</span></label>
-        <textarea class="form-textarea" id="message" name="message" required placeholder="お問い合わせ内容を入力してください"></textarea>
-      </div>
-
-      <button type="submit" class="form-submit" id="submitBtn">送信する</button>
-    </form>
-  </div>
-
-  <div class="success-msg" id="successMsg">
-    <h2>&#x2705; 送信完了</h2>
-    <p>お問い合わせありがとうございます。<br>内容を確認の上、必要に応じてご返信いたします。</p>
-    <br>
-    <a href="index.html" class="btn btn-primary">ホームに戻る</a>
+    お問い合わせフォームは準備中です。いまはこのサイトから連絡を受け付けていません。受け付けを始めたら、このページでお知らせします。
   </div>
 
   <div class="contact-info">
-    <div class="contact-info-card">
-      <h3>&#x23F0; 返信について</h3>
-      <p>お問い合わせへの返信には数日お時間をいただく場合がございます。全てのお問い合わせに返信できるとは限りませんが、頂いたご意見は今後のサイト運営の参考にさせていただきます。</p>
-    </div>
     <div class="contact-info-card">
       <h3>&#x26A0; ご注意</h3>
       <p>当サイトは「人狼ジャッジメント」の非公式ファンサイトです。ゲーム本体に関するお問い合わせ（アカウント問題・バグ報告・課金問題等）は、開発元のそらいろ株式会社へ直接お問い合わせください。</p>
@@ -306,38 +163,5 @@
 </footer>
 
 <script src="js/common.js"></script>
-<script>
-(function() {
-  var form = document.getElementById('form');
-  var submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = '送信中...';
-
-    var formData = new FormData(form);
-
-    fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response) {
-      if (response.ok) {
-        document.getElementById('contactForm').style.display = 'none';
-        document.getElementById('successMsg').style.display = 'block';
-      } else {
-        showToast('送信に失敗しました。時間をおいて再度お試しください。', 'error');
-        submitBtn.disabled = false;
-        submitBtn.textContent = '送信する';
-      }
-    }).catch(function() {
-      showToast('送信に失敗しました。ネットワーク接続をご確認ください。', 'error');
-      submitBtn.disabled = false;
-      submitBtn.textContent = '送信する';
-    });
-  });
-})();
-</script>
 </body>
 </html>
