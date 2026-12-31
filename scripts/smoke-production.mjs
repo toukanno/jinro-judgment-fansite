@@ -5,7 +5,8 @@ const expected = {
   'index.html': ['注目の役職', 'id="role-search"', 'id="directory"'],
   'characters.html': ['id="charSearch"', 'id="charCards"', 'char-cover', 'char-card-avatar'],
   'character.html': ['id="charName"'],
-  'guide.html': ['id="phone-stand-pr"', 'PR｜卓上スマホスタンド', 'https://a.r10.to/hPORc4'],
+  'guide.html': ['data-shop-ad="guide"'],
+  'js/common.js': ["host: 'jinro.toukanno.com'", 'href="https://hb.afl.rakuten.co.jp/ichiba/', 'rel="nofollow sponsored noopener"', '>PR<', '報酬'],
   'roles.html': ['id="roleSearch"', 'role="status"', 'js/exclusion-data.js', 'js/role-art.js', 'https://jinro.toukanno.com/share/roles.jpg'],
   'rope-calc.html': ['id="allies"', 'id="guarded-night"'],
   'composition.html': ['id="first-divination"', 'id="consecutive-guard"'],
@@ -28,10 +29,9 @@ await Promise.all(Object.entries(expected).map(async ([path, markers]) => {
   }
   if (path.endsWith('.html')) {
     assert.doesNotMatch(body, /G-XXXXXXXXXX|a_id=54223(?:16|23)|googletagmanager\.com\/gtag\/js/, path);
+    // js/common.js fills these places. The two character pages still carry the former markup, which it replaces.
     if (path !== 'index.html' && path !== 'offline.html') {
-      const offer = body.match(/<(?:aside|section) [^>]*class="[^"]*affiliate-banner"[^>]*>[\s\S]*?<\/(?:aside|section)>/)?.[0] ?? '';
-      assert.ok(offer.includes('PR') && offer.includes('報酬') && offer.includes('HONEST'), path);
-      assert.ok(offer.includes('href="https://a.r10.to/hPORc4"') && offer.includes('rel="sponsored nofollow noopener"'), path);
+      assert.match(body, /<(?:aside|section) [^>]*(?:data-shop-ad="(?:banner|guide)"|class="affiliate-banner")/, path);
     }
     const tags = body.match(/src="\/js\/jinro-analytics\.js"/g) ?? [];
     assert.equal(tags.length, path === 'offline.html' ? 0 : 1, path);
@@ -39,9 +39,7 @@ await Promise.all(Object.entries(expected).map(async ([path, markers]) => {
   if (['index.html', 'roles.html', 'characters.html', 'character.html'].includes(path)) {
     const nav = body.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
     assert.match(nav, /href="characters\.html"[^>]*>[\s\S]*?キャラクター<\/a>/, path);
-    const ad = nav.match(/<a [^>]*href="https:\/\/a\.r10\.to\/hPORc4"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
-    assert.match(ad, /rel="[^"]*sponsored[^"]*"/, path);
-    assert.ok(ad.includes('>PR<') && ad.includes('スマホスタンド'), path);
+    assert.match(nav, /data-shop-ad="menu"|class="stand-link"/, path);
   }
   console.log(`OK ${path}`);
 }));

@@ -1,3 +1,41 @@
+// ===== Rakuten ad =====
+// The only copy of the ad. Set enabled to false and it is gone from every page.
+const SHOP_AD = {
+  enabled: true,
+  // Rakuten only allows its links on the site registered there, so the apps and other addresses show none.
+  host: 'jinro.toukanno.com',
+  // The tag as Rakuten issued it. Its rules let us edit the text of a text link, but not the address or attributes.
+  link: text => '<a href="https://hb.afl.rakuten.co.jp/ichiba/5bbab444.c02267bb.5bbab445.3633ad5f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fboardgame-album%2F014-3458%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">' + text + '</a>',
+};
+SHOP_AD.html = {
+  menu: '<span class="pr-badge">PR</span>' + SHOP_AD.link('人狼DX（カード）'),
+  banner: '<div class="shop-offer">'
+    + '<p><span class="shop-pr">PR</span><strong>集まって遊ぶなら、カードの人狼</strong></p>'
+    + SHOP_AD.link('楽天市場で「人狼DX 新装版」を見る')
+    + '<small>4〜20人用、役職は13種類。人狼ジャッジメントの公式商品ではありません。リンク経由で購入されると、当サイトに報酬が入る場合があります。</small>'
+    + '</div>',
+  guide: '<h2 id="shop-ad-title">PR｜集まって遊ぶなら、カードの人狼</h2>'
+    + '<p>「人狼DX 新装版」は、4〜20人で遊べる幻冬舎のカードゲームです。予言者や妖狐など13種類の役職が入っています。人狼ジャッジメントの公式商品ではありません。</p>'
+    + '<p>' + SHOP_AD.link('楽天市場で「人狼DX 新装版」を見る') + '</p>'
+    + '<small>リンク経由で購入されると、当サイトに報酬が入る場合があります。価格・在庫は楽天市場でご確認ください。</small>',
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // characters.html and character.html still carry the former ad in their own HTML. Fill the same places.
+  document.querySelectorAll('.stand-offer').forEach(el => { el.parentElement.dataset.shopAd = 'banner'; });
+  document.querySelectorAll('.main-nav .stand-link').forEach(el => {
+    el.parentElement.className = 'menu-ad';
+    el.parentElement.dataset.shopAd = 'menu';
+  });
+  // Vercel's preview builds carry this tag (see vite.config.ts).
+  const shown = SHOP_AD.enabled
+    && (location.hostname === SHOP_AD.host || document.querySelector('meta[name="shop-ad-preview"]') !== null);
+  document.querySelectorAll('[data-shop-ad]').forEach(slot => {
+    slot.innerHTML = shown ? SHOP_AD.html[slot.dataset.shopAd] : '';
+    slot.hidden = !shown;
+  });
+});
+
 // ===== Mobile Nav Toggle =====
 document.addEventListener('DOMContentLoaded', () => {
   // Open the saved roles directly when arriving from the legacy data links in Settings.
