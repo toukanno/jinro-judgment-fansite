@@ -1,37 +1,14 @@
 /* global ROLES_DATA, TEAM_INFO, rolePortrait, roleSearchText, normalizeRoleText */
 import { drawCard, DESIGNS, CARD_WIDTH, CARD_HEIGHT, CARD_FONTS } from './profile-card-draw.js'
+import { CHOICES, MAX_FAVORITES, cardContent, cardName, cleanCard, emptyCard, encodeCard } from './profile-card-data.js'
 
 const $ = selector => document.querySelector(selector)
 const STORAGE_KEY = 'jg-profile-card'
 const IMAGE_SCALE = 4 / 3 // 1600 x 900
-const MAX_FAVORITES = 3
-const NO_NAME = '名無しさん'
+const roleNames = ROLES_DATA.map(role => role.name)
 
-const CHOICES = [
-  { key: 'career', label: 'プレイ歴', max: 1, options: ['始めたばかり', '半年くらい', '1年くらい', '2〜3年', '4年以上'] },
-  { key: 'style', label: 'スタイル', title: 'プレイスタイル', max: 3, options: ['論理派', '直感派', 'まとめ役', '盛り上げ役', '聞き役', '騙りが好き', '潜伏が好き', '初心者', 'エンジョイ勢', 'ガチ勢'] },
-  { key: 'rooms', label: 'よく遊ぶ', title: 'よく遊ぶ部屋', max: 2, options: ['少人数', '中人数', '大人数', '初心者部屋', '女王部屋', '身内部屋', 'なりきり部屋', 'なんでも'] },
-  { key: 'time', label: '活動時間', max: 3, options: ['朝', '昼', '夕方', '夜', '深夜', '平日', '休日', '不定期'] },
-  { key: 'social', label: '交流', max: 1, options: ['フレンド募集中', '一緒に遊ぶ人募集中', '気軽に話しかけて', 'まったり遊びたい'] },
-]
-
-const emptyState = () => ({ name: '', favorites: [], weak: '', comment: '', design: 'moon', ...Object.fromEntries(CHOICES.map(c => [c.key, []])) })
-const rolesByName = new Map(ROLES_DATA.map(role => [role.name, role]))
-
-// Saved data can come from an older version of this page, so only known values are kept.
 function restore() {
-  const state = emptyState()
-  let saved
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) } catch { /* Start empty. */ }
-  if (!saved || typeof saved !== 'object') return state
-  const known = (list, options, max) => Array.isArray(list) ? [...new Set(list)].filter(item => options.includes(item)).slice(0, max) : []
-  if (typeof saved.name === 'string') state.name = saved.name.slice(0, 20)
-  if (typeof saved.comment === 'string') state.comment = saved.comment.slice(0, 60)
-  if (Object.hasOwn(DESIGNS, saved.design)) state.design = saved.design
-  if (rolesByName.has(saved.weak)) state.weak = saved.weak
-  state.favorites = known(saved.favorites, [...rolesByName.keys()], MAX_FAVORITES)
-  for (const { key, options, max } of CHOICES) state[key] = known(saved[key], options, max)
-  return state
+  try { return cleanCard(JSON.parse(localStorage.getItem(STORAGE_KEY)), roleNames) } catch { return emptyCard() }
 }
 
 let state = restore()
@@ -77,36 +54,19 @@ function loadFonts(text) {
 }
 
 async function makeImage(card) {
-  const favorites = card.favorites.map(name => rolesByName.get(name))
-  const rows = CHOICES.filter(({ key }) => card[key].length)
-    .map(({ key, label }) => ({ label, items: card[key].map(text => ({ text })) }))
-  const name = card.name.trim() || NO_NAME
-  const comment = card.comment.replace(/\s+/g, ' ').trim()
-  const text = [name, comment, card.weak, ...favorites.flatMap(role => [role.name, TEAM_INFO[role.team].name]),
-    ...rows.flatMap(row => [row.label, ...row.items.map(item => item.text)]),
-    '人狼ジャッジメント自己紹介カード好きな苦手役職で作成（非公式ファンサイト）jinro.toukanno.com…◆'].join('')
-  const [backdrop, weakImage, portraits] = await Promise.all([
-    card.design === 'moon' ? loadImage('art/blood-moon.webp') : null,
-    card.weak ? loadPortrait(card.weak) : null,
-    Promise.all(card.favorites.map(loadPortrait)),
-    loadFonts(text),
+  const [content] = await Promise.all([
+    cardContent(card, { roles: ROLES_DATA, teams: TEAM_INFO, portrait: loadPortrait, backdrop: () => loadImage('art/blood-moon.webp') }),
+    loadFonts([cardName(card), card.comment, card.weak, ...card.favorites, ...CHOICES.flatMap(({ key, label }) => [label, ...card[key]]),
+      ...Object.values(TEAM_INFO).map(team => team.name),
+      '人狼ジャッジメント自己紹介カード好きな苦手役職で作成（非公式ファンサイト）jinro.toukanno.com…◆'].join('')),
   ])
-  if (card.weak) rows.unshift({ label: '苦手な役職', items: [{ text: card.weak, image: weakImage }] })
-  if (favorites.length) {
-    rows.unshift({ label: '好きな役職', items: favorites.map((role, index) => ({ text: role.name, image: portraits[index] })) })
-  }
 
   const canvas = document.createElement('canvas')
   canvas.width = CARD_WIDTH * IMAGE_SCALE
   canvas.height = CARD_HEIGHT * IMAGE_SCALE
   const ctx = canvas.getContext('2d')
   ctx.scale(IMAGE_SCALE, IMAGE_SCALE)
-  drawCard(ctx, {
-    name, comment, rows, backdrop, design: card.design,
-    favorites: favorites.map((role, index) => ({
-      name: role.name, team: TEAM_INFO[role.team].name, color: TEAM_INFO[role.team].color, image: portraits[index],
-    })),
-  })
+  drawCard(ctx, content)
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('Canvas export failed')
   return blob
@@ -143,7 +103,7 @@ function render() {
 const currentImage = () => timer || !latest ? render() : latest
 
 function describe() {
-  const parts = [(state.name.trim() || NO_NAME) + 'の自己紹介カード']
+  const parts = [cardName(state) + 'の自己紹介カード']
   if (state.favorites.length) parts.push('好きな役職は' + state.favorites.join('、'))
   return parts.join('。')
 }
@@ -349,40 +309,41 @@ shareButton.addEventListener('click', async () => {
 const copyButton = $('#pc-copy')
 copyButton.hidden = !(navigator.clipboard?.write && window.ClipboardItem)
 copyButton.addEventListener('click', async () => {
-  say(await copyImage() ? '画像をコピーしました。投稿画面に貼り付けられます。' : 'コピーできませんでした。「画像を保存」を使ってください。')
+  try {
+    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
+    say('画像をコピーしました。投稿画面に貼り付けられます。')
+  } catch {
+    say('コピーできませんでした。「画像を保存」を使ってください。')
+  }
 })
 
 // ----- Post on X -----
-const POST_TEXT = '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント'
-const PAGE_URL = 'https://jinro.toukanno.com/profile-card.html'
-const POST_URL = 'https://x.com/intent/post?' + new URLSearchParams({ text: POST_TEXT, url: PAGE_URL })
-// X's web form takes no image, so it is copied for pasting. Sharing the file itself stays a separate button:
-// desktop browsers offer it too, and their share sheet often has no X in it.
-const touch = matchMedia('(pointer: coarse)').matches
-const PASTE = touch ? '投稿の欄を長押しして貼り付けてください。' : '投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。'
-$('#pc-post-help').textContent = '「Xでつぶやく」を押すと、カードの画像をコピーしてXの投稿画面を開きます。画像は自動では付かないので、' + PASTE
+// X's web form takes no picture, but it shows the one that belongs to a link. So the link holds the card itself,
+// and /card/ (the api folder) draws it. Copies of this site elsewhere have no functions: always use the public address.
+const cardUrl = () => 'https://jinro.toukanno.com/card/' + encodeCard(state)
 
-async function copyImage() {
-  if (copyButton.hidden) return false
-  const giveUp = new Promise(resolve => setTimeout(resolve, 3000, false))
-  try {
-    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
-    const write = navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
-    return await Promise.race([write.then(() => true), giveUp])
-  } catch {
-    return false
-  }
+// X refuses the same text twice, so the text says whose card it is.
+function postUrl() {
+  const name = state.name.trim()
+  const text = [
+    name ? name + 'の人狼ジャッジメント自己紹介カードです！' : '人狼ジャッジメントの自己紹介カードを作りました！',
+    state.favorites.length ? '好きな役職は' + state.favorites.join('、') : '',
+    '#人狼ジャッジメント',
+  ].filter(Boolean).join('\n')
+  return 'https://x.com/intent/post?' + new URLSearchParams({ text, url: cardUrl() })
 }
 
 // Returns true only when the new tab is known to be open. Some extensions that stop pop-ups remove window.open.
 function openX() {
+  const url = postUrl()
   if (typeof window.open === 'function') {
-    const opened = window.open(POST_URL, '_blank')
+    const opened = window.open(url, '_blank')
     if (opened) opened.opener = null
     return Boolean(opened)
   }
   const link = document.createElement('a')
-  link.href = POST_URL
+  link.href = url
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
   document.body.append(link)
@@ -391,13 +352,11 @@ function openX() {
   return false
 }
 
-async function copyAndOpenX() {
-  // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
-  const copied = await copyImage()
+function postOnX() {
+  // Drawing takes longest the first time. Asking for the picture now has it ready when X comes for it.
+  fetch(cardUrl() + '.jpg', { mode: 'no-cors', keepalive: true }).catch(() => { /* X asks for it again. */ })
   const opened = openX()
-  say(copied
-    ? '画像をコピーしました。Xの' + PASTE
-    : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。', true)
+  say('Xの投稿画面を開きました。カードの絵が出るまで、少しかかることがあります。', true)
   if (opened) return
   const retry = document.createElement('button')
   retry.type = 'button'
@@ -406,11 +365,11 @@ async function copyAndOpenX() {
   status.append(' ', retry)
 }
 
-for (const button of document.querySelectorAll('.pc-go')) button.addEventListener('click', copyAndOpenX)
+for (const button of document.querySelectorAll('.pc-go')) button.addEventListener('click', postOnX)
 
 $('#pc-reset').addEventListener('click', () => {
   if (!confirm('入力した内容を全部消しますか？')) return
-  state = emptyState()
+  state = emptyCard()
   roleSearch.value = teamSelect.value = ''
   filterRoles()
   fillForm()
