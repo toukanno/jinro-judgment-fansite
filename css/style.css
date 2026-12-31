@@ -728,6 +728,25 @@ a.card { text-decoration: none; color: inherit; }
 }
 .footer-links a:hover { color: var(--accent); }
 
+/* The footer stays dark in the light themes too, so the link brings its own ground. */
+.support-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .3rem 1rem .6rem;
+  border-radius: 8px;
+  background: #161b22;
+  color: #b1bac4;
+}
+.support-link a {
+  display: block;
+  padding: .5rem 0 .2rem;
+  color: #e6edf3;
+  font-size: .88rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.support-link small { font-size: .78rem; }
+
 /* ===== Back to Top ===== */
 .back-to-top {
   position: fixed;

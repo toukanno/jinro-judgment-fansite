@@ -20,6 +20,16 @@ SHOP_AD.html = {
     + '<small>リンク経由で購入されると、当サイトに報酬が入る場合があります。価格・在庫は楽天市場でご確認ください。</small>',
 };
 
+// ===== Support link =====
+// The only copy of the link to the author's Ko-fi. Set enabled to false and it is gone from every page.
+const SUPPORT_LINK = {
+  enabled: true,
+  // These pages show the game's own pictures, which belong to its publisher, so they carry no such link.
+  notOn: /^\/(?:characters?|gallery)(?:\.html)?$/,
+  html: '<p class="support-link"><a href="https://ko-fi.com/rainbowmd" target="_blank" rel="noopener noreferrer">作者を応援する</a>'
+    + '<small>同じ作者のRainbowMDのKo-fiページが、新しいタブで開きます。</small></p>',
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // characters.html and character.html still carry the former ad in their own HTML. Fill the same places.
   document.querySelectorAll('.stand-offer').forEach(el => { el.parentElement.dataset.shopAd = 'banner'; });
@@ -28,12 +38,16 @@ document.addEventListener('DOMContentLoaded', () => {
     el.parentElement.dataset.shopAd = 'menu';
   });
   // Vercel's preview builds carry this tag (see vite.config.ts).
-  const shown = SHOP_AD.enabled
-    && (location.hostname === SHOP_AD.host || document.querySelector('meta[name="shop-ad-preview"]') !== null);
+  const onSite = location.hostname === SHOP_AD.host || document.querySelector('meta[name="shop-ad-preview"]') !== null;
+  const shown = SHOP_AD.enabled && onSite;
   document.querySelectorAll('[data-shop-ad]').forEach(slot => {
     slot.innerHTML = shown ? SHOP_AD.html[slot.dataset.shopAd] : '';
     slot.hidden = !shown;
   });
+  // Not in the apps, whose stores have rules of their own on donations.
+  if (SUPPORT_LINK.enabled && onSite && !SUPPORT_LINK.notOn.test(location.pathname)) {
+    document.querySelector('footer')?.insertAdjacentHTML('beforeend', SUPPORT_LINK.html);
+  }
 });
 
 // ===== Mobile Nav Toggle =====
