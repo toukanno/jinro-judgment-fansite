@@ -57,6 +57,20 @@
     document.head.append(script);
   }
 
+  // Cookieless page counts by Vercel. A visitor who declined analytics is not counted.
+  let counting = false;
+  let declined = false;
+  function countVisit() {
+    if (counting || declined) return;
+    counting = true;
+    window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', event => declined ? null : { ...event, url: location.origin + '/' + page + '.html' });
+    const script = document.createElement('script');
+    script.defer = true;
+    script.src = '/_vercel/insights/script.js';
+    document.head.append(script);
+  }
+
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.id = 'jg-analytics-settings';
@@ -95,11 +109,14 @@
     let saved;
     try { saved = localStorage.getItem(key); } catch { /* storage blocked */ }
     const allowed = saved === 'granted';
+    declined = saved === 'denied';
     setPermission(allowed);
+    countVisit();
     display(!allowed && saved !== 'denied');
   }
 
   function choose(value) {
+    declined = value === 'denied';
     setPermission(value === 'granted');
     try {
       localStorage.setItem(key, value);
