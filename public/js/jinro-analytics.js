@@ -57,6 +57,25 @@
     document.head.append(script);
   }
 
+  // Cookieless page counts by Vercel. A visitor who declined analytics is not counted.
+  // The meta keeps ? and # out of the Referer header the browser adds to the request.
+  let counting = false;
+  let declined = false;
+  function countVisit() {
+    if (counting || declined) return;
+    counting = true;
+    const referrer = document.createElement('meta');
+    referrer.name = 'referrer';
+    referrer.content = 'strict-origin';
+    document.head.append(referrer);
+    window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', event => declined ? null : { ...event, url: location.origin + '/' + page + '.html' });
+    const script = document.createElement('script');
+    script.defer = true;
+    script.src = '/_vercel/insights/script.js';
+    document.head.append(script);
+  }
+
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.id = 'jg-analytics-settings';
@@ -93,13 +112,17 @@
 
   function restore() {
     let saved;
-    try { saved = localStorage.getItem(key); } catch { /* storage blocked */ }
+    // Blocked storage cannot remember a refusal, so such a visitor is never counted.
+    try { saved = localStorage.getItem(key); } catch { counting = true; }
     const allowed = saved === 'granted';
+    declined = saved === 'denied';
     setPermission(allowed);
+    countVisit();
     display(!allowed && saved !== 'denied');
   }
 
   function choose(value) {
+    declined = value === 'denied';
     setPermission(value === 'granted');
     try {
       localStorage.setItem(key, value);
