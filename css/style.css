@@ -1267,7 +1267,7 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
   color: #efc98f;
 }
-[data-theme="light"] .shop-pr { color: #87450a; }
+[data-tone="light"] .shop-pr { color: #87450a; }
 .shop-offer small { font-size: .78rem; color: var(--text-secondary); }
 .shop-offer a {
   grid-column: 2;
