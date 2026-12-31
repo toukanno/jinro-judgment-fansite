@@ -18,7 +18,13 @@
       "permanent": true
     }
   ],
+  "functions": {
+    "api/card.js": { "includeFiles": "public/js/{roles-data,role-art}.js" },
+    "api/card-image.js": { "includeFiles": "{api/_fonts/*.woff2,public/js/{roles-data,role-art}.js,public/art/**/*.webp}" }
+  },
   "rewrites": [
+    { "source": "/card/:code([\\w-]+).jpg", "destination": "/api/card-image?code=:code" },
+    { "source": "/card/:code([\\w-]+)", "destination": "/api/card?code=:code" },
     { "source": "/(.*)", "destination": "/$1" }
   ],
   "headers": [

@@ -11,7 +11,10 @@ export const DESIGNS = {
 }
 
 const FONT = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif'
-const font = (size, weight = 700) => `${weight} ${size}px ${FONT}`
+let family = () => FONT
+const font = (size, weight = 700) => `${weight} ${size}px ${family(weight)}`
+// Outside a browser there is no page font: takes a function that names the family for a weight.
+export function setCardFonts(choose) { family = choose }
 // Every size and weight used below, for loading the web font before drawing.
 export const CARD_FONTS = [font(32, 500), font(32, 700), font(32, 800)]
 
@@ -124,7 +127,7 @@ function drawBackground(ctx, design, backdrop) {
   ctx.restore()
 }
 
-function drawPortrait(ctx, design, role) {
+function drawPortrait(ctx, design, role, lift) {
   const x = 40, y = 40, w = 390, h = CARD_HEIGHT - 80
   ctx.save()
   box(ctx, x, y, w, h, 20)
@@ -144,18 +147,19 @@ function drawPortrait(ctx, design, role) {
     ctx.restore()
   }
   if (role) {
-    const shade = ctx.createLinearGradient(0, y + h - 210, 0, y + h)
+    const top = y + h - 210 - lift
+    const shade = ctx.createLinearGradient(0, top, 0, y + h)
     shade.addColorStop(0, '#07091000')
     shade.addColorStop(.6, '#070910cc')
     shade.addColorStop(1, '#070910f5')
     ctx.fillStyle = shade
-    ctx.fillRect(x, y + h - 210, w, 210)
+    ctx.fillRect(x, top, w, 210 + lift)
     ctx.fillStyle = role.color
     ctx.font = font(22)
-    ctx.fillText('◆ ' + role.team, x + 26, y + h - 80)
+    ctx.fillText('◆ ' + role.team, x + 26, y + h - 80 - lift)
     ctx.fillStyle = '#ffffff'
     const name = fitLine(ctx, role.name, w - 52, 46, 24, 800)
-    ctx.fillText(name.text, x + 26, y + h - 28)
+    ctx.fillText(name.text, x + 26, y + h - 28 - lift)
   }
   ctx.restore()
   ctx.strokeStyle = design.accent
@@ -267,14 +271,14 @@ function fitRows(ctx, design, rows, comment, x, width, height) {
 
 /**
  * card: { name, design, favorites: [{ name, team, color, image }], rows: [{ label, items: [{ text, image }] }], comment, backdrop }
- * The caller sets the scale of the context.
+ * The caller sets the scale of the context. captionLift moves the big role's name up, for services that print over the lower edge.
  */
-export function drawCard(ctx, card) {
+export function drawCard(ctx, card, { captionLift = 0 } = {}) {
   const design = DESIGNS[card.design] || DESIGNS.moon
   ctx.textBaseline = 'alphabetic'
   ctx.textAlign = 'left'
   drawBackground(ctx, design, card.backdrop)
-  drawPortrait(ctx, design, card.favorites[0])
+  drawPortrait(ctx, design, card.favorites[0], captionLift)
 
   const x = 470
   const width = CARD_WIDTH - 44 - x
