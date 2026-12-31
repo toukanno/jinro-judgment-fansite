@@ -37,9 +37,10 @@ function restore() {
 let state = restore()
 const status = $('#pc-status')
 let statusTimer
-function say(message) {
+function say(message, keep = false) {
   status.textContent = message
   clearTimeout(statusTimer)
+  if (keep) return
   statusTimer = setTimeout(() => { status.textContent = '' }, 6000)
 }
 
@@ -348,19 +349,64 @@ shareButton.addEventListener('click', async () => {
 const copyButton = $('#pc-copy')
 copyButton.hidden = !(navigator.clipboard?.write && window.ClipboardItem)
 copyButton.addEventListener('click', async () => {
-  try {
-    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
-    say('画像をコピーしました。投稿画面に貼り付けられます。')
-  } catch {
-    say('コピーできませんでした。「画像を保存」を使ってください。')
-  }
+  say(await copyImage() ? '画像をコピーしました。投稿画面に貼り付けられます。' : 'コピーできませんでした。「画像を保存」を使ってください。')
 })
 
-$('#pc-post').href = 'https://x.com/intent/post?' + new URLSearchParams({
-  text: '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント',
-  url: 'https://jinro.toukanno.com/profile-card.html',
-})
+// ----- Post on X -----
+const POST_TEXT = '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント'
+const PAGE_URL = 'https://jinro.toukanno.com/profile-card.html'
+const POST_URL = 'https://x.com/intent/post?' + new URLSearchParams({ text: POST_TEXT, url: PAGE_URL })
+// X's web form takes no image, so it is copied for pasting. Sharing the file itself stays a separate button:
+// desktop browsers offer it too, and their share sheet often has no X in it.
+const touch = matchMedia('(pointer: coarse)').matches
+const PASTE = touch ? '投稿の欄を長押しして貼り付けてください。' : '投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。'
+$('#pc-post-help').textContent = '「Xでつぶやく」を押すと、カードの画像をコピーしてXの投稿画面を開きます。画像は自動では付かないので、' + PASTE
+
+async function copyImage() {
+  if (copyButton.hidden) return false
+  const giveUp = new Promise(resolve => setTimeout(resolve, 3000, false))
+  try {
+    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
+    const write = navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
+    return await Promise.race([write.then(() => true), giveUp])
+  } catch {
+    return false
+  }
+}
+
+// Returns true only when the new tab is known to be open. Some extensions that stop pop-ups remove window.open.
+function openX() {
+  if (typeof window.open === 'function') {
+    const opened = window.open(POST_URL, '_blank')
+    if (opened) opened.opener = null
+    return Boolean(opened)
+  }
+  const link = document.createElement('a')
+  link.href = POST_URL
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  return false
+}
+
+async function copyAndOpenX() {
+  // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
+  const copied = await copyImage()
+  const opened = openX()
+  say(copied
+    ? '画像をコピーしました。Xの' + PASTE
+    : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。', true)
+  if (opened) return
+  const retry = document.createElement('button')
+  retry.type = 'button'
+  retry.textContent = 'Xが開かないときはここを押す'
+  retry.addEventListener('click', openX)
+  status.append(' ', retry)
+}
+
+for (const button of document.querySelectorAll('.pc-go')) button.addEventListener('click', copyAndOpenX)
 
 $('#pc-reset').addEventListener('click', () => {
   if (!confirm('入力した内容を全部消しますか？')) return
