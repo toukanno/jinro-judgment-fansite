@@ -37,9 +37,10 @@ function restore() {
 let state = restore()
 const status = $('#pc-status')
 let statusTimer
-function say(message) {
+function say(message, keep = false) {
   status.textContent = message
   clearTimeout(statusTimer)
+  if (keep) return
   statusTimer = setTimeout(() => { status.textContent = '' }, 6000)
 }
 
@@ -348,19 +349,60 @@ shareButton.addEventListener('click', async () => {
 const copyButton = $('#pc-copy')
 copyButton.hidden = !(navigator.clipboard?.write && window.ClipboardItem)
 copyButton.addEventListener('click', async () => {
-  try {
-    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
-    say('画像をコピーしました。投稿画面に貼り付けられます。')
-  } catch {
-    say('コピーできませんでした。「画像を保存」を使ってください。')
-  }
+  say(await copyImage() ? '画像をコピーしました。投稿画面に貼り付けられます。' : 'コピーできませんでした。「画像を保存」を使ってください。')
 })
 
-$('#pc-post').href = 'https://x.com/intent/post?' + new URLSearchParams({
-  text: '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント',
-  url: 'https://jinro.toukanno.com/profile-card.html',
-})
+// ----- Post on X -----
+const POST_TEXT = '人狼ジャッジメントの自己紹介カードを作りました！\n#人狼ジャッジメント'
+const PAGE_URL = 'https://jinro.toukanno.com/profile-card.html'
+const POST_URL = 'https://x.com/intent/post?' + new URLSearchParams({ text: POST_TEXT, url: PAGE_URL })
+// Phones hand the image straight to the X app. X's web form takes no image, so elsewhere it has to be pasted.
+const useShareSheet = !shareButton.hidden && matchMedia('(pointer: coarse)').matches
+if (useShareSheet) {
+  $('#pc-tweet-help').textContent = '「Xでつぶやく」を押すと共有画面が開きます。Xを選ぶと、カードの画像を付けて投稿できます。'
+}
+
+async function copyImage() {
+  if (copyButton.hidden) return false
+  const giveUp = new Promise(resolve => setTimeout(resolve, 3000, false))
+  try {
+    // Safari only accepts the write while the tap is being handled, so it gets the promise itself.
+    const write = navigator.clipboard.write([new ClipboardItem({ 'image/png': currentImage() })])
+    return await Promise.race([write.then(() => true), giveUp])
+  } catch {
+    return false
+  }
+}
+
+async function shareToX() {
+  try {
+    await navigator.share({ files: [toFile(await currentImage())], text: POST_TEXT + '\n' + PAGE_URL })
+  } catch (error) {
+    if (error.name !== 'AbortError') say('共有画面を開けませんでした。「画像を保存」をしてから、Xの投稿に付けてください。', true)
+  }
+}
+
+async function copyAndOpenX() {
+  // The copy goes first: a page that has lost focus to the new tab may not write to the clipboard.
+  const copied = await copyImage()
+  const message = copied
+    ? '画像をコピーしました。Xの投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。'
+    : '画像をコピーできませんでした。「画像を保存」をして、Xの投稿に付けてください。'
+  const opened = window.open(POST_URL, '_blank')
+  if (opened) opened.opener = null
+  say(message, true)
+  if (opened) return
+  const link = document.createElement('a')
+  link.href = POST_URL
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  link.textContent = 'Xの投稿画面を開く ↗'
+  status.append(' ', link)
+}
+
+for (const button of document.querySelectorAll('.pc-tweet')) {
+  button.addEventListener('click', useShareSheet ? shareToX : copyAndOpenX)
+}
 
 $('#pc-reset').addEventListener('click', () => {
   if (!confirm('入力した内容を全部消しますか？')) return

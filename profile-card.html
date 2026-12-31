@@ -87,6 +87,8 @@
     <div class="pc-preview">
       <img id="pc-image" width="1600" height="900" alt="自己紹介カードの仕上がり" hidden>
       <p id="pc-loading">カードを準備しています…</p>
+      <button type="button" class="pc-main pc-tweet">Xでつぶやく</button>
+      <p id="pc-status" role="status"></p>
     </div>
 
     <form id="pc-form" class="pc-form" autocomplete="off">
@@ -120,14 +122,14 @@
     </form>
 
     <div class="pc-actions">
+      <button type="button" class="pc-main pc-tweet pc-tweet-end">Xでつぶやく</button>
+      <p id="pc-tweet-help" class="pc-note">「Xでつぶやく」を押すと、カードの画像をコピーしてXの投稿画面を開きます。画像は自動では付かないので、投稿の欄に貼り付けてください（Ctrl+V、Macは⌘V）。</p>
       <div class="pc-buttons">
-        <button type="button" id="pc-save" class="pc-main">画像を保存</button>
+        <button type="button" id="pc-save">画像を保存</button>
         <button type="button" id="pc-share" hidden>共有する</button>
         <button type="button" id="pc-copy" hidden>画像をコピー</button>
-        <a id="pc-post" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xの投稿画面を開く ↗</a>
       </div>
-      <p id="pc-status" role="status"></p>
-      <p class="pc-note">Xの投稿画面に画像は自動で付きません。先に保存かコピーをして、投稿に付けてください。スマホでは、カードを長押しして保存することもできます。</p>
+      <p class="pc-note">スマホでは、カードを長押しして保存することもできます。</p>
       <button type="button" id="pc-reset" class="pc-reset">入力を全部消す</button>
     </div>
   </div>
