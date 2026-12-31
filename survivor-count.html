@@ -378,12 +378,11 @@
       els['min_' + r.id].disabled = counts[r.id] <= 0;
     });
 
-    // Calculate miss tolerance: (village + other) - wolf - fox - 1
-    const village = counts.village;
+    // 縄計算（rope-calc.html）と同じ考え方。昼の処刑と夜の襲撃で1日に2人ずつ減る前提。
     const wolf = counts.wolf;
     const fox = counts.fox;
-    const other = counts.other;
-    const miss = (village + other) - wolf - fox - 1;
+    const hangs = Math.max(0, Math.floor((total - 1) / 2));
+    const miss = hangs - wolf - fox;
 
     const resultEl = els.resultNum;
     const subEl = els.resultSub;
@@ -400,10 +399,10 @@
     } else {
       resultEl.textContent = '人狼陣営有利';
       resultEl.classList.add('negative');
-      subEl.textContent = '村人陣営は既に勝てない状態です';
+      subEl.textContent = '人狼と妖狐をすべて処刑するには、処刑の回数が足りません';
     }
 
-    els.formula.textContent = '(' + village + ' + ' + other + ') - ' + wolf + ' - ' + fox + ' - 1 = ' + miss;
+    els.formula.textContent = '処刑できる回数 ' + hangs + '（(' + total + ' - 1) ÷ 2、端数切り捨て） - 人狼 ' + wolf + ' - 妖狐 ' + fox + ' = ' + miss;
   }
 
   function buildUI() {
