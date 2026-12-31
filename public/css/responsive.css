@@ -1,10 +1,8 @@
-.affiliate-banner .ad-label { margin: .25rem auto; font-size: .8rem; }
-.affiliate-banner img { max-width: 100%; height: auto; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
 main, .container, .card, .tip-box, .input-wrap { min-width: 0; }
 input:not([type="checkbox"]):not([type="radio"]), select, textarea { max-width: 100%; }
 #memo-copy-text { width: 100%; min-height: 8rem; }
-#phone-stand-pr a { overflow-wrap: anywhere; }
+[data-shop-ad="guide"] a { overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .main-nav.open { max-height: min(75vh, 30rem); overflow-y: auto; }
   .main-nav a { min-height: 44px; }

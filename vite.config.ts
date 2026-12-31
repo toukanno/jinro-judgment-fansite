@@ -2,9 +2,17 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
+// The ad only shows at the public address. Vercel's preview builds show it too, to check how it looks.
+const showAdInPreview = {
+  name: 'show-ad-in-preview',
+  transformIndexHtml: () => process.env.VERCEL_ENV === 'preview'
+    ? [{ tag: 'meta', attrs: { name: 'shop-ad-preview', content: '1' } }]
+    : [],
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), showAdInPreview],
   build: {
     rollupOptions: {
       input: {

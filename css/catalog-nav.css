@@ -26,7 +26,8 @@ header nav .pr-badge {
   letter-spacing: .04em;
 }
 [data-theme="light"] .site-header .pr-badge { color: #87450a; }
-.site-header .main-nav .stand-link { color: var(--text-secondary); }
+.site-header .main-nav .menu-ad:not([hidden]) { display: flex; align-items: center; }
+.site-header .main-nav .menu-ad a { color: var(--text-secondary); padding-left: .4rem; }
 
 @media (min-width: 1024px) {
   .site-header .header-inner { max-width: 1360px; gap: .75rem; }
@@ -41,6 +42,7 @@ header nav .pr-badge {
 }
 @media (max-width: 1023px) {
   .site-header .portal-link { margin-left: auto; }
+  .site-header .main-nav .menu-ad { padding-left: calc(1rem + 3px); }
 }
 @media (max-width: 480px) {
   .header-inner { gap: .5rem; padding-inline: .75rem; }
