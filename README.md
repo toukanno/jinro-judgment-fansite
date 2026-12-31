@@ -23,6 +23,7 @@
 - **[人狼メモ帳](https://jinro.toukanno.com/notepad.html)**：名乗り出た役職、占いの結果、投票先の記録
 - **[議論タイマー](https://jinro.toukanno.com/timer.html)**：話し合いの残り時間
 - **[部屋テンプレ](https://jinro.toukanno.com/templates.html)**と**[コピペ集](https://jinro.toukanno.com/copipe.html)**：部屋の説明やセリフをコピーして使う
+- **[自己紹介カード](https://jinro.toukanno.com/profile-card.html)**：好きな役職や遊び方を選んで、Xに貼れる画像を作る
 
 ### 力だめし
 

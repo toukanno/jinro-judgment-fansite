@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'role-compatibility.html': { icon: '\u{1F4CA}', color: '#7ee787' },
     'gallery.html':            { icon: '\u{1F5BC}', color: '#a78bfa' },
     'ai-advisor.html':         { icon: '\u{1F916}', color: '#58a6ff' },
+    'profile-card.html':       { icon: '\u{1F4C7}', color: '#f85149' },
     'settings.html':           { icon: '\u{2699}',  color: '#8b949e' },
   };
 

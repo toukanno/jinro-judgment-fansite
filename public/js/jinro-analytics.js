@@ -8,7 +8,7 @@
     'glossary', 'guide', 'queen-wise', 'roles', 'rope-calc', 'strategy', 'templates',
     'timer', 'v3roles', 'privacy', 'contact', 'quiz', 'notepad', 'synergy', 'memo',
     'role-compatibility', 'settings', 'gallery', 'survivor-count', 'room-id',
-    'pc-app', 'ai-advisor'
+    'pc-app', 'ai-advisor', 'profile-card'
   ]);
   const page = location.pathname === '/' ? 'index' : /^\/([a-z0-9-]+)(?:\.html)?$/.exec(location.pathname)?.[1];
   if (!pages.has(page) || document.getElementById('jg-analytics-choice')) return;
