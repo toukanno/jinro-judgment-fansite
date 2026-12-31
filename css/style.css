@@ -650,6 +650,9 @@ a.card { text-decoration: none; color: inherit; }
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(88,166,255,.12);
 }
+/* theme.js sets data-tone on every light theme. */
+[data-tone="light"] .search-input { background: var(--bg-primary); }
+[data-tone="light"] .search-input::placeholder { color: var(--text-secondary); opacity: 1; }
 .filter-btn {
   padding: .5rem 1rem;
   border: 1px solid var(--border-primary);
