@@ -47,6 +47,7 @@ export default defineConfig({
         'pc-app': resolve(__dirname, 'pc-app.html'),
         'ai-advisor': resolve(__dirname, 'ai-advisor.html'),
         'intro-video': resolve(__dirname, 'intro-video.html'),
+        'profile-card': resolve(__dirname, 'profile-card.html'),
       },
     },
   },

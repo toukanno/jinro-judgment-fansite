@@ -113,6 +113,7 @@ select{appearance:none}
 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile{padding:1.3rem}
 #tools .tile{gap:12px;padding:1.35rem 1rem}
+#tools .wide{grid-column:1/-1}
 #tools h3{font-size:clamp(.94rem,1.16vw,1.08rem)}
 #tools p{font-size:.82rem}
 #tools .tile .icon:first-child{color:var(--warm);width:30px;height:30px}
