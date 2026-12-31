@@ -25,7 +25,7 @@ header nav .pr-badge {
   font: 700 .67rem/1.1 system-ui, sans-serif;
   letter-spacing: .04em;
 }
-[data-theme="light"] .site-header .pr-badge { color: #87450a; }
+[data-tone="light"] .site-header .pr-badge { color: #87450a; }
 .site-header .main-nav .menu-ad:not([hidden]) { display: flex; align-items: center; }
 .site-header .main-nav .menu-ad a { color: var(--text-secondary); padding-left: .4rem; }
 
